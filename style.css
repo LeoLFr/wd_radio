@@ -672,9 +672,6 @@
   .p-20 {
     padding: calc(var(--spacing) * 20);
   }
-  .p-60 {
-    padding: calc(var(--spacing) * 60);
-  }
   .px-1 {
     padding-inline: var(--spacing);
   }
@@ -692,9 +689,6 @@
   }
   .py-6 {
     padding-block: calc(var(--spacing) * 6);
-  }
-  .py-15 {
-    padding-block: calc(var(--spacing) * 15);
   }
   .py-20 {
     padding-block: calc(var(--spacing) * 20);
@@ -868,6 +862,14 @@
     content: var(--tw-content);
   }
   @media (hover: hover) {
+    .hover\:border-r-3:hover {
+      border-right-style: var(--tw-border-style);
+      border-right-width: 3px;
+    }
+    .hover\:border-b-3:hover {
+      border-bottom-style: var(--tw-border-style);
+      border-bottom-width: 3px;
+    }
     .hover\:bg-gray-100:hover {
       background-color: var(--color-gray-100);
     }
@@ -998,6 +1000,13 @@
     @media (width >= 64rem) {
       padding-inline: 6vw;
     }
+  }
+  .hover-anim {
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    --tw-duration: 300ms;
+    transition-duration: 300ms;
   }
 }
 ::-webkit-scrollbar {

@@ -32,6 +32,10 @@ Version: 1.0
         @apply max-w-[100em] w-full mx-auto lg:px-[6vw] px-[3vw] min-w-full;
     }
 
+    .hover-anim {
+        @apply duration-300 transition-all;
+    }
+
 }
 
 ::-webkit-scrollbar {
