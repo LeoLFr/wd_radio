@@ -88,7 +88,7 @@ foreach ($categories_menu as $categorie) {
                         <?php foreach ($colonnes as $colonne) : ?>
                             <div>
 
-                                <p class="mb-6 text-sm opacity-60"><?php echo esc_html($colonne['titre']); ?></p>
+                                <p class="mb-6 text-sm uppercase opacity-60"><?php echo esc_html($colonne['titre']); ?></p>
 
                                 <ul class="flex flex-col gap-4">
 
