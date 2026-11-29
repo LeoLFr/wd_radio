@@ -1,3 +1,40 @@
+<?php
+
+$categories_menu = get_terms([
+    'taxonomy'   => 'categorie_menu',
+    'hide_empty' => true,
+    'orderby'    => 'term_id',
+    'order'      => 'ASC',
+]);
+
+if (is_wp_error($categories_menu)) {
+    $categories_menu = [];
+}
+
+$colonnes = [];
+
+foreach ($categories_menu as $categorie) {
+
+    $pages_categorie = get_posts([
+        'post_type'   => 'page',
+        'post_status' => 'publish',
+        'numberposts' => -1,
+        'orderby'     => ['menu_order' => 'ASC', 'title' => 'ASC'],
+        'tax_query'   => [
+            [
+                'taxonomy' => 'categorie_menu',
+                'field'    => 'term_id',
+                'terms'    => $categorie->term_id,
+            ],
+        ],
+    ]);
+
+    $colonnes[] = [
+        'titre' => $categorie->name,
+        'pages' => $pages_categorie,
+    ];
+}
+?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 
@@ -41,12 +78,45 @@
 
         </div>
 
-        <div class="menu-overlay invisible fixed inset-0 bg-purple text-white">
-            <div class="container pt-32">
-                <?php wp_nav_menu([
-                    'menu_class' => 'flex flex-col gap-4 text-2xl uppercase',
-                    'container'  => false,
-                ]); ?>
+        <div class="menu-overlay invisible fixed inset-0 bg-purple text-white overflow-y-auto">
+            <div class="container pt-32 pb-10">
+
+                <?php if (!empty($colonnes)) : ?>
+
+                    <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+
+                        <?php foreach ($colonnes as $colonne) : ?>
+                            <div>
+
+                                <p class="mb-6 text-sm opacity-60"><?php echo esc_html($colonne['titre']); ?></p>
+
+                                <ul class="flex flex-col gap-4">
+
+                                    <?php foreach ($colonne['pages'] as $page) : ?>
+                                        <li>
+                                            <a href="<?php echo esc_url(get_permalink($page)); ?>" class="text-2xl uppercase transition-opacity hover:opacity-70">
+                                                <?php echo esc_html(get_the_title($page)); ?>
+                                            </a>
+
+                                            <?php if (!empty($page->post_excerpt)) : ?>
+                                                <span class="block text-sm opacity-60"><?php echo esc_html($page->post_excerpt); ?></span>
+                                            <?php endif; ?>
+                                        </li>
+                                    <?php endforeach; ?>
+
+                                </ul>
+
+                            </div>
+                        <?php endforeach; ?>
+
+                    </div>
+
+                <?php elseif (current_user_can('edit_theme_options')) : ?>
+
+                    <p class="text-xl">Aucune page dans le menu</p>
+
+                <?php endif; ?>
+
             </div>
         </div>
 

@@ -46,6 +46,14 @@ function radio_enqueue_scripts_styles()
         filemtime(get_template_directory() . "/assets/scripts/carrousel.js"),
         true
     );
+
+  wp_enqueue_script(
+    'radio-widget',
+    get_template_directory_uri() . '/assets/scripts/radioWidget.js',
+    [],
+    '1.0',
+    true
+  );
 }
 
 add_action("wp_enqueue_scripts", "radio_enqueue_scripts_styles");
@@ -109,3 +117,44 @@ function radio_setup_theme()
     register_nav_menu("main-menu", __("Menu principal"));
 }
 add_action("after_setup_theme", "radio_setup_theme");
+
+function radio_register_menu_categories()
+{
+    register_taxonomy('categorie_menu', 'page', [
+        'labels' => [
+            'name'          => 'Catégories du menu',
+            'singular_name' => 'Catégorie du menu',
+            'menu_name'     => 'Catégories du menu',
+            'all_items'     => 'Toutes les catégories du menu',
+            'add_new_item'  => 'Ajouter une catégorie du menu',
+            'edit_item'     => 'Modifier la catégorie du menu',
+            'new_item_name' => 'Nom de la nouvelle catégorie',
+        ],
+        'hierarchical'      => true,
+        'public'            => false,
+        'show_ui'           => true,
+        'show_admin_column' => true,
+        'show_in_rest'      => true,
+        'rewrite'           => false,
+        'query_var'         => false,
+    ]);
+}
+add_action('init', 'radio_register_menu_categories');
+
+function radio_seed_menu_categories()
+{
+    if (get_option('radio_menu_categories_seeded')) {
+        return;
+    }
+
+    foreach (['Écouter', 'Découvrir', 'Participer'] as $nom) {
+        if (!term_exists($nom, 'categorie_menu')) {
+            wp_insert_term($nom, 'categorie_menu');
+        }
+    }
+
+    update_option('radio_menu_categories_seeded', 1);
+}
+add_action('init', 'radio_seed_menu_categories', 20);
+
+add_post_type_support('page', 'excerpt');
