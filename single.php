@@ -7,7 +7,7 @@
     ?>
 
     <article class="w-full">
-        <div class="w-full h-[50vh] overflow-hidden">
+        <div class="w-full h-[50vh] overflow-hidden pb-10">
 
             <?php the_post_thumbnail('large', [
                 'class' => 'w-full h-full object-cover object-center'
@@ -15,7 +15,7 @@
 
         </div>
         <div class="container">
-            <a class=" text-xl color border-3 rounded-xl rounded-tl-none bg-[#FF8600] p-2 mx-50 my-10 text-center border-b-9 border-r-9" href="./etat-des-routes">VOIR PLUS</a>
+            <a class="text-md color border-3 rounded-xl rounded-tl-none bg-[#FF8600] p-2 my-10 text-center border-b-9 border-r-9" href="./etat-des-routes">RETOUR</a>
 
             <p class="text-4xl md:text-6xl font-bold uppercase m-0whitespace-nowrap mt-8"><?php the_title(); ?></p>
             <p class="text-lg opacity-60 font-semibold mt-3 mb-8"><?php echo esc_html(implode(', ', $lieux)); ?></p>
