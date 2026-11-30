@@ -47,10 +47,10 @@
 
 <div id="radio-widget" data-stream="" class="fixed bottom-6 right-6 z-999 w-70 select-none max-lg:bottom-0 max-lg:left-0 max-lg:right-0 max-lg:w-full">
 
-  <div id="radio-card" class="w-full rounded-[28px] border-2 border-purple-dark bg-purple p-3.5 font-sans shadow-[0_12px_32px_rgba(0,0,0,0.15)] max-lg:flex max-lg:items-center max-lg:gap-3 max-lg:rounded-none max-lg:border-x-0 max-lg:border-b-0 max-lg:p-2.5 max-lg:pb-[calc(0.625rem+env(safe-area-inset-bottom))] max-lg:shadow-[0_-6px_20px_rgba(0,0,0,0.15)]">
+  <div id="radio-card" class="w-full rounded-2xl border-2 border-purple-dark bg-purple p-3.5 font-sans shadow-[0_12px_32px_rgba(0,0,0,0.15)] max-lg:flex max-lg:items-center max-lg:gap-3 max-lg:rounded-none max-lg:border-x-0 max-lg:border-b-0 max-lg:p-2.5 max-lg:pb-[calc(0.625rem+env(safe-area-inset-bottom))] max-lg:shadow-[0_-6px_20px_rgba(0,0,0,0.15)]">
 
 
-    <div id="radio-handle" class="rounded-[22px] border-2 border-purple-dark bg-beige px-4 pb-4 pt-3 text-center text-dark lg:cursor-grab lg:touch-none lg:active:cursor-grabbing max-lg:order-1 max-lg:grid max-lg:min-w-0 max-lg:flex-1 max-lg:grid-cols-[auto_1fr] max-lg:items-center max-lg:gap-x-3 max-lg:rounded-2xl max-lg:px-3 max-lg:py-2 max-lg:text-left">
+    <div id="radio-handle" class="rounded-xl border-2 border-purple-dark bg-beige px-4 pb-4 pt-3 text-center text-dark lg:cursor-grab lg:touch-none lg:active:cursor-grabbing max-lg:order-1 max-lg:grid max-lg:min-w-0 max-lg:flex-1 max-lg:grid-cols-[auto_1fr] max-lg:items-center max-lg:gap-x-3 max-lg:rounded-2xl max-lg:px-3 max-lg:py-2 max-lg:text-left">
 
       <!-- en direct -->
       <div class="flex items-center justify-end gap-2 text-sm font-bold text-orange-flash max-lg:col-start-2 max-lg:row-start-1 max-lg:justify-start max-lg:text-xs">
