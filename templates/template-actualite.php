@@ -26,7 +26,11 @@ get_header();
 
     if ($query->have_posts()): ?>
 
-        <div class="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-15 xl:grid-cols-4 pb-15 container">
+        <div class="h-[15vh] bg-beige"></div>
+
+
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-15 xl:grid-cols-4 pb-15 container bg-beige">
+
 
             <?php while ($query->have_posts()) : $query->the_post(); ?>
 
@@ -80,13 +84,13 @@ get_header();
 
                     <?php endif; ?>
 
-                    <div class="m-6 justify-end">
+                    <div class="my-6 mx-3 justify-end">
 
                         <p class="text-2xl font-semibold md:whitespace-normal whitespace-nowrap mb-5 leading-tight">
                             <?php the_title(); ?>
                         </p>
 
-                        <p class="mb-5">
+                        <p class="mb-5 text-neutral-600">
                             <?php echo esc_html(wp_trim_words(get_the_excerpt(), 15, " [...]")); ?>
                         </p>
 
