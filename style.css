@@ -702,6 +702,9 @@
   .border-beige {
     border-color: var(--Beige);
   }
+  .border-black {
+    border-color: var(--color-black);
+  }
   .border-purple-dark {
     border-color: var(--PurpleDark);
   }
@@ -765,6 +768,9 @@
   .p-2 {
     padding: calc(var(--spacing) * 2);
   }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
   .p-3\.5 {
     padding: calc(var(--spacing) * 3.5);
   }
@@ -824,6 +830,9 @@
   }
   .pb-5 {
     padding-bottom: calc(var(--spacing) * 5);
+  }
+  .pb-8 {
+    padding-bottom: calc(var(--spacing) * 8);
   }
   .pb-10 {
     padding-bottom: calc(var(--spacing) * 10);
@@ -914,6 +923,9 @@
   .tracking-tight {
     --tw-tracking: var(--tracking-tight);
     letter-spacing: var(--tracking-tight);
+  }
+  .whitespace-normal {
+    white-space: normal;
   }
   .whitespace-nowrap {
     white-space: nowrap;
@@ -1026,8 +1038,22 @@
     content: var(--tw-content);
   }
   @media (hover: hover) {
+    .hover\:border-r-6:hover {
+      border-right-style: var(--tw-border-style);
+      border-right-width: 6px;
+    }
+    .hover\:border-b-6:hover {
+      border-bottom-style: var(--tw-border-style);
+      border-bottom-width: 6px;
+    }
+    .hover\:bg-\[\#A768F4\]:hover {
+      background-color: #A768F4;
+    }
     .hover\:bg-gray-100:hover {
       background-color: var(--color-gray-100);
+    }
+    .hover\:text-white:hover {
+      color: var(--color-white);
     }
     .hover\:opacity-70:hover {
       opacity: 70%;
