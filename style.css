@@ -8,7 +8,9 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-red-500: oklch(63.7% 0.237 25.331);
     --color-amber-100: oklch(96.2% 0.059 95.617);
+    --color-blue-500: oklch(62.3% 0.214 259.815);
     --color-gray-100: oklch(96.7% 0.003 264.542);
     --color-neutral-600: oklch(43.9% 0 none);
     --color-black: #000;
@@ -37,6 +39,8 @@
     --text-6xl--line-height: 1;
     --text-7xl: 4.5rem;
     --text-7xl--line-height: 1;
+    --text-8xl: 6rem;
+    --text-8xl--line-height: 1;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
     --font-weight-extrabold: 800;
@@ -522,6 +526,9 @@
   .w-full {
     width: 100%;
   }
+  .w-max {
+    width: max-content;
+  }
   .max-w-6xl {
     max-width: var(--container-6xl);
   }
@@ -539,8 +546,68 @@
     --tw-translate-x: 0px;
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
+  .translate-x-4 {
+    --tw-translate-x: calc(var(--spacing) * 4);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
   .translate-x-8 {
     --tw-translate-x: calc(var(--spacing) * 8);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .translate-x-100 {
+    --tw-translate-x: calc(var(--spacing) * 100);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .translate-x-120 {
+    --tw-translate-x: calc(var(--spacing) * 120);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .translate-x-200 {
+    --tw-translate-x: calc(var(--spacing) * 200);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .translate-x-300 {
+    --tw-translate-x: calc(var(--spacing) * 300);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .translate-x-450 {
+    --tw-translate-x: calc(var(--spacing) * 450);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .translate-x-500 {
+    --tw-translate-x: calc(var(--spacing) * 500);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .translate-x-700 {
+    --tw-translate-x: calc(var(--spacing) * 700);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .translate-x-900 {
+    --tw-translate-x: calc(var(--spacing) * 900);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .translate-x-1200 {
+    --tw-translate-x: calc(var(--spacing) * 1200);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .translate-x-1250 {
+    --tw-translate-x: calc(var(--spacing) * 1250);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .translate-x-1300 {
+    --tw-translate-x: calc(var(--spacing) * 1300);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .translate-x-2000 {
+    --tw-translate-x: calc(var(--spacing) * 2000);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .translate-x-2500 {
+    --tw-translate-x: calc(var(--spacing) * 2500);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .translate-x-4500 {
+    --tw-translate-x: calc(var(--spacing) * 4500);
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
   .animate-pulse {
@@ -815,11 +882,23 @@
   .pt-3 {
     padding-top: calc(var(--spacing) * 3);
   }
+  .pt-5 {
+    padding-top: calc(var(--spacing) * 5);
+  }
+  .pt-10 {
+    padding-top: calc(var(--spacing) * 10);
+  }
   .pt-32 {
     padding-top: calc(var(--spacing) * 32);
   }
   .pr-6 {
     padding-right: calc(var(--spacing) * 6);
+  }
+  .pr-10 {
+    padding-right: calc(var(--spacing) * 10);
+  }
+  .pr-30 {
+    padding-right: calc(var(--spacing) * 30);
   }
   .pb-4 {
     padding-bottom: calc(var(--spacing) * 4);
@@ -868,6 +947,10 @@
     font-size: var(--text-6xl);
     line-height: var(--tw-leading, var(--text-6xl--line-height));
   }
+  .text-8xl {
+    font-size: var(--text-8xl);
+    line-height: var(--tw-leading, var(--text-8xl--line-height));
+  }
   .text-base {
     font-size: var(--text-base);
     line-height: var(--tw-leading, var(--text-base--line-height));
@@ -887,6 +970,18 @@
   .text-xs {
     font-size: var(--text-xs);
     line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .text-\[180px\] {
+    font-size: 180px;
+  }
+  .text-\[210px\] {
+    font-size: 210px;
+  }
+  .text-\[250px\] {
+    font-size: 250px;
+  }
+  .text-\[280px\] {
+    font-size: 280px;
   }
   .leading-none {
     --tw-leading: 1;
@@ -925,6 +1020,9 @@
   .text-beige {
     color: var(--Beige);
   }
+  .text-blue-500 {
+    color: var(--color-blue-500);
+  }
   .text-dark {
     color: var(--Dark);
   }
@@ -933,6 +1031,9 @@
   }
   .text-orange-flash {
     color: var(--OrangeFlash);
+  }
+  .text-red-500 {
+    color: var(--color-red-500);
   }
   .text-white {
     color: var(--color-white);
@@ -960,6 +1061,30 @@
   }
   .mix-blend-difference {
     mix-blend-mode: difference;
+  }
+  .mix-blend-hard-light {
+    mix-blend-mode: hard-light;
+  }
+  .mix-blend-hue {
+    mix-blend-mode: hue;
+  }
+  .mix-blend-overlay {
+    mix-blend-mode: overlay;
+  }
+  .mix-blend-plus-darker {
+    mix-blend-mode: plus-darker;
+  }
+  .mix-blend-plus-lighter {
+    mix-blend-mode: plus-lighter;
+  }
+  .mix-blend-saturation {
+    mix-blend-mode: saturation;
+  }
+  .mix-blend-screen {
+    mix-blend-mode: screen;
+  }
+  .mix-blend-soft-light {
+    mix-blend-mode: soft-light;
   }
   .shadow {
     --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
@@ -995,6 +1120,9 @@
   .select-none {
     -webkit-user-select: none;
     user-select: none;
+  }
+  .text-shadow-lg {
+    text-shadow: 0px 1px 2px var(--tw-text-shadow-color, rgb(0 0 0 / 0.1)), 0px 3px 2px var(--tw-text-shadow-color, rgb(0 0 0 / 0.1)), 0px 4px 8px var(--tw-text-shadow-color, rgb(0 0 0 / 0.1));
   }
   .after\:absolute::after {
     content: var(--tw-content);
@@ -1498,6 +1626,15 @@ html {
   syntax: "*";
   inherits: false;
 }
+@property --tw-text-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-text-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
 @property --tw-content {
   syntax: "*";
   initial-value: "";
@@ -1587,6 +1724,8 @@ html {
       --tw-ring-offset-shadow: 0 0 #0000;
       --tw-duration: initial;
       --tw-ease: initial;
+      --tw-text-shadow-color: initial;
+      --tw-text-shadow-alpha: 100%;
       --tw-content: "";
       --tw-blur: initial;
       --tw-brightness: initial;
