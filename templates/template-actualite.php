@@ -1,4 +1,3 @@
-
 <?php
 
 /*
@@ -41,9 +40,12 @@ get_header();
 
                     $premiere_image = $actu_image_rep[0]["actu-image"] ?? null;
 
+                    // Couleur de la catégorie principale (voir functions.php)
+                    $cat_color = wd_couleur_actu($actu_liste);
+
                 ?>
 
-                <article class="hover:bg-purple duration-300 transition-all hover:text-white hover:cursor-pointer group rounded-md">
+                <article style="--cat-color: <?php echo esc_attr($cat_color); ?>" class="hover:bg-(--cat-color) duration-300 transition-all hover:text-white hover:cursor-pointer group rounded-md">
 
 
 
@@ -51,7 +53,7 @@ get_header();
 
                         <div class="w-full h-60 relative overflow-hidden">
 
-                            <div class="absolute bg-beige bottom-0 left-0 px-4 py-1 rounded-tr-md group-hover:bg-purple duration-300 transition-all                             after:content-['']
+                            <div class="absolute bg-beige bottom-0 left-0 px-4 py-1 rounded-tr-md group-hover:bg-(--cat-color) duration-300 transition-all                             after:content-['']
                             after:absolute
                             after:bottom-0
                             after:-right-3
@@ -60,7 +62,7 @@ get_header();
                             after:rounded-bl-md
                             after:shadow-[-3px_3px_0_0_#FFFBEF]
 
-                            group-hover:after:shadow-[-3px_3px_0_0_#A768F4]
+                            group-hover:after:shadow-[-3px_3px_0_0_var(--cat-color)]
                             after:transition-all after:duration-300
 
                             before:content-['']
@@ -72,7 +74,7 @@ get_header();
                             before:rounded-bl-md
                             before:shadow-[-3px_3px_0_0_#FFFBEF]
 
-                            group-hover:before:shadow-[-3px_3px_0_0_#A768F4]
+                            group-hover:before:shadow-[-3px_3px_0_0_var(--cat-color)]
                             before:transition-all before:duration-300">
                             <span class="text-sm uppercase font-semibold">
                                 <?php

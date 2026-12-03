@@ -159,6 +159,42 @@ add_action('init', 'radio_seed_menu_categories', 20);
 
 add_post_type_support('page', 'excerpt');
 
+// Retourne la couleur (CSS) d'un article selon son champ checkbox "actu-liste".
+// Si plusieurs choix sont cochés, le premier de la liste gagne
+// (SCF retourne les choix dans l'ordre de la liste "Choices" du champ).
+function wd_couleur_actu($actu_liste) {
+
+    // Une couleur par choix. La clé = le nom du choix, en minuscules et sans accent.
+    // Ajoute une ligne si tu as d'autres choix dans ton champ.
+    $couleurs = [
+        'environnement' => 'var(--PurpleDark)',
+        'social'        => 'var(--OrangeFlash)',
+        'politique'     => 'var(--Dark)',
+        'sport'         => 'var(--Purple)',
+    ];
+
+    // Le champ checkbox retourne un tableau, mais on gère aussi un texte seul
+    if (!is_array($actu_liste)) {
+        $actu_liste = $actu_liste ? [$actu_liste] : [];
+    }
+
+    foreach ($actu_liste as $choix) {
+        // Si SCF retourne un tableau value/label, on garde la valeur
+        if (is_array($choix)) {
+            $choix = $choix['value'] ?? '';
+        }
+
+        // sanitize_title : "Environnement" devient "environnement", "Éducation" devient "education"
+        $cle = sanitize_title($choix);
+
+        if (isset($couleurs[$cle])) {
+            return $couleurs[$cle]; // le premier choix connu gagne
+        }
+    }
+
+    return 'var(--Purple)'; // couleur par défaut
+}
+
 function radio_champ_ordre_ajout()
 {
     ?>
