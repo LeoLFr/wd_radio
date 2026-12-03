@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-    const DUREE_AFFICHAGE = 4;   
-    const DUREE_TRANSITION = 1.5; 
+    const DUREE_AFFICHAGE = 4;
+    const DUREE_TRANSITION = 1.5;
 
     const slides = gsap.utils.toArray(".slide-JS");
 
@@ -13,12 +13,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let index = 0;
 
+
+
     function allerAuSuivant() {
 
         const actuel = slides[index];
 
         index = (index + 1) % slides.length;
         const suivant = slides[index];
+
+
 
         gsap.to(actuel, {
             xPercent: -100,
@@ -40,6 +44,21 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         );
     }
+
+    // gsap.to(".texte-titre-defilement1", {
+    //     x: -5000,
+    //     repeat: -1,
+    //     duration: 12,
+    //     ease: "none",
+
+    // });
+
+    gsap.to(".texte-defilement", {
+        xPercent: -50,
+        duration: 15,
+        ease: "none",
+        repeat: -1
+    });
 
     gsap.delayedCall(DUREE_AFFICHAGE, allerAuSuivant);
 });

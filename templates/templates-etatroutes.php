@@ -36,7 +36,9 @@ get_header();
 
     <div class="h-[5vh]"></div>
 
-    <h1 class="text-4xl md:text-6xl font-bold uppercase m-0">
+    <a class="text-md color border-3 rounded-xl rounded-tl-none bg-[#FF8600] p-2 my-10 text-center border-b-9 border-r-9 border-black hover:bg-[#A768F4] hover:text-white hover:border-b-6 hover:border-r-6 transition-all" href="../">RETOUR</a>
+
+    <h1 class="text-4xl md:text-6xl font-bold uppercase m-0 pt-10">
         <?php the_title(); ?></h1>
 
     <div class="h-[5vh]"></div>
