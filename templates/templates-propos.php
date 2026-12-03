@@ -29,6 +29,17 @@ $poste_admin_3 = $conseiladmin["poste-admin-3"] ?? "";
 $poste_admin_4 = $conseiladmin["poste-admin-4"] ?? "";
 $poste_admin_5 = $conseiladmin["poste-admin-5"] ?? "";
 
+// call pour récupérer les champs ACF de confidentialité
+$confidentialite = get_field("confidentialite");
+$title_confidentialite = $confidentialite["title-confidentialite"] ?? "";
+$description_confidentialite = $confidentialite["description-confidentialite"] ?? "";
+
+// call pour récupérer les champs ACF de contact
+$contact = get_field("contact");
+$title_contact = $contact["title-contact"] ?? "";
+$email_contact = $contact["mail-contact"] ?? "";
+$number_contact = $contact["number-contact"] ?? "";
+
 // voir la structure
 // var_dump($conseiladmin);
 ?>
@@ -36,27 +47,51 @@ $poste_admin_5 = $conseiladmin["poste-admin-5"] ?? "";
 <!-- header -->
 
 <?php if (has_post_thumbnail()) : ?>
-    <section class="relative w-full h-[30vh] overflow-hidden">
 
-        <?php the_post_thumbnail('full', [
-            'class' => 'absolute inset-0 w-full h-full object-cover object-center',
-            'alt' => get_the_title()
-        ]); ?>
+    <section class="relative rounded-t-xl overflow-hidden">
 
-        <div class="relative z-10 h-full flex items-center px-[5%]">
+        <?php
+        the_post_thumbnail('full', [
+            'class' => 'fixed top-0 left-0 w-full h-[30vh] object-cover object-[35%_65%] z-0',
+            'alt'   => get_the_title()
+        ]);
+        ?>
 
-            <h1 class="text-white text-4xl md:text-5xl font-bold uppercase m-0">
-                <?php the_title(); ?>
-            </h1>
+        <div class="fixed inset-0 bg-black/30 pointer-events-none z-1 h-[30vh]"></div>
 
+        <div class="relative h-[30vh] z-2">
+
+            <div class="absolute bottom-0 container">
+
+                <div class="relative w-fit">
+
+                    <div class="absolute top-0 bottom-0 left-[-100vw] right-0 bg-beige
+                        rounded-tr-xl
+                        after:content-[''] after:absolute
+                        after:bottom-0 after:-right-4
+                        after:w-4 after:h-4
+                        after:rounded-bl-xl
+                        after:shadow-[-4px_4px_0_0_#FFFBEF]">
+                    </div>
+
+                    <div class="relative py-6 pr-6 lg:pr-12">
+
+                        <h1 class="text-xl sm:text-3xl lg:text-5xl font-semibold uppercase">
+                            <?php the_title(); ?>
+                        </h1>
+
+                    </div>
+                </div>
+            </div>
         </div>
 
     </section>
+
 <?php endif; ?>
 
 <!-- section : notre mission -->
 
-<section class="bg-beige container py-[3vw]">
+<section class="bg-beige container py-[3vw] relative z-10">
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
 
@@ -127,60 +162,112 @@ $membres = [
 ];
 ?>
 
-<section class="bg-beige container py-[3vw]">
+<section class="bg-beige container py-[3vw] relative z-10">
 
-    <h2 class="mb-10 font-bold text-xl color-dark">
-        <?php echo esc_html($title_admin); ?>
-    </h2>
+<h2 class="mb-4 font-bold text-xl color-dark"><?php echo esc_html($title_admin); ?></h2>
 
-    <?php if (!empty($membres)) : ?>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
 
-        <div class="max-w-6xl mx-auto" id="carrousel-membres">
+    <?php foreach ($membres as $index => $membre) : ?>
 
-            <div class="bg-amber-100 rounded-md border-3 border-b-7 border-r-7 grid">
+        <?php if (empty($membre['nom'])) continue; ?>
 
-                <?php foreach ($membres as $index => $membre) : ?>
+        <article class="bg-amber-100 rounded-lg overflow-hidden border-3 border-b-7 border-r-7 flex flex-col">
 
-                    <div class="membre-slide col-start-1 row-start-1 p-6 flex flex-col gap-6 items-center w-full md:flex-row md:gap-10 transition-opacity duration-500 <?php echo $index === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'; ?>" data-slide="<?php echo $index; ?>">
+            <div class="relative">
 
-                        <div class="w-full md:w-1/2 membre-animation transition-all duration-500 ease-in-out">
-                            <img src="<?php echo esc_url($membre['image']['url'] ?? $membre['image']); ?>" alt="<?php echo esc_attr($membre['nom']); ?>" class="w-full h-87 object-cover rounded-lg">
-                        </div>
+                <img src="<?php echo esc_url($membre['image']['url'] ?? $membre['image']); ?>"
+                     alt="<?php echo esc_attr($membre['nom']); ?>"
+                     class="w-full h-48 object-cover">
 
-                        <div class="w-full md:w-1/2 flex flex-col gap-4 membre-animation transition-all duration-500 ease-in-out">
-
-                            <h3 class="text-2xl md:text-xl font-bold color-dark">
-                                <?php echo esc_html($membre['nom']); ?>
-                            </h3>
-
-                            <p class="text-lg italic color-dark">
-                                <?php echo esc_html($membre['poste']); ?>
-                            </p>
-
-                            <div class="text-base leading-relaxed">
-                                <?php echo wp_kses_post($membre['description']); ?>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                <?php endforeach; ?>
+                <div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent p-3 text-white">
+                    <h3 class="text-sm font-bold leading-tight"><?php echo esc_html($membre['nom']); ?></h3>
+                    <p class="text-xs italic opacity-90"><?php echo esc_html($membre['poste']); ?></p>
+                </div>
 
             </div>
 
-            <div class="flex justify-center items-center gap-6 mt-8">
+            <button type="button"
+                    class="voir-plus mt-auto cursor-pointer p-3 text-sm font-semibold color-dark hover:opacity-70 transition"
+                    data-member="<?php echo $index; ?>"
+                    aria-haspopup="dialog">
+                Voir plus
+            </button>
 
-                <button type="button" data-carousel-prev aria-label="Membre précédent" class="bg-white rounded-full w-10 h-10 flex items-center justify-center shadow hover:bg-gray-100 transition">&#8592;</button>
+        </article>
 
-                <span class="text-sm color-dark" data-carousel-counter>1 / <?php echo count($membres); ?></span>
+    <?php endforeach; ?>
 
-                <button type="button" data-carousel-next aria-label="Membre suivant" class="bg-white rounded-full w-10 h-10 flex items-center justify-center shadow hover:bg-gray-100 transition">&#8594;</button>
+</div>
 
+    <div class="hidden" id="membres-data">
+        <?php foreach ($membres as $index => $membre) : ?>
+            <?php if (empty($membre['nom'])) continue; ?>
+            <div data-member-content="<?php echo $index; ?>"
+                 data-image="<?php echo esc_url($membre['image']['url'] ?? $membre['image']); ?>"
+                 data-nom="<?php echo esc_attr($membre['nom']); ?>"
+                 data-poste="<?php echo esc_attr($membre['poste']); ?>">
+                <?php echo wp_kses_post($membre['description']); ?>
             </div>
+        <?php endforeach; ?>
+    </div>
 
+    <div id="carte-membre" class="fixed inset-0 z-50 flex items-center justify-center p-4 opacity-0 invisible pointer-events-none transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="carte-nom">
+
+        <div class="carte-backdrop absolute inset-0 bg-black/60" data-carte-close></div>
+
+      <div class="carte-content relative bg-amber-100 rounded-lg border-3 border-b-7 border-r-7 max-w-md w-full max-h-[85vh] overflow-y-auto grid md:grid-cols-2 scale-95 transition-transform duration-300">
+
+    <button type="button" class="absolute top-2 right-2 z-10 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow hover:bg-gray-100 transition" data-carte-close aria-label="Fermer"> &#10005;</button>
+
+    <img src="" alt="" class="carte-image w-full h-48 md:h-full object-cover">
+
+    <div class="p-4 flex flex-col gap-2">
+        <h3 id="carte-nom" class="carte-nom text-lg font-bold color-dark"></h3>
+        <p class="carte-poste text-sm italic color-dark"></p>
+        <div class="carte-description text-sm leading-relaxed"></div>
+    </div>
+
+    </div>
+    </div>
+
+</section>
+
+<!-- section : contact -->
+
+<section class="bg-beige container py-[3vw] relative z-10">
+
+    <h2 class="mb-4 font-bold text-xl color-dark"><?php echo esc_html($title_contact); ?></h2>
+
+    <div class="flex flex-col gap-3 text-base leading-relaxed">
+
+        <?php if (!empty($mail_contact)) : ?>
+            <a href="mailto:<?php echo esc_attr($mail_contact); ?>" class="hover:underline">
+                <?php echo esc_html($mail_contact); ?>
+            </a>
+        <?php endif; ?>
+
+        <?php if (!empty($number_contact)) : ?>
+            <?php $tel_link = preg_replace('/[^0-9+]/', '', $number_contact); ?>
+            <a href="tel:<?php echo esc_attr($tel_link); ?>" class="hover:underline">
+                <?php echo esc_html($number_contact); ?>
+            </a>
+        <?php endif; ?>
+
+    </div>
+
+</section>
+
+<!-- section : confidentialité -->
+
+<section class="bg-beige container py-[3vw] relative z-10">
+
+    <h2 class="mb-4 font-bold text-xl color-dark"><?php echo esc_html($title_confidentialite); ?></h2>
+
+    <?php if (!empty($description_confidentialite)) : ?>
+        <div class="text-base leading-relaxed">
+            <?php echo esc_html($description_confidentialite); ?>
         </div>
-
     <?php endif; ?>
 
 </section>

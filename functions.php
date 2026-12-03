@@ -41,9 +41,9 @@ function radio_enqueue_scripts_styles()
     );
 
     wp_enqueue_script(
-        "carrousel",
-        get_template_directory_uri() . "/assets/scripts/carrousel.js",
-        filemtime(get_template_directory() . "/assets/scripts/carrousel.js"),
+        "modal",
+        get_template_directory_uri() . "/assets/scripts/modal.js",
+        filemtime(get_template_directory() . "/assets/scripts/modal.js"),
         true
     );
 
