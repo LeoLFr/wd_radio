@@ -29,7 +29,8 @@ $images = [
 
     </div>
 
-    <div class="absolute inset-0 z-10 bg-black/30 pointer-events-none"></div>
+    <div class="absolute inset-0 z-20 bg-gradient-to-t from-(--color-purple-dark)/30 to-white/0 pointer-events-none"></div>
+    <div class="absolute inset-0 z-10 bg-black/40 pointer-events-none"></div>
 
 
 
@@ -37,29 +38,39 @@ $images = [
 
 
 
-        <div class="text-white uppercase grid grid-cols-4 flex-col w-full whitespace-nowrap">
+
+        <div class="text-white uppercase flex-col w-full whitespace-nowrap pt-10 hidden lg:block">
             <div class="flex w-max texte-defilement">
-                <h1 class="text-[300px] pr-30">
+                <h1 class="text-[230px] pr-30 leading-none font-semibold">
                     Radio Communautaire
                 </h1>
 
-                <h1 class="text-[300px] pr-30">
+                <h1 class="text-[230px] pr-30 leading-none font-semibold">
                     Radio Communautaire
                 </h1>
             </div>
-            <h1 class="text-end">de la Matanie</h1>
         </div>
 
-        <div class="mt-50 sm:mt-20 md:mt-0 md:grid md:grid-cols-2 w-2/3 md:w-full lg:grid-cols-4 gap-2">
-            <p class="md:col-start-1 lg:col-start-3 text-white mt-20">
-                <?php bloginfo('description'); ?>
-            </p>
-        </div>
-        <div class="text-end ml-auto md:text-start w-2/3 md:w-full md:grid md:grid-cols-2 lg:grid-cols-4 gap-2">
-            <p class="md:col-start-2 lg:col-start-4 text-white mt-5">
-                L'initiative est portée par une équipe engagée et expérimentée, soutenue par l'implication de
-                ses membres.
-            </p>
+        <h1 class="text-white text-[150px] leading-none font-semibold block lg:hidden uppercase text-center">
+            <div>
+                <div>Radio</div>
+                <div class="text-[51px] pt-3 lg:pt-0">Communautaire</div>
+            </div>
+        </h1>
+
+        <div class="lg:grid lg:grid-cols-4">
+            <h1 class="text-white text-center lg:text-start text-[61px] lg:text-[110px] uppercase mt-0 lg:mt-4 font-semibold col-span-2">de la Matanie</h1>
+            <div class="w-5/6 ml-10 col-span-1">
+                <p class="text-white mt-20">
+                    <?php bloginfo('description'); ?>
+                </p>
+            </div>
+            <div class="col-span-1 ml-10 w-5/6">
+                <p class="text-white mt-20">
+                    L'initiative est portée par une équipe engagée et expérimentée, soutenue par l'implication de
+                    ses membres.
+                </p>
+            </div>
         </div>
 
     </div>
