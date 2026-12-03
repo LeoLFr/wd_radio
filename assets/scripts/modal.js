@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         document.body.style.overflow = 'hidden';
-        carte.querySelector('[data-carte-close]').focus();
+        if (carteContent) carteContent.querySelector('[data-carte-close]').focus();
     };
 
     const fermerCarte = () => {

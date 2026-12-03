@@ -164,41 +164,34 @@ $membres = [
 
 <section class="bg-beige container py-[3vw] relative z-10">
 
-<h2 class="mb-4 font-bold text-xl color-dark"><?php echo esc_html($title_admin); ?></h2>
+    <h2 class="mb-4 font-bold text-xl color-dark"><?php echo esc_html($title_admin); ?></h2>
 
-<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
 
-    <?php foreach ($membres as $index => $membre) : ?>
+        <?php foreach ($membres as $index => $membre) : ?>
 
-        <?php if (empty($membre['nom'])) continue; ?>
+            <?php if (empty($membre['nom'])) continue; ?>
 
-        <article class="bg-amber-100 rounded-lg overflow-hidden border-3 border-b-7 border-r-7 flex flex-col">
+            <article class="bg-beige rounded-lg overflow-hidden border-3 border-b-7 border-r-7 flex flex-col">
 
-            <div class="relative">
+                <div class="relative">
 
-                <img src="<?php echo esc_url($membre['image']['url'] ?? $membre['image']); ?>"
-                     alt="<?php echo esc_attr($membre['nom']); ?>"
-                     class="w-full h-48 object-cover">
+                    <img src="<?php echo esc_url($membre['image']['url'] ?? $membre['image']); ?>" alt="<?php echo esc_attr($membre['nom']); ?>" class="w-full h-48 object-cover">
 
-                <div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent p-3 text-white">
-                    <h3 class="text-sm font-bold leading-tight"><?php echo esc_html($membre['nom']); ?></h3>
-                    <p class="text-xs italic opacity-90"><?php echo esc_html($membre['poste']); ?></p>
+                    <div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent p-3 text-white">
+                        <h3 class="text-sm font-bold leading-tight"><?php echo esc_html($membre['nom']); ?></h3>
+                        <p class="text-xs italic opacity-90"><?php echo esc_html($membre['poste']); ?></p>
+                    </div>
+
                 </div>
 
-            </div>
+                <button type="button" class="voir-plus mt-auto cursor-pointer p-3 text-sm font-semibold color-dark hover:opacity-70 transition" data-member="<?php echo $index; ?>" aria-haspopup="dialog">Voir plus</button>
 
-            <button type="button"
-                    class="voir-plus mt-auto cursor-pointer p-3 text-sm font-semibold color-dark hover:opacity-70 transition"
-                    data-member="<?php echo $index; ?>"
-                    aria-haspopup="dialog">
-                Voir plus
-            </button>
+            </article>
 
-        </article>
+        <?php endforeach; ?>
 
-    <?php endforeach; ?>
-
-</div>
+    </div>
 
     <div class="hidden" id="membres-data">
         <?php foreach ($membres as $index => $membre) : ?>
@@ -210,25 +203,6 @@ $membres = [
                 <?php echo wp_kses_post($membre['description']); ?>
             </div>
         <?php endforeach; ?>
-    </div>
-
-    <div id="carte-membre" class="fixed inset-0 z-50 flex items-center justify-center p-4 opacity-0 invisible pointer-events-none transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="carte-nom">
-
-        <div class="carte-backdrop absolute inset-0 bg-black/60" data-carte-close></div>
-
-      <div class="carte-content relative bg-amber-100 rounded-lg border-3 border-b-7 border-r-7 max-w-md w-full max-h-[85vh] overflow-y-auto grid md:grid-cols-2 scale-95 transition-transform duration-300">
-
-    <button type="button" class="absolute top-2 right-2 z-10 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow hover:bg-gray-100 transition" data-carte-close aria-label="Fermer"> &#10005;</button>
-
-    <img src="" alt="" class="carte-image w-full h-48 md:h-full object-cover">
-
-    <div class="p-4 flex flex-col gap-2">
-        <h3 id="carte-nom" class="carte-nom text-lg font-bold color-dark"></h3>
-        <p class="carte-poste text-sm italic color-dark"></p>
-        <div class="carte-description text-sm leading-relaxed"></div>
-    </div>
-
-    </div>
     </div>
 
 </section>
@@ -271,5 +245,27 @@ $membres = [
     <?php endif; ?>
 
 </section>
+
+<!-- pour la section du conseil d'administration : pop-up du membre -->
+
+<div id="carte-membre" class="fixed inset-0 z-50 flex items-center justify-center p-4 opacity-0 invisible pointer-events-none transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="carte-nom">
+
+    <div class="carte-backdrop absolute inset-0 bg-black/60" data-carte-close></div>
+
+    <div class="carte-content relative bg-beige rounded-lg border-3 border-b-7 border-r-7 w-[90%] max-w-md max-h-[85vh] overflow-y-auto scale-95 transition-transform duration-300">
+
+        <button type="button" class="absolute top-2 right-2 z-10 bg-white rounded-full w-8 h-8 flex items-center justify-center shadow hover:bg-gray-100 transition" data-carte-close aria-label="Fermer">&#10005;</button>
+
+        <img src="" alt="" class="carte-image w-full h-56 object-cover">
+
+        <div class="p-5 flex flex-col gap-2">
+            <h3 id="carte-nom" class="carte-nom text-xl font-bold color-dark"></h3>
+            <p class="carte-poste text-sm italic color-dark"></p>
+            <div class="carte-description text-sm leading-relaxed"></div>
+        </div>
+
+    </div>
+
+</div>
 
 <?php get_footer(); ?>
