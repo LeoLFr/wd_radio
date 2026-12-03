@@ -33,14 +33,19 @@ $images = [
 
 
 
-    <div class="relative z-20 h-[70vh] flex flex-col container mt-[10vh] mix-blend-difference">
+    <div class="relative z-20 h-[70vh] flex flex-col container mt-[10vh] text-shadow-lg">
 
 
 
-        <div class="text-5xl md:text-7xl xl:text-[6vw] text-white uppercase grid grid-cols-4 flex-col w-full">
-            <h1 class="col-span-4">Radio Communautaire</h1>
-            <div class="flex flex-col col-span-2 col-start-3">
-                <h1 class="">de la Matanie</h1>
+        <div class="text-white uppercase grid grid-cols-4 flex-col w-full whitespace-nowrap">
+            <div class="flex w-max texte-defilement">
+                <h1 class="text-[280px] pr-30">
+                    Radio Communautaire de la Matanie
+                </h1>
+
+                <h1 class="text-[280px] pr-30">
+                    Radio Communautaire de la Matanie
+                </h1>
             </div>
         </div>
 
