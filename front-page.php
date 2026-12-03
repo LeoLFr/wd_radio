@@ -39,14 +39,15 @@ $images = [
 
         <div class="text-white uppercase grid grid-cols-4 flex-col w-full whitespace-nowrap">
             <div class="flex w-max texte-defilement">
-                <h1 class="text-[280px] pr-30">
-                    Radio Communautaire de la Matanie
+                <h1 class="text-[300px] pr-30">
+                    Radio Communautaire
                 </h1>
 
-                <h1 class="text-[280px] pr-30">
-                    Radio Communautaire de la Matanie
+                <h1 class="text-[300px] pr-30">
+                    Radio Communautaire
                 </h1>
             </div>
+            <h1 class="text-end">de la Matanie</h1>
         </div>
 
         <div class="mt-50 sm:mt-20 md:mt-0 md:grid md:grid-cols-2 w-2/3 md:w-full lg:grid-cols-4 gap-2">
