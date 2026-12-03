@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const bouton = document.querySelector(".menu-JS");
     const label = document.querySelector(".menu-label");
     const menu = document.querySelector(".menu-overlay");
+    const barre = document.querySelector(".header-barre-JS");
     const liens = menu.querySelectorAll("a");
 
     let estOuvert = false;
@@ -23,13 +24,51 @@ document.addEventListener("DOMContentLoaded", () => {
     gsap.to(".menu-icone-2-JS", { height: 25, duration: 0.6, repeat: -1, yoyo: true });
     gsap.to(".menu-icone-3-JS", { height: 12, duration: 0.6, repeat: -1, yoyo: true, delay: 0.05 });
 
+
+    let barreCachee = false;
+    let dernierScroll = window.scrollY;
+
+    function cacherBarre() {
+        if (barreCachee) return;
+        barreCachee = true;
+        gsap.to(barre, { yPercent: -100, duration: 0.4, ease: "power3.out", overwrite: true });
+    }
+
+    function montrerBarre() {
+        if (!barreCachee) return;
+        barreCachee = false;
+        gsap.to(barre, { yPercent: 0, duration: 0.4, ease: "power3.out", overwrite: true });
+    }
+
+    window.addEventListener("scroll", () => {
+
+        if (estOuvert) return;
+
+        const scrollActuel = window.scrollY;
+        const difference = scrollActuel - dernierScroll;
+
+        if (Math.abs(difference) < 5) return;
+
+        if (scrollActuel < 100) {
+            montrerBarre();
+        } else if (difference > 0) {
+            cacherBarre();
+        } else {
+            montrerBarre();
+        }
+
+        dernierScroll = scrollActuel;
+    });
+
     function ouvrirMenu() {
 
         document.body.style.overflow = "hidden";
 
+        montrerBarre();
+
         gsap.to(menu, {
             xPercent: 0,
-            duration: 1,
+            duration: 0.85,
             ease: "menuEase",
             overwrite: true,
         });
@@ -39,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
             duration: 0.7,
             ease: "power3.out",
             stagger: 0.08,
-            delay: 0.95,
+            delay: 0.25,
             overwrite: true,
         });
 
@@ -56,7 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         gsap.to(menu, {
             xPercent: 100,
-            duration: 1,
+            duration: 0.85,
             ease: "menuEase",
             overwrite: true,
             onComplete: () => {
@@ -118,7 +157,5 @@ document.addEventListener("DOMContentLoaded", () => {
 
         gsap.delayedCall(0.3, fermerMenu);
     }
-
-    
 
 });

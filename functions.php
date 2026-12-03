@@ -41,19 +41,19 @@ function radio_enqueue_scripts_styles()
     );
 
     wp_enqueue_script(
-        "carrousel",
-        get_template_directory_uri() . "/assets/scripts/carrousel.js",
-        filemtime(get_template_directory() . "/assets/scripts/carrousel.js"),
+        "modal",
+        get_template_directory_uri() . "/assets/scripts/modal.js",
+        filemtime(get_template_directory() . "/assets/scripts/modal.js"),
         true
     );
 
-  wp_enqueue_script(
-    'radio-widget',
-    get_template_directory_uri() . '/assets/scripts/radioWidget.js',
-    [],
-    '1.0',
-    true
-  );
+    wp_enqueue_script(
+        'radio-widget',
+        get_template_directory_uri() . '/assets/scripts/radioWidget.js',
+        [],
+        '1.0',
+        true
+    );
 }
 
 add_action("wp_enqueue_scripts", "radio_enqueue_scripts_styles");
@@ -158,3 +158,95 @@ function radio_seed_menu_categories()
 add_action('init', 'radio_seed_menu_categories', 20);
 
 add_post_type_support('page', 'excerpt');
+
+// Retourne la couleur (CSS) d'un article selon son champ checkbox "actu-liste".
+// Si plusieurs choix sont cochés, le premier de la liste gagne
+// (SCF retourne les choix dans l'ordre de la liste "Choices" du champ).
+function wd_couleur_actu($actu_liste) {
+
+    // Une couleur par choix. La clé = le nom du choix, en minuscules et sans accent.
+    // Ajoute une ligne si tu as d'autres choix dans ton champ.
+    $couleurs = [
+        'environnement' => 'var(--PurpleDark)',
+        'social'        => 'var(--OrangeFlash)',
+        'politique'     => 'var(--Dark)',
+        'sport'         => 'var(--Purple)',
+    ];
+
+    // Le champ checkbox retourne un tableau, mais on gère aussi un texte seul
+    if (!is_array($actu_liste)) {
+        $actu_liste = $actu_liste ? [$actu_liste] : [];
+    }
+
+    foreach ($actu_liste as $choix) {
+        // Si SCF retourne un tableau value/label, on garde la valeur
+        if (is_array($choix)) {
+            $choix = $choix['value'] ?? '';
+        }
+
+        // sanitize_title : "Environnement" devient "environnement", "Éducation" devient "education"
+        $cle = sanitize_title($choix);
+
+        if (isset($couleurs[$cle])) {
+            return $couleurs[$cle]; // le premier choix connu gagne
+        }
+    }
+
+    return 'var(--Purple)'; // couleur par défaut
+}
+
+function radio_champ_ordre_ajout()
+{
+    ?>
+    <div class="form-field">
+        <label for="ordre">Ordre</label>
+        <input type="number" name="ordre" id="ordre" value="0">
+        <p>Plus le nombre est petit, plus la colonne est à gauche dans le menu.</p>
+    </div>
+    <?php
+}
+add_action('categorie_menu_add_form_fields', 'radio_champ_ordre_ajout');
+
+function radio_champ_ordre_modif($terme)
+{
+    $ordre = get_term_meta($terme->term_id, 'ordre', true);
+    ?>
+    <tr class="form-field">
+        <th scope="row"><label for="ordre">Ordre</label></th>
+        <td>
+            <input type="number" name="ordre" id="ordre" value="<?php echo esc_attr($ordre); ?>">
+            <p class="description">Plus le nombre est petit, plus la colonne est à gauche dans le menu.</p>
+        </td>
+    </tr>
+    <?php
+}
+add_action('categorie_menu_edit_form_fields', 'radio_champ_ordre_modif');
+
+function radio_sauvegarder_ordre($term_id)
+{
+    if (isset($_POST['ordre'])) {
+        update_term_meta($term_id, 'ordre', (int) $_POST['ordre']);
+    }
+}
+add_action('created_categorie_menu', 'radio_sauvegarder_ordre');
+add_action('edited_categorie_menu', 'radio_sauvegarder_ordre');
+
+function radio_ordre_de_depart()
+{
+    if (get_option('radio_menu_ordre_depart')) {
+        return;
+    }
+
+    $ordres = ['Découvrir' => 1, 'Écouter' => 2, 'Participer' => 3];
+
+    foreach ($ordres as $nom => $ordre) {
+        $terme = get_term_by('name', $nom, 'categorie_menu');
+
+        if ($terme && get_term_meta($terme->term_id, 'ordre', true) === '') {
+            update_term_meta($terme->term_id, 'ordre', $ordre);
+        }
+    }
+
+    update_option('radio_menu_ordre_depart', 1);
+}
+add_action('init', 'radio_ordre_de_depart', 30);
