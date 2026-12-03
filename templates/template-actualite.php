@@ -43,11 +43,51 @@ get_header();
 
                 ?>
 
-                <article class="">
+                <article class="hover:bg-purple duration-300 transition-all hover:text-white hover:cursor-pointer group rounded-md">
+
+
 
                     <?php if ($premiere_image): ?>
 
-                        <div class="w-full">
+                        <div class="w-full h-60 relative overflow-hidden">
+
+                            <div class="absolute bg-beige bottom-0 left-0 px-4 py-1 rounded-tr-md group-hover:bg-purple duration-300 transition-all                             after:content-['']
+                            after:absolute
+                            after:bottom-0
+                            after:-right-3
+                            after:w-3
+                            after:h-3
+                            after:rounded-bl-md
+                            after:shadow-[-3px_3px_0_0_#FFFBEF]
+
+                            group-hover:after:shadow-[-3px_3px_0_0_#A768F4]
+                            after:transition-all after:duration-300
+
+                            before:content-['']
+                            before:absolute
+                            before:-top-3
+                            before:left-0
+                            before:w-3
+                            before:h-3
+                            before:rounded-bl-md
+                            before:shadow-[-3px_3px_0_0_#FFFBEF]
+
+                            group-hover:before:shadow-[-3px_3px_0_0_#A768F4]
+                            before:transition-all before:duration-300">
+                            <span class="text-sm uppercase font-semibold">
+                                <?php
+                                    if (is_array($actu_liste)) {
+                                        echo esc_html(implode(", ", $actu_liste));
+                                    } else {
+                                        echo esc_html($actu_liste);
+                                    }
+                                ?>
+                            </span>
+                            </div>
+
+                            <!-- <div class="absolute top-5 left-5 px-3 py-1 bg-beige rounded-full group-hover:bg-purple duration-300 transition-all">
+                                <span class="uppercase text-sm font-semibold text-black group-hover:text-beige duration-300 transition-all">Catégorie</span>
+                            </div> -->
 
                             <?php
 
@@ -56,7 +96,7 @@ get_header();
                                     $image_url = $premiere_image["url"] ?? "";
 
                                     if ($image_url) {
-                                        echo '<img src="' . esc_url($image_url) . '" alt="' . esc_attr($premiere_image["alt"] ?? get_the_title()) . '" class="w-full object-cover">';
+                                        echo '<img src="' . esc_url($image_url) . '" alt="' . esc_attr($premiere_image["alt"] ?? get_the_title()) . '"class="h-full w-full object-cover rounded-t-md rounded-br-md">';
                                     }
 
                                 }
@@ -90,7 +130,7 @@ get_header();
                             <?php the_title(); ?>
                         </p>
 
-                        <p class="mb-5 text-neutral-600">
+                        <p class="mb-5 opacity-80">
                             <?php echo esc_html(wp_trim_words(get_the_excerpt(), 15, " [...]")); ?>
                         </p>
 

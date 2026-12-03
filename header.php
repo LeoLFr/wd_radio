@@ -11,6 +11,18 @@ if (is_wp_error($categories_menu)) {
     $categories_menu = [];
 }
 
+usort($categories_menu, function ($a, $b) {
+    $ordreA = (int) get_term_meta($a->term_id, 'ordre', true);
+    $ordreB = (int) get_term_meta($b->term_id, 'ordre', true);
+
+    // Si l'ordre est le même, on garde l'ordre de création
+    if ($ordreA === $ordreB) {
+        return $a->term_id - $b->term_id;
+    }
+
+    return $ordreA - $ordreB;
+});
+
 $colonnes = [];
 
 foreach ($categories_menu as $categorie) {
@@ -49,7 +61,7 @@ foreach ($categories_menu as $categorie) {
 
     <header class="fixed z-99 top-0 w-full">
 
-        <div class="relative z-10 flex justify-between py-5 container">
+        <div class="header-barre-JS relative z-10 flex justify-between py-5 container">
 
             <div class="flex items-center">
                 <div class="h-12 w-19 object-cover flex items-center bg-beige rounded-lg px-1 py-3 cursor-pointer">
