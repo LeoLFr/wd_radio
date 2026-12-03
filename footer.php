@@ -61,7 +61,7 @@
       </div>
 
       <!-- frequence -->
-      <p class="mt-2 text-6xl font-bold leading-none tracking-tight max-lg:col-start-1 max-lg:row-span-2 max-lg:row-start-1 max-lg:mt-0 max-lg:text-4xl"><span class="text-neutral-400">0</span>88.5</p>
+      <p class="mt-2 text-6xl font-bold leading-none tracking-tight max-lg:col-start-1 max-lg:row-span-2 max-lg:row-start-1 max-lg:mt-0 max-lg:text-4xl">88.5</p>
 
       <!-- prochain titre -->
       <div class="mt-3 max-lg:col-start-2 max-lg:row-start-2 max-lg:mt-0 max-lg:flex max-lg:min-w-0 max-lg:gap-1">
