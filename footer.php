@@ -47,10 +47,12 @@
 
 <div id="radio-widget" data-stream="" class="fixed bottom-6 right-6 z-999 w-70 select-none max-lg:bottom-0 max-lg:left-0 max-lg:right-0 max-lg:w-full">
 
-  <div id="radio-card" class="w-full rounded-[28px] border-2 border-purple-dark bg-purple p-3.5 font-sans shadow-[0_12px_32px_rgba(0,0,0,0.15)] max-lg:flex max-lg:items-center max-lg:gap-3 max-lg:rounded-none max-lg:border-x-0 max-lg:border-b-0 max-lg:p-2.5 max-lg:pb-[calc(0.625rem+env(safe-area-inset-bottom))] max-lg:shadow-[0_-6px_20px_rgba(0,0,0,0.15)]">
+  <!-- <img src="<?php echo get_template_directory_uri(); ?>/assets/images/vinyle.png" class="z-999 h-52 w-50 object-contain absolute left-1/2 -translate-x-1/2 -top-24" alt="Vinyle radio"> -->
+
+  <div id="radio-card" class="relative z-9999 w-full rounded-2xl border-2 border-purple-dark bg-purple p-1 font-sans shadow-[0_12px_32px_rgba(0,0,0,0.15)] max-lg:flex max-lg:items-center max-lg:gap-3 max-lg:rounded-none max-lg:border-x-0 max-lg:border-b-0 max-lg:p-2.5 max-lg:pb-[calc(0.625rem+env(safe-area-inset-bottom))] max-lg:shadow-[0_-6px_20px_rgba(0,0,0,0.15)]">
 
 
-    <div id="radio-handle" class="rounded-[22px] border-2 border-purple-dark bg-beige px-4 pb-4 pt-3 text-center text-dark lg:cursor-grab lg:touch-none lg:active:cursor-grabbing max-lg:order-1 max-lg:grid max-lg:min-w-0 max-lg:flex-1 max-lg:grid-cols-[auto_1fr] max-lg:items-center max-lg:gap-x-3 max-lg:rounded-2xl max-lg:px-3 max-lg:py-2 max-lg:text-left">
+    <div class="rounded-xl bg-beige px-6 pb-4 pt-3 text-center text-dark max-lg:order-1 max-lg:grid max-lg:min-w-0 max-lg:flex-1 max-lg:grid-cols-[auto_1fr] max-lg:items-center max-lg:gap-x-3 max-lg:rounded-2xl max-lg:px-3 max-lg:py-2 max-lg:text-left">
 
       <!-- en direct -->
       <div class="flex items-center justify-end gap-2 text-sm font-bold text-orange-flash max-lg:col-start-2 max-lg:row-start-1 max-lg:justify-start max-lg:text-xs">
@@ -59,16 +61,17 @@
       </div>
 
       <!-- frequence -->
-      <p class="mt-2 text-6xl font-extrabold leading-none tracking-tight max-lg:col-start-1 max-lg:row-span-2 max-lg:row-start-1 max-lg:mt-0 max-lg:text-4xl">88.5</p>
+      <p class="mt-2 text-6xl font-bold leading-none tracking-tight max-lg:col-start-1 max-lg:row-span-2 max-lg:row-start-1 max-lg:mt-0 max-lg:text-4xl">88.5</p>
 
       <!-- prochain titre -->
       <div class="mt-3 max-lg:col-start-2 max-lg:row-start-2 max-lg:mt-0 max-lg:flex max-lg:min-w-0 max-lg:gap-1">
         <p class="text-xs font-bold max-lg:shrink-0">Prochain titre :</p>
-        <p id="radio-next" class="text-sm font-bold leading-tight max-lg:min-w-0 max-lg:truncate max-lg:text-xs">Titre</p>
+        <p id="radio-next" class="text-sm font-semibold text-neutral-400 leading-tight max-lg:min-w-0 max-lg:truncate max-lg:text-xs">Titre</p>
       </div>
     </div>
 
-    <button type="button" id="radio-play" aria-label="Lecture / pause" class="mt-3 flex h-16 w-full items-center justify-center rounded-2xl bg-purple-dark transition hover:brightness-125 active:scale-[0.98] max-lg:order-3 max-lg:mt-0 max-lg:h-14 max-lg:w-14 max-lg:shrink-0">
+    <div class="w-full justify-center items-center flex flex-col">
+    <button type="button" id="radio-play" aria-label="Lecture / pause" class="mt-3 flex h-16 w-1/2 items-center justify-center rounded-2xl bg-beige/20 transition hover:brightness-125 active:scale-[0.98] max-lg:order-3 max-lg:mt-0 max-lg:h-14 max-lg:w-14 max-lg:shrink-0">
 
       <!-- icone -->
       <svg id="radio-icon-play" viewBox="0 0 24 24" class="size-9 text-beige max-lg:size-7" fill="currentColor">
@@ -81,9 +84,10 @@
         <span class="h-9 w-3 rounded-full bg-beige max-lg:h-7 max-lg:w-2.5"></span>
       </span>
     </button>
+    </div>
 
     <!-- barre son -->
-    <div class="mt-3 flex items-center gap-1 px-2 max-lg:order-2 max-lg:mt-0 max-lg:w-36 max-lg:shrink-0 max-md:hidden">
+    <div class="mt-3 flex items-center gap-1 px-2 max-lg:order-2 max-lg:mt-0 max-lg:w-36 max-lg:shrink-0 max-md:hidden mb-2">
 
       <svg viewBox="0 0 24 24" class="size-5 shrink-0 text-beige" fill="currentColor">
         <path d="M3 9v6h4l5 4V5L7 9H3Z" />
