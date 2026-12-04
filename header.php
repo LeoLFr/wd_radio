@@ -15,7 +15,6 @@ usort($categories_menu, function ($a, $b) {
     $ordreA = (int) get_term_meta($a->term_id, 'ordre', true);
     $ordreB = (int) get_term_meta($b->term_id, 'ordre', true);
 
-    // Si l'ordre est le même, on garde l'ordre de création
     if ($ordreA === $ordreB) {
         return $a->term_id - $b->term_id;
     }

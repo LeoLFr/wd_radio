@@ -250,3 +250,48 @@ function radio_ordre_de_depart()
     update_option('radio_menu_ordre_depart', 1);
 }
 add_action('init', 'radio_ordre_de_depart', 30);
+
+
+// ---------- Custom post types ----------
+
+function radio_register_post_types()
+{
+    // Actualité
+    register_post_type('actualite', [
+        'labels' => [
+            'name'          => 'Actualités',
+            'singular_name' => 'Actualité',
+            'menu_name'     => 'Actualités',
+            'all_items'     => 'Toutes les actualités',
+            'add_new_item'  => 'Ajouter une actualité',
+            'edit_item'     => 'Modifier l\'actualité',
+        ],
+        'public'        => true,
+        'has_archive'   => false,
+        'rewrite'       => ['slug' => 'actualite'],
+        'menu_icon'     => 'dashicons-megaphone',
+        'menu_position' => 5,
+        'supports'      => ['title', 'editor', 'thumbnail', 'excerpt'],
+        'show_in_rest'  => true,
+    ]);
+
+    // Émission
+    register_post_type('emission', [
+        'labels' => [
+            'name'          => 'Émissions',
+            'singular_name' => 'Émission',
+            'menu_name'     => 'Émissions',
+            'all_items'     => 'Toutes les émissions',
+            'add_new_item'  => 'Ajouter une émission',
+            'edit_item'     => 'Modifier l\'émission',
+        ],
+        'public'        => true,
+        'has_archive'   => false,
+        'rewrite'       => ['slug' => 'emission'],
+        'menu_icon'     => 'dashicons-microphone',
+        'menu_position' => 6,
+        'supports'      => ['title', 'editor', 'thumbnail', 'excerpt'],
+        'show_in_rest'  => true,
+    ]);
+}
+add_action('init', 'radio_register_post_types');
