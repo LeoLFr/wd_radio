@@ -34,29 +34,14 @@ $images = [
 
 
 
-    <div class="relative z-20 h-[70vh] flex flex-col container mt-[10vh] text-shadow-lg">
+    <div class="relative z-20 h-[70vh] flex flex-col container mt-[17vh] text-shadow-lg">
 
-
-
-
-        <div class="text-white uppercase flex-col w-full whitespace-nowrap pt-10 hidden lg:block">
-            <div class="flex w-max texte-defilement">
-                <h1 class="text-[230px] pr-30 leading-none font-semibold">
-                    Radio Communautaire
-                </h1>
-
-                <h1 class="text-[230px] pr-30 leading-none font-semibold">
-                    Radio Communautaire
-                </h1>
-            </div>
-        </div>
-
-        <h1 class="text-white text-[150px] leading-none font-semibold block lg:hidden uppercase text-center">
+        <!-- <h1 class="text-white text-[150px] leading-none font-semibold block lg:hidden uppercase text-center">
             <div>
                 <div>Radio</div>
                 <div class="text-[51px] pt-3 lg:pt-0">Communautaire</div>
             </div>
-        </h1>
+        </h1> -->
 
         <div class="lg:grid lg:grid-cols-4">
             <h1 class="text-white text-center lg:text-start text-[61px] lg:text-[110px] uppercase mt-0 lg:mt-4 font-semibold col-span-2">de la Matanie</h1>
@@ -70,6 +55,18 @@ $images = [
                     L'initiative est portée par une équipe engagée et expérimentée, soutenue par l'implication de
                     ses membres.
                 </p>
+            </div>
+        </div>
+
+                <div class="text-white uppercase flex-col w-full whitespace-nowrap pt-10 hidden lg:block">
+            <div class="flex w-max texte-defilement">
+                <h1 class="text-[250px] pr-30 leading-none">
+                    Radio Communautaire
+                </h1>
+
+                <h1 class="text-[250px] pr-30 leading-none">
+                    Radio Communautaire
+                </h1>
             </div>
         </div>
 
