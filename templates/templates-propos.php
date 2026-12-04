@@ -37,7 +37,7 @@ $description_confidentialite = $confidentialite["description-confidentialite"] ?
 // call pour récupérer les champs ACF de contact
 $contact = get_field("contact");
 $title_contact = $contact["title-contact"] ?? "";
-$email_contact = $contact["mail-contact"] ?? "";
+$mail_contact = $contact["mail-contact"] ?? "";
 $number_contact = $contact["number-contact"] ?? "";
 
 // voir la structure
@@ -65,14 +65,7 @@ $number_contact = $contact["number-contact"] ?? "";
 
                 <div class="relative w-fit">
 
-                    <div class="absolute top-0 bottom-0 left-[-100vw] right-0 bg-beige
-                        rounded-tr-xl
-                        after:content-[''] after:absolute
-                        after:bottom-0 after:-right-4
-                        after:w-4 after:h-4
-                        after:rounded-bl-xl
-                        after:shadow-[-4px_4px_0_0_#FFFBEF]">
-                    </div>
+                    <div class="absolute top-0 bottom-0 left-[-100vw] right-0 bg-beige rounded-tr-xl after:content-[''] after:absolute after:bottom-0 after:-right-4 after:w-4 after:h-4 after:rounded-bl-xl after:shadow-[-4px_4px_0_0_#FFFBEF]"></div>
 
                     <div class="relative py-6 pr-6 lg:pr-12">
 
