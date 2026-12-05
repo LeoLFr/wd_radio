@@ -25,40 +25,55 @@ document.addEventListener("DOMContentLoaded", () => {
     gsap.to(".menu-icone-3-JS", { height: 12, duration: 0.6, repeat: -1, yoyo: true, delay: 0.05 });
 
 
-    let barreCachee = false;
-    let dernierScroll = window.scrollY;
 
-    function cacherBarre() {
-        if (barreCachee) return;
-        barreCachee = true;
-        gsap.to(barre, { yPercent: -100, duration: 0.4, ease: "power3.out", overwrite: true });
-    }
+let barreCachee = false;
+let dernierScroll = window.scrollY;
 
-    function montrerBarre() {
-        if (!barreCachee) return;
-        barreCachee = false;
-        gsap.to(barre, { yPercent: 0, duration: 0.4, ease: "power3.out", overwrite: true });
-    }
+function cacherBarre() {
+    if (barreCachee) return;
+    barreCachee = true;
 
-    window.addEventListener("scroll", () => {
-
-        if (estOuvert) return;
-
-        const scrollActuel = window.scrollY;
-        const difference = scrollActuel - dernierScroll;
-
-        if (Math.abs(difference) < 5) return;
-
-        if (scrollActuel < 100) {
-            montrerBarre();
-        } else if (difference > 0) {
-            cacherBarre();
-        } else {
-            montrerBarre();
-        }
-
-        dernierScroll = scrollActuel;
+    gsap.to(barre, {
+        yPercent: -100,
+        duration: 0.3,
+        ease: "power2.out",
+        overwrite: true
     });
+}
+
+function montrerBarre() {
+    if (!barreCachee) return;
+    barreCachee = false;
+
+    gsap.to(barre, {
+        yPercent: 0,
+        duration: 0.3,
+        ease: "power2.out",
+        overwrite: true
+    });
+}
+
+window.addEventListener("scroll", () => {
+
+    if (estOuvert) return;
+
+    const scrollActuel = window.scrollY;
+    const difference = scrollActuel - dernierScroll;
+
+    if (scrollActuel <= 50) {
+        montrerBarre();
+    } 
+    else if (difference > 0) {
+        cacherBarre();
+    } 
+    else if (difference < 0) {
+        montrerBarre();
+    }
+
+    dernierScroll = scrollActuel;
+
+}, { passive: true });
+
 
     function ouvrirMenu() {
 

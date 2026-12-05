@@ -58,12 +58,31 @@ function radio_enqueue_scripts_styles()
 
 add_action("wp_enqueue_scripts", "radio_enqueue_scripts_styles");
 
+
 // Lenis
 function enqueue_lenis_scripts() {
-    wp_enqueue_script('lenis', get_template_directory_uri() . '/assets/scripts/lenis.js', array(), null, true);
-    wp_enqueue_script('lenis-init', get_template_directory_uri() . '/assets/scripts/lenis.js', array('lenis'), null, true);
+
+    wp_enqueue_script(
+        'lenis',
+        'https://unpkg.com/lenis@1.3.11/dist/lenis.min.js',
+        [],
+        '1.3.11',
+        true
+    );
+
+    wp_enqueue_script(
+        'lenis-init',
+        get_template_directory_uri() . '/assets/scripts/lenis.js',
+        ['lenis'],
+        filemtime(get_template_directory() . '/assets/scripts/lenis.js'),
+        true
+    );
 }
+
 add_action('wp_enqueue_scripts', 'enqueue_lenis_scripts');
+
+
+
 
 function charger_font_awesome() {
     wp_enqueue_style(
@@ -75,6 +94,10 @@ function charger_font_awesome() {
 }
 add_action('wp_enqueue_scripts', 'charger_font_awesome');
 
+
+
+
+
 function charger_font_heroicons() {
     wp_enqueue_style(
         'font-awesome',
@@ -84,6 +107,11 @@ function charger_font_heroicons() {
     );
 }
 add_action('wp_enqueue_scripts', 'charger_font_awesome');
+
+
+
+
+
 
 function radio_setup_theme()
 {
@@ -118,6 +146,11 @@ function radio_setup_theme()
 }
 add_action("after_setup_theme", "radio_setup_theme");
 
+
+
+
+
+
 function radio_register_menu_categories()
 {
     register_taxonomy('categorie_menu', 'page', [
@@ -141,6 +174,11 @@ function radio_register_menu_categories()
 }
 add_action('init', 'radio_register_menu_categories');
 
+
+
+
+
+
 function radio_seed_menu_categories()
 {
     if (get_option('radio_menu_categories_seeded')) {
@@ -159,13 +197,12 @@ add_action('init', 'radio_seed_menu_categories', 20);
 
 add_post_type_support('page', 'excerpt');
 
-// Retourne la couleur (CSS) d'un article selon son champ checkbox "actu-liste".
-// Si plusieurs choix sont cochés, le premier de la liste gagne
-// (SCF retourne les choix dans l'ordre de la liste "Choices" du champ).
+
+
+
+
 function wd_couleur_actu($actu_liste) {
 
-    // Une couleur par choix. La clé = le nom du choix, en minuscules et sans accent.
-    // Ajoute une ligne si tu as d'autres choix dans ton champ.
     $couleurs = [
         'environnement' => 'var(--PurpleDark)',
         'social'        => 'var(--OrangeFlash)',
@@ -173,27 +210,28 @@ function wd_couleur_actu($actu_liste) {
         'sport'         => 'var(--Purple)',
     ];
 
-    // Le champ checkbox retourne un tableau, mais on gère aussi un texte seul
     if (!is_array($actu_liste)) {
         $actu_liste = $actu_liste ? [$actu_liste] : [];
     }
 
     foreach ($actu_liste as $choix) {
-        // Si SCF retourne un tableau value/label, on garde la valeur
+  
         if (is_array($choix)) {
             $choix = $choix['value'] ?? '';
         }
 
-        // sanitize_title : "Environnement" devient "environnement", "Éducation" devient "education"
         $cle = sanitize_title($choix);
 
         if (isset($couleurs[$cle])) {
-            return $couleurs[$cle]; // le premier choix connu gagne
+            return $couleurs[$cle];
         }
     }
 
-    return 'var(--Purple)'; // couleur par défaut
+    return 'var(--Purple)';
 }
+
+
+
 
 function radio_champ_ordre_ajout()
 {
@@ -206,6 +244,9 @@ function radio_champ_ordre_ajout()
     <?php
 }
 add_action('categorie_menu_add_form_fields', 'radio_champ_ordre_ajout');
+
+
+
 
 function radio_champ_ordre_modif($terme)
 {
@@ -222,6 +263,10 @@ function radio_champ_ordre_modif($terme)
 }
 add_action('categorie_menu_edit_form_fields', 'radio_champ_ordre_modif');
 
+
+
+
+
 function radio_sauvegarder_ordre($term_id)
 {
     if (isset($_POST['ordre'])) {
@@ -230,6 +275,11 @@ function radio_sauvegarder_ordre($term_id)
 }
 add_action('created_categorie_menu', 'radio_sauvegarder_ordre');
 add_action('edited_categorie_menu', 'radio_sauvegarder_ordre');
+
+
+
+
+
 
 function radio_ordre_de_depart()
 {
@@ -250,6 +300,8 @@ function radio_ordre_de_depart()
     update_option('radio_menu_ordre_depart', 1);
 }
 add_action('init', 'radio_ordre_de_depart', 30);
+
+
 
 
 // ---------- Custom post types ----------

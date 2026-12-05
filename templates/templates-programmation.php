@@ -6,23 +6,24 @@ Template Name: Programmation
 
 */
 
-get_header();
+get_header(); 
 
 ?>
 
+<section class="bg-beige">
 
-<section>
+<div class="h-[15vh] bg-beige"></div>
 
+<div class="container">
 
-<div class="py-22 px-4">
-    <div class= "ml-50 flex gap-10 px-4 py-4 rounded-1xl w-fit">
-        <a class="text-black cursor-pointer hover:bg-black hover:text-white">Lundi</a>
-        <a class="text-black cursor-pointer hover:bg-black hover:text-white">Mardi</a>
-        <a class="text-black cursor-pointer hover:bg-black hover:text-white">Mercredi</a>
-        <a class="text-black cursor-pointer hover:bg-black hover:text-white">Jeudi</a>
-        <a class="text-black cursor-pointer hover:bg-black hover:text-white">Vendredi</a>
-        <a class="text-black cursor-pointer hover:bg-black hover:text-white">Samedi</a>
-        <a class="text-black cursor-pointer hover:bg-black hover:text-white">Dimanche</a>
+    <div class= "ml-50 flex gap-5 px-2 py-2 rounded-md w-fit bg-dark">
+        <a class="text-beige cursor-pointer hover:bg-beige hover:text-dark px-4 py-2 rounded-md">Lundi</a>
+        <a class="text-beige cursor-pointer hover:bg-beige hover:text-dark px-4 py-2 rounded-md">Mardi</a>
+        <a class="text-beige cursor-pointer hover:bg-beige hover:text-dark px-4 py-2 rounded-md">Mercredi</a>
+        <a class="text-beige cursor-pointer hover:bg-beige hover:text-dark px-4 py-2 rounded-md">Jeudi</a>
+        <a class="text-beige cursor-pointer hover:bg-beige hover:text-dark px-4 py-2 rounded-md">Vendredi</a>
+        <a class="text-beige cursor-pointer hover:bg-beige hover:text-dark px-4 py-2 rounded-md">Samedi</a>
+        <a class="text-beige cursor-pointer hover:bg-beige hover:text-dark px-4 py-2 rounded-md">Dimanche</a>
     </div>
 
     <div class="flex gap-20">
