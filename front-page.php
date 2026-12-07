@@ -182,7 +182,7 @@ $title_utilitaires = $utilitaires["title-utilitaires"] ?? "";
             </div>
         </div>
         <div class="grid grid-cols-3 gap-5 mx-50 whitespace-nowrap">
-            <a class="text-xl color border-3 rounded-xl rounded-tl-none bg-[#FF8600] p-2 mx-30 my-10 text-center border-b-9 border-r-9" href="./etats-des-routes">VOIR PLUS</a>
+            <a class="text-xl color border-3 rounded-xl rounded-tl-none bg-[#FF8600] p-2 mx-30 my-10 text-center border-b-9 border-r-9" href="./etatsdesroutes">VOIR PLUS</a>
 
         </div>
 

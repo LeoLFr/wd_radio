@@ -350,23 +350,25 @@ function radio_register_post_types()
         'show_in_rest'  => true,
     ]);
 
-    // États des routes
-    register_post_type('etats-des-routes', [
-        'labels' => [
-            'name'          => 'États des routes',
-            'singular_name' => 'Alerte',
-            'menu_name'     => 'États des routes',
-            'all_items'     => 'Toutes les alertes',
-            'add_new_item'  => 'Ajouter une alerte',
-            'edit_item'     => 'Modifier une alerte',
-        ],
-        'public'        => true,
-        'has_archive'   => false,
-        'rewrite'       => ['slug' => 'etats-des-routes'],
-        'menu_icon'     => 'dashicons-car',
-        'menu_position' => 6,
-        'supports'      => ['title', 'editor', 'thumbnail', 'excerpt'],
-        'show_in_rest'  => true,
-    ]);
+
+// États des routes
+register_post_type('etatsdesroutes', [
+    'labels' => [
+        'name'          => 'États des routes',
+        'singular_name' => 'Alerte',
+        'menu_name'     => 'États des routes',
+        'all_items'     => 'Toutes les alertes',
+        'add_new_item'  => 'Ajouter une alerte',
+        'edit_item'     => 'Modifier une alerte',
+    ],
+    'public'        => true,
+    'has_archive'   => false,
+    'rewrite'       => ['slug' => 'etatsdesroutes'],
+    'menu_icon'     => 'dashicons-car',
+    'menu_position' => 6,
+    'supports'      => ['title', 'editor', 'thumbnail', 'excerpt'],
+    'show_in_rest'  => true,
+]);
+
 }
 add_action('init', 'radio_register_post_types');
