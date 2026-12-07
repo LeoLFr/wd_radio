@@ -1,48 +1,43 @@
-<?php
 
-if (has_category('actualites')) {
-    include get_template_directory() . '/single-actualite.php';
-    return;
-}
+<?php
 
 get_header();
 
 ?>
 
+<section class="bg-beige min-h-screen">
 
-<section class="min-h-screen">
-    <?php
-    $lieux = get_field("lieux");
-    ?>
+    <div class="h-[15vh]"></div>
 
-    <article class="w-full">
-        <div class="w-full h-[50vh] overflow-hidden pb-10">
+    <div class="container">
 
-            <?php the_post_thumbnail('large', [
-                'class' => 'w-full h-full object-cover object-center'
-            ]); ?>
+        <?php while (have_posts()) : the_post(); ?>
 
-        </div>
-        <div class="container">
-            <a class="text-md color border-3 rounded-xl rounded-tl-none bg-[#FF8600] p-2 my-10 text-center border-b-9 border-r-9 border-black hover:bg-[#A768F4] hover:text-white hover:border-b-6 hover:border-r-6 transition-all" href="./etat-des-routes">RETOUR</a>
+            <article class="w-full">
 
-            <p class="text-4xl md:text-6xl font-bold uppercase m-0whitespace-nowrap mt-8"><?php the_title(); ?></p>
+                <h1 class="text-5xl font-bold leading-tight mb-8 max-w-4xl">
+                    <?php the_title(); ?>
+                </h1>
 
-            <?php // On affiche les lieux seulement s'il y en a (sinon implode() plante) 
-            ?>
-            <?php if (is_array($lieux) && !empty($lieux)) : ?>
-                <p class="text-lg opacity-60 font-semibold mt-3 mb-8"><?php echo esc_html(implode(', ', $lieux)); ?></p>
-            <?php endif; ?>
+                <?php if (has_post_thumbnail()) : ?>
 
-            <div class="pb-15">
-                <div class="bg-(--color-beige) w-full rounded-md border-3 border-b-7 border-r-7 p-8">
+                    <?php the_post_thumbnail('full', [
+                        'class' => 'w-full max-h-[60vh] object-cover rounded-md mb-10',
+                        'alt' => get_the_title()
+                    ]); ?>
+
+                <?php endif; ?>
+
+                <div class="lg:w-2/3 w-full text-neutral-600 mt-1">
                     <?php the_content(); ?>
                 </div>
-            </div>
 
-        </div>
+            </article>
 
-    </article>
+        <?php endwhile; ?>
+
+    </div>
+
 </section>
 
-<?php get_footer();
+<?php get_footer(); ?>
