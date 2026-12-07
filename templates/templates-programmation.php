@@ -158,9 +158,16 @@ foreach ($programme as $jour => $liste) {
                             <?php echo esc_html($debut_texte); ?>
                         </p>
 
+                        <div class="flex flex-col w-full">
+                        <div>
+                            <h2 class="text-2xl font-semibold">
+                                <?php echo esc_html($emission["titre"]); ?>
+                            </h2>
+                        </div>
+
                         <div
                             style="--slot-color: <?php echo esc_attr($periode["couleur"]); ?>; --slot-text: <?php echo esc_attr($periode["texte"]); ?>"
-                            class="relative flex-1 flex flex-col md:flex-row gap-5 border-(--slot-color) mt-6 px-5 py-5 hover:bg-(--slot-color) hover:text-(--slot-text)">
+                            class="relative flex-1 flex flex-col md:flex-row gap-5 bg-dark/10 mt-6 px-5 py-5 hover:bg-(--slot-color) hover:text-(--slot-text)">
 
                             <a href="<?php echo esc_url($emission["lien"]); ?>" class="absolute inset-0 z-10" aria-label="<?php echo esc_attr($emission["titre"]); ?>"></a>
 
@@ -178,10 +185,6 @@ foreach ($programme as $jour => $liste) {
                                 <p class="text-sm uppercase font-semibold opacity-80 mb-2">
                                     <?php echo esc_html($periode["label"]); ?>
                                 </p>
-
-                                <h2 class="text-2xl font-semibold mb-2">
-                                    <?php echo esc_html($emission["titre"]); ?>
-                                </h2>
 
                                 <?php if ($emission["animateur"]) : ?>
 
@@ -206,6 +209,7 @@ foreach ($programme as $jour => $liste) {
                             </div>
 
                         </div>
+                    </div>
 
                     </div>
 

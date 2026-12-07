@@ -370,5 +370,24 @@ register_post_type('etatsdesroutes', [
     'show_in_rest'  => true,
 ]);
 
+// Vtrine locale
+register_post_type('vitrinelocale', [
+    'labels' => [
+        'name'          => 'Vitrine locale',
+        'singular_name' => 'Vitrine',
+        'menu_name'     => 'Vitrine locale',
+        'all_items'     => 'Toutes les annonces',
+        'add_new_item'  => 'Ajouter une annonce',
+        'edit_item'     => 'Modifier une annonce',
+    ],
+    'public'        => true,
+    'has_archive'   => false,
+    'rewrite'       => ['slug' => 'vitrinelocale'],
+    'menu_icon'     => 'dashicons-grid-view',
+    'menu_position' => 6,
+    'supports'      => ['title', 'editor', 'thumbnail', 'excerpt'],
+    'show_in_rest'  => true,
+]);
+
 }
 add_action('init', 'radio_register_post_types');

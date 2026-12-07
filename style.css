@@ -9,6 +9,7 @@
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
     --color-amber-100: oklch(96.2% 0.059 95.617);
+    --color-neutral-200: oklch(92.2% 0 none);
     --color-neutral-400: oklch(70.8% 0 none);
     --color-neutral-600: oklch(43.9% 0 none);
     --color-black: #000;
@@ -830,11 +831,20 @@
   .bg-dark {
     background-color: var(--Dark);
   }
+  .bg-dark\/10 {
+    background-color: var(--Dark);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--Dark) 10%, transparent);
+    }
+  }
   .bg-dark\/70 {
     background-color: var(--Dark);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--Dark) 70%, transparent);
     }
+  }
+  .bg-neutral-200 {
+    background-color: var(--color-neutral-200);
   }
   .bg-orange-flash {
     background-color: var(--OrangeFlash);
