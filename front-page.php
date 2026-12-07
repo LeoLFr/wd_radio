@@ -13,15 +13,15 @@ $images = [
 
 ?>
 
-<section class="relative w-full h-[70vh] overflow-hidden">
+<section class="relative w-full h-[92vh] overflow-hidden">
 
-    <div class="absolute inset-0 overflow-hidden h-800 z-0">
+    <div class="absolute inset-0 overflow-hidden h-screen w-full z-0">
 
         <?php foreach ($images as $image): ?>
             <?php if ($image): ?>
 
                 <div class="slide-JS absolute inset-0">
-                    <img src="<?php echo esc_url($image['url']); ?>" alt="<?php echo esc_attr($image['alt']); ?>" class="w-full h-[90vh] xl:h-[80vh] object-cover">
+                    <img src="<?php echo esc_url($image['url']); ?>" alt="<?php echo esc_attr($image['alt']); ?>" class="w-full h-screen object-cover">
                 </div>
 
             <?php endif; ?>
@@ -29,47 +29,50 @@ $images = [
 
     </div>
 
-    <div class="absolute inset-0 z-20 bg-gradient-to-t from-(--color-purple-dark)/30 to-white/0 pointer-events-none"></div>
-    <div class="absolute inset-0 z-10 bg-black/40 pointer-events-none"></div>
+    <div class="absolute inset-0 z-20 bg-gradient-to-t from-(--color-purple-dark)/20 to-white/0 pointer-events-none"></div>
+    <div class="absolute inset-0 z-10 bg-black/50 pointer-events-none"></div>
 
+    <div class="relative z-20 h-[92vh] flex flex-col justify-between container  text-shadow-lg">
 
-
-    <div class="relative z-20 h-[70vh] flex flex-col container mt-[17vh] text-shadow-lg">
-
-        <!-- <h1 class="text-white text-[150px] leading-none font-semibold block lg:hidden uppercase text-center">
-            <div>
-                <div>Radio</div>
-                <div class="text-[51px] pt-3 lg:pt-0">Communautaire</div>
-            </div>
-        </h1> -->
-
-        <div class="lg:grid lg:grid-cols-4">
-            <h1 class="text-white text-center lg:text-start text-[61px] lg:text-[110px] uppercase mt-0 lg:mt-4 font-semibold col-span-2">de la Matanie</h1>
-            <div class="w-5/6 ml-10 col-span-1">
+        <!-- <div class="lg:grid lg:grid-cols-4 mt-[15vh] gap-10">
+            <div class="col-start-3">
                 <p class="text-white mt-20">
                     <?php bloginfo('description'); ?>
                 </p>
             </div>
-            <div class="col-span-1 ml-10 w-5/6">
+
+            <div class="col-start-4">
                 <p class="text-white mt-20">
                     L'initiative est portée par une équipe engagée et expérimentée, soutenue par l'implication de
                     ses membres.
                 </p>
             </div>
-        </div>
 
-                <div class="text-white uppercase flex-col w-full whitespace-nowrap pt-10 hidden lg:block">
-            <div class="flex w-max texte-defilement">
-                <h1 class="text-[250px] pr-30 leading-none">
+        </div> -->
+
+        <div></div>
+
+        <div class="text-white uppercase flex-col w-full pt-10">
+            <div class="grid grid-cols-4 gap-10">
+                <h1 class="text-white text-5xl uppercase font-semibold col-start-1 lg:-mb-8  lg:block hidden col-span-4">de la Matanie</h1>
+            </div>
+
+            <div class="md:flex w-max texte-defilement lg:mb-0 mb-5 hidden">
+                <h1 class="lg:text-[300px] md:text-[150px] text-8xl md:pr-25 pr-15 leading-none">
                     Radio Communautaire
                 </h1>
 
-                <h1 class="text-[250px] pr-30 leading-none">
+                <h1 class="lg:text-[300px] md:text-[150px] text-8xl md:pr-25 pr-15 leading-none">
                     Radio Communautaire
                 </h1>
             </div>
-        </div>
 
+            <div class="md:hidden block mb-5">
+                <h1 class="text-5xl uppercase font-semibold leading-10">Radio Communautaire</h1>
+                <h1 class="text-white text-5xl uppercase font-semibold lg:hidden block -mt-1">de la Matanie</h1>
+            </div>
+        </div>
+ 
     </div>
 
 </section>
@@ -91,6 +94,14 @@ $utilitaires = get_field("utilitaires");
 $title_utilitaires = $utilitaires["title-utilitaires"] ?? "";
 ?>
 
+<section class="bg-dark h-[8vh] text-beige items-center uppercase flex">
+    <div class="flex container justify-between">
+        <span>Défile vers le bas ▼</span>
+        <span>581-232-7434</span>
+        <span>radiolamatanie@gmail.com</span>
+    </div>
+</section>
+
 <article>
     <?php if (!empty($accueilpub1)) : ?>
         <img src="<?php echo esc_url($accueilpub1["url"] ?? $accueilpub1); ?>" alt="" class="w-full object-cover">
@@ -104,7 +115,7 @@ $title_utilitaires = $utilitaires["title-utilitaires"] ?? "";
 </article>
 
 <section class="bg-(--color-purple) text-white">
-    <div class="p-20">
+    <div class="container py-20">
         <h3 class="text-3xl font-semibold"><?php echo esc_html($title_frequences); ?></h3>
         <p class="text-center text-6xl font-bold m-50"><?php echo esc_html($num_frequences); ?></p>
     </div>

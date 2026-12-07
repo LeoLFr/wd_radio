@@ -60,29 +60,29 @@ foreach ($categories_menu as $categorie) {
 
     <header class="fixed z-99 top-0 w-full">
 
-        <div class="header-barre-JS relative z-10 flex justify-between py-5 container">
+        <div class="header-barre-JS relative z-10 flex justify-between md:py-0 py-2 container bg-beige items-center overflow-hidden">
 
             <div class="flex items-center">
-                <div class="h-12 w-19 object-cover flex items-center bg-beige rounded-lg px-1 py-3 cursor-pointer">
+                <div class="md:h-18 md:w-26 h-12 w-18 object-cover flex items-center rounded-lg px-1 py-3 cursor-pointer">
                     <?php if (has_custom_logo()) {
                         the_custom_logo();
                     } ?>
                 </div>
             </div>
 
-            <div class="flex gap-5">
+            <div class="flex items-center gap-2 md:gap-5">
 
-                <div>
+                <div class="">
                     <?php get_search_form(); ?>
                 </div>
 
-                <div class="bg-beige px-1 py-3 flex rounded-lg h-12 items-center gap-5 cursor-pointer menu-JS transition-all duration-500">
+                <div class="bg-dark px-1 py-3 flex rounded-lg h-12 items-center gap-5 cursor-pointer menu-JS hover:outline-purple hover:outline-1">
 
-                    <div class="ml-3 font-semibold menu-label">Menu</div>
-                    <div class="flex gap-0.5 bg-black rounded-md h-10 w-10 items-center justify-center">
-                        <span class="bg-beige h-4 w-0.5 menu-icone-1-JS"></span>
-                        <span class="bg-beige h-5 w-0.5 menu-icone-2-JS"></span>
-                        <span class="bg-beige h-2 w-0.5 menu-icone-3-JS"></span>
+                    <div class="ml-3 font-semibold menu-label text-beige">Menu</div>
+                    <div class="flex gap-0.5 bg-beige rounded-md h-10 w-10 items-center justify-center">
+                        <span class="bg-dark h-4 w-0.5 menu-icone-1-JS"></span>
+                        <span class="bg-dark h-5 w-0.5 menu-icone-2-JS"></span>
+                        <span class="bg-dark h-2 w-0.5 menu-icone-3-JS"></span>
                     </div>
                 </div>
             </div>
@@ -139,4 +139,4 @@ foreach ($categories_menu as $categorie) {
 
     </header>
 
-    <main class="min-h-screen">
+    <main class="min-h-screen bg-beige">
