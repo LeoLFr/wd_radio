@@ -57,8 +57,10 @@ get_header();
 
 
 
-                    <div class="w-full relative overflow-hidden rounded-md">
-                        <?php the_post_thumbnail('large'); ?>
+                    <div class="w-full relative h-120 overflow-hidden rounded-md">
+                        <?php the_post_thumbnail('large', [
+                            'class' => 'w-full h-full object-cover'
+                        ]); ?>
                         <div class="absolute bg-beige bottom-0 left-0 px-4 py-1 rounded-tr-md group-hover:bg-(--cat-color) duration-300 transition-all
 
                                 after:content-['']
@@ -93,7 +95,7 @@ get_header();
 
                     <div class=" my-6 mx-3 justify-end">
                         <p class="text-sm opacity-60 font-semibold mt-1 mb-2"><?php echo esc_html(implode(', ', $lieux)); ?></p>
-                        <p class="text-2xl font-semibold md:whitespace-normal whitespace-nowrap mb-5 leading-tight">
+                        <p class="text-2xl font-semibold md:whitespace-normal whitespace-nowrap mb-5 mt-5 leading-tight">
 
                             <?php the_title(); ?>
 
