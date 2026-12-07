@@ -235,7 +235,7 @@ $position = 0;
 
         <?php if (!empty($mail_contact)) : ?>
 
-            <a href="mailto:<?php echo esc_attr($mail_contact); ?>" style="--slot-color: var(--OrangeFlash); --slot-text: var(--Dark)" class="border-(--slot-color) border-2 rounded-xl rounded-tl-none border-b-4 border-r-4 p-8 hover:bg-(--slot-color) hover:text-(--slot-text) transition-all duration-300">
+            <a href="mailto:<?php echo esc_attr($mail_contact); ?>" style="--slot-color: var(--OrangeFlash); --slot-text: var(--Beige)" class="border-(--slot-color) border-2 rounded-xl rounded-tl-none border-b-4 border-r-4 p-8 hover:bg-(--slot-color) hover:text-(--slot-text) transition-all duration-300">
 
                 <p class="text-sm uppercase font-semibold opacity-80 mb-4">Courriel</p>
 
@@ -287,7 +287,7 @@ $position = 0;
 
     <div class="carte-backdrop absolute inset-0 bg-dark/70" data-carte-close></div>
 
-    <div class="carte-content relative bg-beige text-dark rounded-xl rounded-tl-none border-purple border-2 border-b-4 border-r-4 w-full max-w-xl max-h-[80vh] overflow-y-auto p-6 md:p-8 scale-95 transition-transform duration-300">
+    <div class="carte-content relative bg-beige text-dark rounded-xl rounded-tl-none border-purple border-2 border-b-4 border-r-4 w-full max-w-2xl max-h-[60vh] overflow-y-auto p-6 scale-95 transition-transform duration-300">
 
         <div class="flex items-start justify-between gap-4">
 
@@ -300,7 +300,7 @@ $position = 0;
 
         </div>
 
-        <div class="carte-description leading-relaxed opacity-80 mt-4"></div>
+        <div class="carte-description text-base leading-normal opacity-80 mt-3"></div>
 
     </div>
 
