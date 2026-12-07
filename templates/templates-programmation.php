@@ -35,7 +35,7 @@ if (!function_exists("wd_periode_emission")) {
 }
 
 $periodes = [
-    "matin"      => ["label" => "Matin",      "couleur" => "var(--OrangeLight)", "texte" => "var(--Dark)"],
+    "matin"      => ["label" => "Matin",      "couleur" => "var(--OrangeFlash)", "texte" => "var(--Beige)"],
     "apres-midi" => ["label" => "Après-midi", "couleur" => "var(--Purple)",      "texte" => "var(--Beige)"],
     "soir"       => ["label" => "Soirée",     "couleur" => "var(--PurpleDark)",  "texte" => "var(--Beige)"],
 ];
@@ -160,7 +160,7 @@ foreach ($programme as $jour => $liste) {
 
                         <div
                             style="--slot-color: <?php echo esc_attr($periode["couleur"]); ?>; --slot-text: <?php echo esc_attr($periode["texte"]); ?>"
-                            class="relative flex-1 flex flex-col md:flex-row gap-5 border-(--slot-color) border-2 rounded-xl rounded-tl-none border-b-4 border-r-4 mt-6 px-5 py-5 hover:bg-(--slot-color) hover:text-(--slot-text) transition-all duration-300">
+                            class="relative flex-1 flex flex-col md:flex-row gap-5 border-(--slot-color) mt-6 px-5 py-5 hover:bg-(--slot-color) hover:text-(--slot-text)">
 
                             <a href="<?php echo esc_url($emission["lien"]); ?>" class="absolute inset-0 z-10" aria-label="<?php echo esc_attr($emission["titre"]); ?>"></a>
 

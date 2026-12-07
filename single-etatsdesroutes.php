@@ -1,4 +1,3 @@
-
 <?php
 
 get_header();
@@ -12,8 +11,16 @@ get_header();
     <div class="container">
 
         <?php while (have_posts()) : the_post(); ?>
+            <?php
+            $lieux = get_field("lieux");
+            ?>
 
-            <article class="w-full">
+
+            <article class="w-full pb-15">
+
+                <span class="inline-block bg-purple text-white px-4 py-1 rounded-full text-sm uppercase font-semibold mb-5">
+                    <p><?php echo esc_html(implode(', ', $lieux)); ?></p>
+                </span>
 
                 <h1 class="text-5xl font-bold leading-tight mb-8 max-w-4xl">
                     <?php the_title(); ?>
@@ -28,7 +35,7 @@ get_header();
 
                 <?php endif; ?>
 
-                <div class="lg:w-2/3 w-full text-neutral-600 mt-1">
+                <div class="lg:w-3/4 w-full text-neutral-600 mt-1">
                     <?php the_content(); ?>
                 </div>
 
