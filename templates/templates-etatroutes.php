@@ -33,31 +33,19 @@ get_header();
 
         <div class="h-[15vh] bg-beige"></div>
 
-        <div class="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-15 xl:grid-cols-4 pb-15 container bg-beige">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-15 xl:grid-cols-3 pb-15 container bg-beige">
 
             <?php while ($query->have_posts()) : $query->the_post(); ?>
 
                 <?php
                 $lieux = get_field("lieux");
                 ?>
+
                 <?php
-
-
-                $actu_image_rep = get_field("actu-image-rep");
-                $actu_liste = get_field("actu-liste");
-
-                // Récupération sécurisée de la première image
-                $premiere_image = null;
-
-                if (is_array($actu_image_rep) && !empty($actu_image_rep)) {
-                    $premiere_image = $actu_image_rep[0]["actu-image"] ?? null;
-                }
-
                 // Couleur de la catégorie principale
                 $cat_color = function_exists('wd_couleur_actu')
                     ? wd_couleur_actu($actu_liste)
                     : '#FFFBEF';
-
                 ?>
 
                 <article
@@ -97,13 +85,14 @@ get_header();
                                 group-hover:before:shadow-[-3px_3px_0_0_var(--cat-color)]
                                 before:transition-all before:duration-300
                             ">
-                            allo test allo
+                            <span class="text-sm uppercase font-semibold text-black group-hover:text-white transition-all duration-300">États des routes</span>
+
                         </div>
 
                     </div>
 
-                    <div class="my-6 mx-3 justify-end">
-
+                    <div class=" my-6 mx-3 justify-end">
+                        <p class="text-sm opacity-60 font-semibold mt-1 mb-2"><?php echo esc_html(implode(', ', $lieux)); ?></p>
                         <p class="text-2xl font-semibold md:whitespace-normal whitespace-nowrap mb-5 leading-tight">
 
                             <?php the_title(); ?>
