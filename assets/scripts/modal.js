@@ -3,7 +3,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!carte) return;
 
     const carteContent = carte.querySelector('.carte-content');
-    const carteImage = carte.querySelector('.carte-image');
     const carteNom = carte.querySelector('#carte-nom');
     const cartePoste = carte.querySelector('.carte-poste');
     const carteDesc = carte.querySelector('.carte-description');
@@ -13,8 +12,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = document.querySelector(`[data-member-content="${index}"]`);
         if (!data) return;
 
-        carteImage.src = data.dataset.image || '';
-        carteImage.alt = data.dataset.nom || '';
         carteNom.textContent = data.dataset.nom || '';
         cartePoste.textContent = data.dataset.poste || '';
         carteDesc.innerHTML = data.innerHTML;
