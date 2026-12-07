@@ -28,7 +28,8 @@ get_header();
 
             <p class="text-4xl md:text-6xl font-bold uppercase m-0whitespace-nowrap mt-8"><?php the_title(); ?></p>
 
-            <?php // On affiche les lieux seulement s'il y en a (sinon implode() plante) ?>
+            <?php // On affiche les lieux seulement s'il y en a (sinon implode() plante) 
+            ?>
             <?php if (is_array($lieux) && !empty($lieux)) : ?>
                 <p class="text-lg opacity-60 font-semibold mt-3 mb-8"><?php echo esc_html(implode(', ', $lieux)); ?></p>
             <?php endif; ?>

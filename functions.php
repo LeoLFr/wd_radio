@@ -60,7 +60,8 @@ add_action("wp_enqueue_scripts", "radio_enqueue_scripts_styles");
 
 
 // Lenis
-function enqueue_lenis_scripts() {
+function enqueue_lenis_scripts()
+{
 
     wp_enqueue_script(
         'lenis',
@@ -84,7 +85,8 @@ add_action('wp_enqueue_scripts', 'enqueue_lenis_scripts');
 
 
 
-function charger_font_awesome() {
+function charger_font_awesome()
+{
     wp_enqueue_style(
         'font-awesome',
         'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css',
@@ -98,7 +100,8 @@ add_action('wp_enqueue_scripts', 'charger_font_awesome');
 
 
 
-function charger_font_heroicons() {
+function charger_font_heroicons()
+{
     wp_enqueue_style(
         'font-awesome',
         'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css',
@@ -201,7 +204,8 @@ add_post_type_support('page', 'excerpt');
 
 
 
-function wd_couleur_actu($actu_liste) {
+function wd_couleur_actu($actu_liste)
+{
 
     $couleurs = [
         'environnement' => 'var(--PurpleDark)',
@@ -215,7 +219,7 @@ function wd_couleur_actu($actu_liste) {
     }
 
     foreach ($actu_liste as $choix) {
-  
+
         if (is_array($choix)) {
             $choix = $choix['value'] ?? '';
         }
@@ -235,13 +239,13 @@ function wd_couleur_actu($actu_liste) {
 
 function radio_champ_ordre_ajout()
 {
-    ?>
+?>
     <div class="form-field">
         <label for="ordre">Ordre</label>
         <input type="number" name="ordre" id="ordre" value="0">
         <p>Plus le nombre est petit, plus la colonne est à gauche dans le menu.</p>
     </div>
-    <?php
+<?php
 }
 add_action('categorie_menu_add_form_fields', 'radio_champ_ordre_ajout');
 
@@ -251,7 +255,7 @@ add_action('categorie_menu_add_form_fields', 'radio_champ_ordre_ajout');
 function radio_champ_ordre_modif($terme)
 {
     $ordre = get_term_meta($terme->term_id, 'ordre', true);
-    ?>
+?>
     <tr class="form-field">
         <th scope="row"><label for="ordre">Ordre</label></th>
         <td>
@@ -259,7 +263,7 @@ function radio_champ_ordre_modif($terme)
             <p class="description">Plus le nombre est petit, plus la colonne est à gauche dans le menu.</p>
         </td>
     </tr>
-    <?php
+<?php
 }
 add_action('categorie_menu_edit_form_fields', 'radio_champ_ordre_modif');
 
@@ -341,6 +345,25 @@ function radio_register_post_types()
         'has_archive'   => false,
         'rewrite'       => ['slug' => 'emission'],
         'menu_icon'     => 'dashicons-microphone',
+        'menu_position' => 6,
+        'supports'      => ['title', 'editor', 'thumbnail', 'excerpt'],
+        'show_in_rest'  => true,
+    ]);
+
+    // États des routes
+    register_post_type('etats-des-routes', [
+        'labels' => [
+            'name'          => 'États des routes',
+            'singular_name' => 'Alerte',
+            'menu_name'     => 'États des routes',
+            'all_items'     => 'Toutes les alertes',
+            'add_new_item'  => 'Ajouter une alerte',
+            'edit_item'     => 'Modifier une alerte',
+        ],
+        'public'        => true,
+        'has_archive'   => false,
+        'rewrite'       => ['slug' => 'etats-des-routes'],
+        'menu_icon'     => 'dashicons-car',
         'menu_position' => 6,
         'supports'      => ['title', 'editor', 'thumbnail', 'excerpt'],
         'show_in_rest'  => true,
