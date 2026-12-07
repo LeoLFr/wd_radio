@@ -46,19 +46,11 @@ get_header();
     <?php
 
     $args = [
-
-        "post_type" => "post",
-
-        "post_status" => "publish",
-
-        "posts_per_page" => 20,
-
-        "category_name" => "État des routes",
-
-        "order" => "DESC",
-
-        "orderby" => "ID"
-
+        "post_type"      => "etats-des-routes",
+        "post_status"    => "publish",
+        "posts_per_page" => 12,
+        "order"          => "DESC",
+        "orderby"        => "ID"
     ];
 
 
