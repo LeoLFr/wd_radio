@@ -8,7 +8,6 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
-    --color-orange-500: oklch(70.5% 0.213 47.604);
     --color-amber-100: oklch(96.2% 0.059 95.617);
     --color-neutral-400: oklch(70.8% 0 none);
     --color-neutral-600: oklch(43.9% 0 none);
@@ -859,9 +858,6 @@
       background-color: color-mix(in oklab, var(--Dark) 70%, transparent);
     }
   }
-  .bg-orange-500 {
-    background-color: var(--color-orange-500);
-  }
   .bg-orange-flash {
     background-color: var(--OrangeFlash);
   }
@@ -901,8 +897,8 @@
   .object-\[35\%_65\%\] {
     object-position: 35% 65%;
   }
-  .object-\[90\%_20\%\] {
-    object-position: 90% 20%;
+  .object-center {
+    object-position: center;
   }
   .object-top {
     object-position: top;
@@ -921,9 +917,6 @@
   }
   .p-8 {
     padding: calc(var(--spacing) * 8);
-  }
-  .p-15 {
-    padding: calc(var(--spacing) * 15);
   }
   .px-1 {
     padding-inline: var(--spacing);
@@ -1665,12 +1658,6 @@
     }
   }
   @media (width >= 64rem) {
-    .lg\:sticky {
-      position: sticky;
-    }
-    .lg\:top-8 {
-      top: calc(var(--spacing) * 8);
-    }
     .lg\:-mb-8 {
       margin-bottom: calc(var(--spacing) * -8);
     }
@@ -1706,9 +1693,6 @@
     }
     .lg\:grid-cols-4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-    .lg\:gap-12 {
-      gap: calc(var(--spacing) * 12);
     }
     .lg\:gap-14 {
       gap: calc(var(--spacing) * 14);
