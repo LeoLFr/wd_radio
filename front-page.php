@@ -143,20 +143,71 @@ $title_utilitaires = $utilitaires["title-utilitaires"] ?? "";
     </div>
 </article>
 
-<section class="bg-[#FDBE00]">
-    <div class="container py-20">
+<?php
 
-        <h3 class="text-3xl font-semibold mb-20"><?php echo esc_html($title_utilitaires); ?></h3>
+$args = [
+    "post_type"      => "etatsdesroutes",
+    "post_status"    => "publish",
+    "posts_per_page" => 2,
+    "orderby"        => "date",
+    "order"          => "DESC"
+];
+
+$query = new WP_Query($args);
+
+?>
+
+
+<section class="">
+    <div class="container">
+
+        <h3 class="text-3xl font-semibold mb-20">
+            <?php echo esc_html($title_utilitaires); ?>
+        </h3>
 
         <div class="grid grid-cols-4 gap-5">
 
-            <div class="w-full bg-amber-100 p-2 rounded-md border-3 border-b-7 border-r-7">
-                <span>Info 1</span>
-            </div>
+            <?php if ($query->have_posts()) : ?>
 
-            <div class="w-full bg-amber-100 p-2 rounded-md border-3 border-b-7 border-r-7">
-                <span>Info 2</span>
-            </div>
+
+
+                <?php while ($query->have_posts()) : $query->the_post(); ?>
+
+                    <?php $lieux = get_field("lieux"); ?>
+
+                    <a href="<?php the_permalink(); ?>"
+                        class="w-full bg-amber-100 rounded-md hover:bg-(--color-orange-flash) transition-all">
+
+                        <?php if (has_post_thumbnail()) : ?>
+                            <div class="w-full h-48 overflow-hidden rounded-md">
+                                <?php the_post_thumbnail('medium', [
+                                    'class' => 'w-full h-full object-cover'
+                                ]); ?>
+                            </div>
+                        <?php endif; ?>
+                        <div class="p-4">
+                            <p class="text-sm opacity-60 font-semibold mt-1 mb-2"><?php echo esc_html(implode(', ', $lieux)); ?></p>
+                            <p class="text-2xl font-semibold md:whitespace-normal whitespace-nowrap mb-5 mt-5 leading-tight">
+
+                                <?php the_title(); ?>
+
+                            </p>
+
+                            <p class="mb-5 opacity-80">
+
+                                <?php echo esc_html(wp_trim_words(get_the_excerpt(), 15, " [...]")); ?>
+
+                            </p>
+                        </div>
+
+
+                    </a>
+
+                <?php endwhile; ?>
+
+                <?php wp_reset_postdata(); ?>
+
+            <?php endif; ?>
 
             <div class="">
 
