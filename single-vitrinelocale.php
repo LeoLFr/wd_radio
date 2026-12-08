@@ -12,7 +12,6 @@ get_header();
 
     <a href="<?php echo esc_url(get_permalink(get_page_by_path('vitrinelocale'))); ?>" class="group relative isolate inline-block rounded-sm px-2 py-1 mb-5 text-xl font-semibold text-thv01-text transition-colors duration-300 hover:text-white"><span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-500 transition-transform duration-300 ease-out group-hover:scale-x-100"></span>Retour à la vitrine locale</a>
 
-
         <?php while (have_posts()) : the_post(); ?>
             <?php
             $categorie = get_field("vitrine-liste");
