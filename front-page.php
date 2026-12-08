@@ -158,7 +158,7 @@ $query = new WP_Query($args);
 ?>
 
 
-<section class="">
+<section class="pt-20">
     <div class="container">
 
         <h3 class="text-3xl font-semibold mb-20">
@@ -179,7 +179,7 @@ $query = new WP_Query($args);
                         class="w-full bg-amber-100 rounded-md hover:bg-(--color-orange-flash) transition-all">
 
                         <?php if (has_post_thumbnail()) : ?>
-                            <div class="w-full h-48 overflow-hidden rounded-md">
+                            <div class="w-full h-50 overflow-hidden rounded-md">
                                 <?php the_post_thumbnail('medium', [
                                     'class' => 'w-full h-full object-cover'
                                 ]); ?>
@@ -211,7 +211,7 @@ $query = new WP_Query($args);
 
             <div class="">
 
-                <div class="flex flex-col gap-10 items-center justify-center bg-amber-100 p-2 w-full aspect-square rounded-md border-3 border-b-7 border-r-7">
+                <div class="flex flex-col gap-10 items-center justify-center bg-amber-100 p-2 w-full aspect-square rounded-md">
                     <p id="meteo-emoji" class="text-6xl"></p>
                     <div class="flex flex-col gap-2 items-center justify-center">
                         <p id="meteo-temp" class="text-3xl font-semibold">Chargement...</p>
@@ -222,7 +222,7 @@ $query = new WP_Query($args);
             </div>
 
             <div class="">
-                <div class="flex flex-col gap-10 items-center justify-center bg-amber-100 p-2 w-full aspect-square rounded-md border-3 border-b-7 border-r-7">
+                <div class="flex flex-col gap-10 items-center justify-center bg-amber-100 p-2 w-full aspect-square rounded-md">
                     <p class="text-6xl">💨</p>
                     <div class="flex flex-col gap-2 items-center justify-center">
                         <p class="text-3xl font-semibold" id="meteo-vent"></p>
