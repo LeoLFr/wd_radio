@@ -912,6 +912,9 @@
   .p-8 {
     padding: calc(var(--spacing) * 8);
   }
+  .p-15 {
+    padding: calc(var(--spacing) * 15);
+  }
   .px-1 {
     padding-inline: var(--spacing);
   }
@@ -1400,6 +1403,14 @@
     }
     .hover\:bg-beige:hover {
       background-color: var(--Beige);
+    }
+    .hover\:bg-beige\/70:hover {
+      background-color: var(--Beige);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-beige\/70:hover {
+        background-color: color-mix(in oklab, var(--Beige) 70%, transparent);
+      }
     }
     .hover\:bg-purple:hover {
       background-color: var(--Purple);
