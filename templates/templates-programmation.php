@@ -169,7 +169,7 @@ foreach ($programme as $jour => $liste) {
                             </h2>
                         </div>
 
-                        <div class="relative flex md:flex-row gap-5 bg-dark/3 hover:bg-(--slot-color) hover:text-(--slot-text) h-60 overflow-hidden rounded-b-md">
+                        <div class="relative flex md:flex-row gap-5 bg-dark/3 hover:bg-(--slot-color) hover:text-(--slot-text) h-60 overflow-hidden rounded-b-md duration-300 transition-all">
 
                             <?php if ($emission["image"]) : ?>
 
