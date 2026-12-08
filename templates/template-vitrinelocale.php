@@ -66,9 +66,57 @@ get_header();
 
     ?>
 
-        <div class="h-[15vh] bg-beige"></div>
+    <div class="h-8 bg-beige"></div>
 
-        <div class="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-15 xl:grid-cols-4 pb-15 container bg-beige">
+<div class="container pb-12">
+
+    <div role="tablist" class="flex flex-wrap gap-2 md:gap-5 px-2 py-2 mb-5 rounded-md w-fit max-w-full bg-dark">
+
+        <button
+            type="button"
+            data-categorie-bouton="toutes"
+            aria-selected="true"
+            class="text-beige cursor-pointer aria-selected:bg-beige aria-selected:text-dark px-4 py-2 rounded-md transition-all duration-300">
+            Toutes
+        </button>
+
+        <button
+            type="button"
+            data-categorie-bouton="Petites annonces"
+            aria-selected="false"
+            class="text-beige cursor-pointer aria-selected:bg-beige aria-selected:text-dark px-4 py-2 rounded-md transition-all duration-300">
+            Petites annonces
+        </button>
+
+        <button
+            type="button"
+            data-categorie-bouton="Anniversaires"
+            aria-selected="false"
+            class="text-beige cursor-pointer aria-selected:bg-beige aria-selected:text-dark px-4 py-2 rounded-md transition-all duration-300">
+            Anniversaires
+        </button>
+
+        <button
+            type="button"
+            data-categorie-bouton="Avis de décès"
+            aria-selected="false"
+            class="text-beige cursor-pointer aria-selected:bg-beige aria-selected:text-dark px-4 py-2 rounded-md transition-all duration-300">
+            Avis de décès
+        </button>
+
+        <button
+            type="button"
+            data-categorie-bouton="Offres d'emploi"
+            aria-selected="false"
+            class="text-beige cursor-pointer aria-selected:bg-beige aria-selected:text-dark px-4 py-2 rounded-md transition-all duration-300">
+            Offres d'emploi
+        </button>
+
+    </div>
+
+</div>
+
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-15 xl:grid-cols-4 pb-5 container bg-beige">
 
             <?php while ($query->have_posts()) : $query->the_post(); ?>
 
@@ -89,10 +137,11 @@ get_header();
 
                 ?>
 
-                <article
-                    style="--cat-color: <?php echo esc_attr($cat_color); ?>"
-                    class="relative hover:bg-(--cat-color) duration-300 transition-all hover:text-white hover:cursor-pointer group rounded-md"
-                >
+                    <article
+                        data-categorie="<?php echo esc_attr(is_array($vitrine_liste) ? implode(',', $vitrine_liste) : $vitrine_liste); ?>"
+                        style="--cat-color: <?php echo esc_attr($cat_color); ?>"
+                        class="relative hover:bg-(--cat-color) duration-300 transition-all hover:text-white hover:cursor-pointer group rounded-md"
+                    >
 
                     <a href="<?php the_permalink(); ?>" class="absolute inset-0 z-10" aria-label="<?php echo esc_attr(get_the_title()); ?>"></a>
 
@@ -173,5 +222,44 @@ get_header();
     <?php endif; ?>
 
 </section>
+
+<script>
+(function () {
+
+    const boutons = document.querySelectorAll("[data-categorie-bouton]");
+    const cartes = document.querySelectorAll("[data-categorie]");
+
+    function afficherCategorie(nom) {
+
+        boutons.forEach(function (bouton) {
+            bouton.setAttribute(
+                "aria-selected",
+                bouton.dataset.categorieBouton === nom ? "true" : "false"
+            );
+        });
+
+        cartes.forEach(function (carte) {
+
+            const categories = carte.dataset.categorie.split(",");
+
+            if (nom === "toutes" || categories.includes(nom)) {
+                carte.hidden = false;
+            } else {
+                carte.hidden = true;
+            }
+
+        });
+    }
+
+    boutons.forEach(function (bouton) {
+        bouton.addEventListener("click", function () {
+            afficherCategorie(bouton.dataset.categorieBouton);
+        });
+    });
+
+    afficherCategorie("toutes");
+
+})();
+</script>
 
 <?php get_footer(); ?>
