@@ -8,7 +8,6 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
-    --color-red-500: oklch(63.7% 0.237 25.331);
     --color-orange-500: oklch(70.5% 0.213 47.604);
     --color-amber-100: oklch(96.2% 0.059 95.617);
     --color-neutral-400: oklch(70.8% 0 none);
@@ -394,9 +393,6 @@
   .mb-10 {
     margin-bottom: calc(var(--spacing) * 10);
   }
-  .mb-15 {
-    margin-bottom: calc(var(--spacing) * 15);
-  }
   .mb-20 {
     margin-bottom: calc(var(--spacing) * 20);
   }
@@ -477,9 +473,6 @@
   }
   .h-90 {
     height: calc(var(--spacing) * 90);
-  }
-  .h-300 {
-    height: calc(var(--spacing) * 300);
   }
   .h-\[8vh\] {
     height: 8vh;
@@ -799,9 +792,6 @@
   .bg-\(--cat-color\) {
     background-color: var(--cat-color);
   }
-  .bg-\(--color-dark\) {
-    background-color: var(--color-dark);
-  }
   .bg-\(--color-orange-flash\) {
     background-color: var(--color-orange-flash);
   }
@@ -867,9 +857,6 @@
   }
   .bg-purple {
     background-color: var(--Purple);
-  }
-  .bg-red-500 {
-    background-color: var(--color-red-500);
   }
   .bg-gradient-to-t {
     --tw-gradient-position: to top in oklab;
@@ -1187,20 +1174,11 @@
     :is(:where(.group):hover .group-hover\:bg-\(--cat-color\)) {
       background-color: var(--cat-color);
     }
-    :is(:where(.group):hover .group-hover\:bg-\(--color-dark\)) {
-      background-color: var(--color-dark);
-    }
     :is(:where(.group):hover .group-hover\:bg-\(--color-orange-flash\)) {
       background-color: var(--color-orange-flash);
     }
     :is(:where(.group):hover .group-hover\:bg-orange-flash) {
       background-color: var(--OrangeFlash);
-    }
-    :is(:where(.group):hover .group-hover\:text-\(--color-orange-flash\)) {
-      color: var(--color-orange-flash);
-    }
-    :is(:where(.group):hover .group-hover\:text-black) {
-      color: var(--color-black);
     }
     :is(:where(.group):hover .group-hover\:text-white) {
       color: var(--color-white);
@@ -1230,11 +1208,6 @@
     content: var(--tw-content);
     border-bottom-left-radius: var(--radius-md);
   }
-  .before\:shadow-\[-3px_3px_0_0_\#0F0E0F\]::before {
-    content: var(--tw-content);
-    --tw-shadow: -3px 3px 0 0 var(--tw-shadow-color, #0F0E0F);
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
   .before\:shadow-\[-3px_3px_0_0_\#FFFBEF\]::before {
     content: var(--tw-content);
     --tw-shadow: -3px 3px 0 0 var(--tw-shadow-color, #FFFBEF);
@@ -1261,11 +1234,6 @@
     content: var(--tw-content);
   }
   @media (hover: hover) {
-    :is(:where(.group):hover .group-hover\:before\:shadow-\[-3px_3px_0_0_\#FF8600\])::before {
-      content: var(--tw-content);
-      --tw-shadow: -3px 3px 0 0 var(--tw-shadow-color, #FF8600);
-      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-    }
     :is(:where(.group):hover .group-hover\:before\:shadow-\[-3px_3px_0_0_var\(--OrangeFlash\)\])::before {
       content: var(--tw-content);
       --tw-shadow: -3px 3px 0 0 var(--tw-shadow-color, var(--OrangeFlash));
@@ -1274,11 +1242,6 @@
     :is(:where(.group):hover .group-hover\:before\:shadow-\[-3px_3px_0_0_var\(--cat-color\)\])::before {
       content: var(--tw-content);
       --tw-shadow: -3px 3px 0 0 var(--tw-shadow-color, var(--cat-color));
-      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-    }
-    :is(:where(.group):hover .group-hover\:before\:shadow-\[-3px_3px_0_0_var\(--color-dark\)\])::before {
-      content: var(--tw-content);
-      --tw-shadow: -3px 3px 0 0 var(--tw-shadow-color, var(--color-dark));
       box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
     }
     :is(:where(.group):hover .group-hover\:before\:shadow-\[-3px_3px_0_0_var\(--color-orange-flash\)\])::before {
@@ -1327,11 +1290,6 @@
     content: var(--tw-content);
     border-bottom-left-radius: var(--radius-xl);
   }
-  .after\:shadow-\[-3px_3px_0_0_\#\#0F0E0F\]::after {
-    content: var(--tw-content);
-    --tw-shadow: -3px 3px 0 0 var(--tw-shadow-color, ##0F0E0F);
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
   .after\:shadow-\[-3px_3px_0_0_\#FFFBEF\]::after {
     content: var(--tw-content);
     --tw-shadow: -3px 3px 0 0 var(--tw-shadow-color, #FFFBEF);
@@ -1363,11 +1321,6 @@
     content: var(--tw-content);
   }
   @media (hover: hover) {
-    :is(:where(.group):hover .group-hover\:after\:shadow-\[-3px_3px_0_0_\#FF8600\])::after {
-      content: var(--tw-content);
-      --tw-shadow: -3px 3px 0 0 var(--tw-shadow-color, #FF8600);
-      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-    }
     :is(:where(.group):hover .group-hover\:after\:shadow-\[-3px_3px_0_0_var\(--OrangeFlash\)\])::after {
       content: var(--tw-content);
       --tw-shadow: -3px 3px 0 0 var(--tw-shadow-color, var(--OrangeFlash));
@@ -1376,11 +1329,6 @@
     :is(:where(.group):hover .group-hover\:after\:shadow-\[-3px_3px_0_0_var\(--cat-color\)\])::after {
       content: var(--tw-content);
       --tw-shadow: -3px 3px 0 0 var(--tw-shadow-color, var(--cat-color));
-      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-    }
-    :is(:where(.group):hover .group-hover\:after\:shadow-\[-3px_3px_0_0_var\(--color-dark\)\])::after {
-      content: var(--tw-content);
-      --tw-shadow: -3px 3px 0 0 var(--tw-shadow-color, var(--color-dark));
       box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
     }
     :is(:where(.group):hover .group-hover\:after\:shadow-\[-3px_3px_0_0_var\(--color-orange-flash\)\])::after {
@@ -1402,14 +1350,8 @@
     .hover\:bg-\(--cat-color\):hover {
       background-color: var(--cat-color);
     }
-    .hover\:bg-\(--color-dark\):hover {
-      background-color: var(--color-dark);
-    }
     .hover\:bg-\(--color-orange-flash\):hover {
       background-color: var(--color-orange-flash);
-    }
-    .hover\:bg-\(--dark\):hover {
-      background-color: var(--dark);
     }
     .hover\:bg-\(--slot-color\):hover {
       background-color: var(--slot-color);
@@ -1424,12 +1366,6 @@
       .hover\:bg-beige\/70:hover {
         background-color: color-mix(in oklab, var(--Beige) 70%, transparent);
       }
-    }
-    .hover\:bg-purple:hover {
-      background-color: var(--Purple);
-    }
-    .hover\:text-\(--color-dark\):hover {
-      color: var(--color-dark);
     }
     .hover\:text-\(--slot-text\):hover {
       color: var(--slot-text);
@@ -1622,9 +1558,6 @@
     }
     .max-lg\:py-2 {
       padding-block: calc(var(--spacing) * 2);
-    }
-    .max-lg\:pb-28 {
-      padding-bottom: calc(var(--spacing) * 28);
     }
     .max-lg\:pb-\[calc\(0\.625rem\+env\(safe-area-inset-bottom\)\)\] {
       padding-bottom: calc(0.625rem + env(safe-area-inset-bottom));
