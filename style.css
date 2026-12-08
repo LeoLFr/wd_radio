@@ -919,6 +919,9 @@
   .object-\[90\%_20\%\] {
     object-position: 90% 20%;
   }
+  .object-center {
+    object-position: center;
+  }
   .object-top {
     object-position: top;
   }

@@ -70,6 +70,8 @@ get_header();
 
 <div class="container pb-12">
 
+    <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm px-2 py-1 mb-10 text-xl font-semibold text-thv01-text transition-colors duration-300 hover:text-white"><span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>Retour à l'accueil</a>
+
     <div role="tablist" class="flex flex-wrap gap-2 md:gap-5 px-2 py-2 mb-5 rounded-md w-fit max-w-full bg-dark">
 
         <button
