@@ -57,7 +57,7 @@ get_header();
 
 
 
-                    <div class="w-full relative h-120 overflow-hidden rounded-md">
+                    <div class="w-full relative h-90 overflow-hidden rounded-md">
                         <?php the_post_thumbnail('large', [
                             'class' => 'w-full h-full object-cover'
                         ]); ?>

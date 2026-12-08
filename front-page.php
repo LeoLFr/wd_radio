@@ -158,7 +158,7 @@ $query = new WP_Query($args);
 ?>
 
 
-<<section class="bg-[#FDBE00]">
+<section class="">
     <div class="container">
 
         <h3 class="text-3xl font-semibold mb-20">
@@ -169,18 +169,23 @@ $query = new WP_Query($args);
 
             <?php if ($query->have_posts()) : ?>
 
-                <div class="w-full relative h-120 overflow-hidden rounded-md">
-                    <?php the_post_thumbnail('large', [
-                        'class' => 'w-full h-full object-cover'
-                    ]); ?>
 
-                    <?php while ($query->have_posts()) : $query->the_post(); ?>
 
-                        <?php $lieux = get_field("lieux"); ?>
+                <?php while ($query->have_posts()) : $query->the_post(); ?>
 
-                        <a href="<?php the_permalink(); ?>"
-                            class="w-full bg-amber-100 p-4 rounded-md border-3 border-b-7 border-r-7 hover:bg-amber-200 transition-all">
+                    <?php $lieux = get_field("lieux"); ?>
 
+                    <a href="<?php the_permalink(); ?>"
+                        class="w-full bg-amber-100 rounded-md hover:bg-(--color-orange-flash) transition-all">
+
+                        <?php if (has_post_thumbnail()) : ?>
+                            <div class="w-full h-48 overflow-hidden rounded-md">
+                                <?php the_post_thumbnail('medium', [
+                                    'class' => 'w-full h-full object-cover'
+                                ]); ?>
+                            </div>
+                        <?php endif; ?>
+                        <div class="p-4">
                             <p class="text-sm opacity-60 font-semibold mt-1 mb-2"><?php echo esc_html(implode(', ', $lieux)); ?></p>
                             <p class="text-2xl font-semibold md:whitespace-normal whitespace-nowrap mb-5 mt-5 leading-tight">
 
@@ -193,92 +198,91 @@ $query = new WP_Query($args);
                                 <?php echo esc_html(wp_trim_words(get_the_excerpt(), 15, " [...]")); ?>
 
                             </p>
-
-
-                        </a>
-
-                        <?php $i++; ?>
-
-                    <?php endwhile; ?>
-
-                    <?php wp_reset_postdata(); ?>
-
-                <?php endif; ?>
-
-                <div class="">
-
-                    <div class="flex flex-col gap-10 items-center justify-center bg-amber-100 p-2 w-full aspect-square rounded-md border-3 border-b-7 border-r-7">
-                        <p id="meteo-emoji" class="text-6xl"></p>
-                        <div class="flex flex-col gap-2 items-center justify-center">
-                            <p id="meteo-temp" class="text-3xl font-semibold">Chargement...</p>
-                            <p id="meteo-texte" class=""></p>
                         </div>
 
-                    </div>
-                </div>
 
-                <div class="">
-                    <div class="flex flex-col gap-10 items-center justify-center bg-amber-100 p-2 w-full aspect-square rounded-md border-3 border-b-7 border-r-7">
-                        <p class="text-6xl">💨</p>
-                        <div class="flex flex-col gap-2 items-center justify-center">
-                            <p class="text-3xl font-semibold" id="meteo-vent"></p>
-                            <h4>Vent</h4>
-                        </div>
+                    </a>
+
+                <?php endwhile; ?>
+
+                <?php wp_reset_postdata(); ?>
+
+            <?php endif; ?>
+
+            <div class="">
+
+                <div class="flex flex-col gap-10 items-center justify-center bg-amber-100 p-2 w-full aspect-square rounded-md border-3 border-b-7 border-r-7">
+                    <p id="meteo-emoji" class="text-6xl"></p>
+                    <div class="flex flex-col gap-2 items-center justify-center">
+                        <p id="meteo-temp" class="text-3xl font-semibold">Chargement...</p>
+                        <p id="meteo-texte" class=""></p>
                     </div>
 
                 </div>
-                </div>
-                <div class="grid grid-cols-3 gap-5 mx-50 whitespace-nowrap">
-                    <a class="text-xl color border-3 rounded-xl rounded-tl-none bg-[#FF8600] p-2 mx-30 my-10 text-center border-b-9 border-r-9" href="./etatsdesroutes">VOIR PLUS</a>
+            </div>
 
+            <div class="">
+                <div class="flex flex-col gap-10 items-center justify-center bg-amber-100 p-2 w-full aspect-square rounded-md border-3 border-b-7 border-r-7">
+                    <p class="text-6xl">💨</p>
+                    <div class="flex flex-col gap-2 items-center justify-center">
+                        <p class="text-3xl font-semibold" id="meteo-vent"></p>
+                        <h4>Vent</h4>
+                    </div>
                 </div>
+
+            </div>
+        </div>
+        <div class="grid grid-cols-3 gap-5 mx-50 whitespace-nowrap">
+            <a class="text-xl color border-3 rounded-xl rounded-tl-none bg-[#FF8600] p-2 mx-30 my-10 text-center border-b-9 border-r-9" href="./etatsdesroutes">VOIR PLUS</a>
 
         </div>
-        </section>
 
-        <script>
-            const descriptions = {
-                0: ["Ciel dégagé", "☀️", "🌙"],
-                1: ["Plutôt dégagé", "🌤️", "🌙"],
-                2: ["Partiellement nuageux", "⛅", "☁️"],
-                3: ["Couvert", "☁️"],
-                45: ["Brouillard", "🌫️"],
-                51: ["Bruine", "🌦️"],
-                61: ["Pluie", "🌧️"],
-                63: ["Pluie", "🌧️"],
-                65: ["Pluie forte", "🌧️"],
-                71: ["Neige", "🌨️"],
-                73: ["Neige", "❄️"],
-                75: ["Neige forte", "❄️"],
-                80: ["Averses", "🌦️"],
-                95: ["Orage", "⛈️"]
-            };
+    </div>
+</section>
 
-            const url = "https://api.open-meteo.com/v1/forecast?latitude=48.8467&longitude=-67.5333&current=temperature_2m,wind_speed_10m,weather_code,is_day&timezone=America/Toronto";
+<script>
+    const descriptions = {
+        0: ["Ciel dégagé", "☀️", "🌙"],
+        1: ["Plutôt dégagé", "🌤️", "🌙"],
+        2: ["Partiellement nuageux", "⛅", "☁️"],
+        3: ["Couvert", "☁️"],
+        45: ["Brouillard", "🌫️"],
+        51: ["Bruine", "🌦️"],
+        61: ["Pluie", "🌧️"],
+        63: ["Pluie", "🌧️"],
+        65: ["Pluie forte", "🌧️"],
+        71: ["Neige", "🌨️"],
+        73: ["Neige", "❄️"],
+        75: ["Neige forte", "❄️"],
+        80: ["Averses", "🌦️"],
+        95: ["Orage", "⛈️"]
+    };
 
-            fetch(url)
-                .then(function(reponse) {
-                    return reponse.json();
-                })
-                .then(function(data) {
-                    const meteo = data.current;
+    const url = "https://api.open-meteo.com/v1/forecast?latitude=48.8467&longitude=-67.5333&current=temperature_2m,wind_speed_10m,weather_code,is_day&timezone=America/Toronto";
 
-                    const desc = descriptions[meteo.weather_code] || ["Météo indisponible", "❔"];
+    fetch(url)
+        .then(function(reponse) {
+            return reponse.json();
+        })
+        .then(function(data) {
+            const meteo = data.current;
 
-                    let emoji = desc[1];
+            const desc = descriptions[meteo.weather_code] || ["Météo indisponible", "❔"];
 
-                    if (meteo.is_day === 0 && desc[2]) {
-                        emoji = desc[2];
-                    }
+            let emoji = desc[1];
 
-                    document.getElementById("meteo-emoji").textContent = emoji;
-                    document.getElementById("meteo-temp").textContent = Math.round(meteo.temperature_2m) + "°C";
-                    document.getElementById("meteo-texte").textContent = desc[0];
-                    document.getElementById("meteo-vent").textContent = Math.round(meteo.wind_speed_10m) + " km/h";
-                })
-                .catch(function() {
-                    document.getElementById("meteo-temp").textContent = "Météo indisponible";
-                });
-        </script>
+            if (meteo.is_day === 0 && desc[2]) {
+                emoji = desc[2];
+            }
 
-        <?php get_footer(); ?>
+            document.getElementById("meteo-emoji").textContent = emoji;
+            document.getElementById("meteo-temp").textContent = Math.round(meteo.temperature_2m) + "°C";
+            document.getElementById("meteo-texte").textContent = desc[0];
+            document.getElementById("meteo-vent").textContent = Math.round(meteo.wind_speed_10m) + " km/h";
+        })
+        .catch(function() {
+            document.getElementById("meteo-temp").textContent = "Météo indisponible";
+        });
+</script>
+
+<?php get_footer(); ?>
