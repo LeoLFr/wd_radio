@@ -62,7 +62,7 @@ $formater_heure = function ($heure) {
 
         <article class="container pb-15" style="--slot-color: <?php echo esc_attr($couleur); ?>; --slot-text: <?php echo esc_attr($texte); ?>">
 
-            <div class="flex gap-2 mb-5">
+            <div class="flex gap-2 mb-5 font-semibold">
                 <a href="<?php echo esc_url(home_url('/')); ?>" class="">Accueil</a>
                 <span>></span>
                 <a href="<?php echo esc_url(home_url('/programmation')); ?>" class="">Programmation</a>
