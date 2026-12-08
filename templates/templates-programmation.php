@@ -152,33 +152,38 @@ foreach ($programme as $jour => $liste) {
 
                     ?>
 
-                    <div class="flex gap-5 md:gap-20 items-start">
+                    <div class="flex gap-5 py-4 first:*:mt-10 last:mb-10">
 
-                        <p class="py-6 px-2 whitespace-nowrap">
+                        <p class="px-2 py-20 whitespace-nowrap font-semibold gap-2">
                             <?php echo esc_html($debut_texte); ?>
                         </p>
 
-                        <div class="flex flex-col w-full">
-                        <div>
+                        <div style="--slot-color: <?php echo esc_attr($periode["couleur"]); ?>; --slot-text: <?php echo esc_attr($periode["texte"]); ?>" 
+                        class="flex flex-col w-full goup">
+
+                        <div
+                        class="bg-dark/3 py-5 px-6 rounded-t-md mb-0.5 relative">
+                            <span class=" bg-(--slot-color) absolute top-0 left-0 rounded-tl-md h-full w-1"></span>
                             <h2 class="text-2xl font-semibold">
                                 <?php echo esc_html($emission["titre"]); ?>
                             </h2>
                         </div>
 
-                        <div
-                            style="--slot-color: <?php echo esc_attr($periode["couleur"]); ?>; --slot-text: <?php echo esc_attr($periode["texte"]); ?>"
-                            class="relative flex-1 flex flex-col md:flex-row gap-5 bg-dark/10 mt-6 px-5 py-5 hover:bg-(--slot-color) hover:text-(--slot-text)">
-
-                            <a href="<?php echo esc_url($emission["lien"]); ?>" class="absolute inset-0 z-10" aria-label="<?php echo esc_attr($emission["titre"]); ?>"></a>
+                        <div class="relative flex md:flex-row gap-5 bg-dark/3 hover:bg-(--slot-color) hover:text-(--slot-text) h-60 overflow-hidden rounded-b-md">
 
                             <?php if ($emission["image"]) : ?>
 
                                 <img
                                     src="<?php echo esc_url($emission["image"]); ?>"
                                     alt="<?php echo esc_attr($emission["titre"]); ?>"
-                                    class="w-full md:w-56 h-40 md:h-auto object-cover rounded-md">
+                                    class="w-1/3 object-cover h-60">
 
                             <?php endif; ?>
+
+
+                        <div class="flex flex-col mt-6 py-10 px-5">
+
+                            <a href="<?php echo esc_url($emission["lien"]); ?>" class="absolute inset-0 z-10" aria-label="<?php echo esc_attr($emission["titre"]); ?>"></a>
 
                             <div>
 
@@ -207,7 +212,7 @@ foreach ($programme as $jour => $liste) {
                                 </span>
 
                             </div>
-
+                        </div>
                         </div>
                     </div>
 
