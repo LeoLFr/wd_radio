@@ -39,6 +39,7 @@ get_header();
 
                 <?php
                 $lieux = get_field("lieux");
+                $categories = get_field("categories");
                 ?>
 
                 <?php
@@ -50,7 +51,7 @@ get_header();
 
                 <article
                     style="--cat-color: <?php echo esc_attr($cat_color); ?>"
-                    class="relative hover:bg-(--cat-color) duration-300 transition-all hover:text-white hover:cursor-pointer group rounded-md">
+                    class="relative hover:bg-(--color-orange-flash) duration-300 transition-all hover:text-white hover:cursor-pointer group rounded-md">
 
                     <!-- lien vide qui recouvre toute la carte (fermé tout de suite) -->
                     <a href="<?php the_permalink(); ?>" class="absolute inset-0 z-10" aria-label="<?php echo esc_attr(get_the_title()); ?>"></a>
@@ -61,7 +62,7 @@ get_header();
                         <?php the_post_thumbnail('large', [
                             'class' => 'w-full h-full object-cover'
                         ]); ?>
-                        <div class="absolute bg-beige bottom-0 left-0 px-4 py-1 rounded-tr-md group-hover:bg-(--cat-color) duration-300 transition-all
+                        <div class="absolute bg-beige bottom-0 left-0 px-4 py-1 rounded-tr-md group-hover:bg-(--color-orange-flash) duration-300 transition-all
 
                                 after:content-['']
                                 after:absolute
@@ -72,7 +73,7 @@ get_header();
                                 after:rounded-bl-md
                                 after:shadow-[-3px_3px_0_0_#FFFBEF]
 
-                                group-hover:after:shadow-[-3px_3px_0_0_var(--cat-color)]
+                                group-hover:after:shadow-[-3px_3px_0_0_var(--color-orange-flash)]
                                 after:transition-all after:duration-300
 
                                 before:content-['']
@@ -84,18 +85,18 @@ get_header();
                                 before:rounded-bl-md
                                 before:shadow-[-3px_3px_0_0_#FFFBEF]
 
-                                group-hover:before:shadow-[-3px_3px_0_0_var(--cat-color)]
+                                group-hover:before:shadow-[-3px_3px_0_0_var(--color-orange-flash)]
                                 before:transition-all before:duration-300
                             ">
-                            <span class="text-sm uppercase font-semibold text-black group-hover:text-white transition-all duration-300">États des routes</span>
+                            <span class="text-sm uppercase font-semibold text-black group-hover:text-white transition-all duration-300"><?php echo esc_html(implode(', ', $categories)); ?></span>
 
                         </div>
 
                     </div>
 
                     <div class=" my-6 mx-3 justify-end">
-                        <p class="text-sm opacity-60 font-semibold mt-1 mb-2"><?php echo esc_html(implode(', ', $lieux)); ?></p>
-                        <p class="text-2xl font-semibold md:whitespace-normal whitespace-nowrap mb-5 mt-5 leading-tight">
+                        <p class="text-sm font-semibold mt-1"><?php echo esc_html(implode(', ', $lieux)); ?></p>
+                        <p class="text-2xl font-semibold md:whitespace-normal whitespace-nowrap mb-5 mt-2 leading-tight">
 
                             <?php the_title(); ?>
 
