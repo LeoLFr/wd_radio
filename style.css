@@ -360,6 +360,9 @@
   .mt-auto {
     margin-top: auto;
   }
+  .mb-0\.5 {
+    margin-bottom: calc(var(--spacing) * 0.5);
+  }
   .mb-1 {
     margin-bottom: var(--spacing);
   }
@@ -491,6 +494,9 @@
   }
   .w-0\.5 {
     width: calc(var(--spacing) * 0.5);
+  }
+  .w-1 {
+    width: var(--spacing);
   }
   .w-1\/2 {
     width: calc(1 / 2 * 100%);
@@ -680,6 +686,9 @@
     border-top-left-radius: var(--radius-xl);
     border-top-right-radius: var(--radius-xl);
   }
+  .rounded-tl-md {
+    border-top-left-radius: var(--radius-md);
+  }
   .rounded-tl-none {
     border-top-left-radius: 0;
   }
@@ -688,6 +697,10 @@
   }
   .rounded-tr-xl {
     border-top-right-radius: var(--radius-xl);
+  }
+  .rounded-b-md {
+    border-bottom-right-radius: var(--radius-md);
+    border-bottom-left-radius: var(--radius-md);
   }
   .rounded-br-md {
     border-bottom-right-radius: var(--radius-md);
@@ -804,6 +817,12 @@
   .bg-dark {
     background-color: var(--Dark);
   }
+  .bg-dark\/3 {
+    background-color: var(--Dark);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--Dark) 3%, transparent);
+    }
+  }
   .bg-dark\/10 {
     background-color: var(--Dark);
     @supports (color: color-mix(in lab, red, red)) {
@@ -900,11 +919,17 @@
   .py-3 {
     padding-block: calc(var(--spacing) * 3);
   }
+  .py-4 {
+    padding-block: calc(var(--spacing) * 4);
+  }
   .py-5 {
     padding-block: calc(var(--spacing) * 5);
   }
   .py-6 {
     padding-block: calc(var(--spacing) * 6);
+  }
+  .py-10 {
+    padding-block: calc(var(--spacing) * 10);
   }
   .py-20 {
     padding-block: calc(var(--spacing) * 20);
@@ -1236,6 +1261,14 @@
       --tw-shadow: -3px 3px 0 0 var(--tw-shadow-color, var(--cat-color));
       box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
     }
+  }
+  :is(.first\:\*\:mt-10:first-child > *) {
+    margin-top: calc(var(--spacing) * 10);
+  }
+  .last\:mb-10:last-child {
+    margin-bottom: calc(var(--spacing) * 10);
+  }
+  @media (hover: hover) {
     .hover\:cursor-pointer:hover {
       cursor: pointer;
     }
