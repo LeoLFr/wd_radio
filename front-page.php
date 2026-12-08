@@ -158,7 +158,7 @@ $query = new WP_Query($args);
 ?>
 
 
-<section class="pt-20">
+<section class="pt-20 bg-beige">
     <div class="container">
 
         <h3 class="text-3xl font-semibold mb-20">
@@ -174,18 +174,52 @@ $query = new WP_Query($args);
                 <?php while ($query->have_posts()) : $query->the_post(); ?>
 
                     <?php $lieux = get_field("lieux"); ?>
+                    <?php $categories = get_field("categories"); ?>
 
                     <a href="<?php the_permalink(); ?>"
-                        class="w-full bg-amber-100 rounded-md hover:bg-(--color-orange-flash) transition-all">
+                        class="w-full bg-dark rounded-md hover:bg-(--color-orange-flash) transition-all duration-300 group">
 
                         <?php if (has_post_thumbnail()) : ?>
-                            <div class="w-full h-50 overflow-hidden rounded-md">
-                                <?php the_post_thumbnail('medium', [
-                                    'class' => 'w-full h-full object-cover'
-                                ]); ?>
+                            <div class="w-full overflow-hidden ">
+                                <div class="w-full relative overflow-hidden ">
+                                    <?php the_post_thumbnail('large', [
+                                        'class' => 'w-full h-full object-cover rounded-t-md'
+                                    ]); ?>
+                                    <div class="absolute bg-dark text-beige bottom-0 left-0 px-4 py-1 rounded-tr-md group-hover:bg-orange-flash duration-300 transition-all
+
+                                after:content-['']
+                                after:absolute
+                                after:bottom-0
+                                after:-right-3
+                                after:w-3
+                                after:h-3
+                                after:rounded-bl-md
+                                after:shadow-[-3px_3px_0_0_var(--color-dark)]
+
+                                group-hover:after:shadow-[-3px_3px_0_0_var(--OrangeFlash)]
+                                after:transition-all after:duration-300
+
+                                before:content-['']
+                                before:absolute
+                                before:-top-3
+                                before:left-0
+                                before:w-3
+                                before:h-3
+                                before:rounded-bl-md
+                                before:shadow-[-3px_3px_0_0_var(--color-dark)]
+
+                                group-hover:before:shadow-[-3px_3px_0_0_var(--OrangeFlash)]
+                                before:transition-all before:duration-300
+                            ">
+                                        <span class="text-sm uppercase font-semibold text-beige transition-all duration-300"><?php echo esc_html(implode(', ', $categories)); ?></span>
+
+                                    </div>
+
+                                </div>
+
                             </div>
                         <?php endif; ?>
-                        <div class="p-4">
+                        <div class="p-4 text-beige">
                             <p class="text-sm opacity-60 font-semibold mt-1 mb-2"><?php echo esc_html(implode(', ', $lieux)); ?></p>
                             <p class="text-2xl font-semibold md:whitespace-normal whitespace-nowrap mb-5 mt-5 leading-tight">
 
