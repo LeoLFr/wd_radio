@@ -824,6 +824,9 @@
   .bg-\(--cat-color\) {
     background-color: var(--cat-color);
   }
+  .bg-\(--color-orange-flash\) {
+    background-color: var(--color-orange-flash);
+  }
   .bg-\(--color-purple\) {
     background-color: var(--color-purple);
   }
@@ -976,6 +979,9 @@
   }
   .p-8 {
     padding: calc(var(--spacing) * 8);
+  }
+  .p-15 {
+    padding: calc(var(--spacing) * 15);
   }
   .px-1 {
     padding-inline: var(--spacing);
@@ -1251,6 +1257,9 @@
     :is(:where(.group):hover .group-hover\:bg-\(--cat-color\)) {
       background-color: var(--cat-color);
     }
+    :is(:where(.group):hover .group-hover\:bg-\(--color-orange-flash\)) {
+      background-color: var(--color-orange-flash);
+    }
     :is(:where(.group):hover .group-hover\:text-white) {
       color: var(--color-white);
     }
@@ -1303,6 +1312,11 @@
     :is(:where(.group):hover .group-hover\:before\:shadow-\[-3px_3px_0_0_var\(--cat-color\)\])::before {
       content: var(--tw-content);
       --tw-shadow: -3px 3px 0 0 var(--tw-shadow-color, var(--cat-color));
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
+    :is(:where(.group):hover .group-hover\:before\:shadow-\[-3px_3px_0_0_var\(--color-orange-flash\)\])::before {
+      content: var(--tw-content);
+      --tw-shadow: -3px 3px 0 0 var(--tw-shadow-color, var(--color-orange-flash));
       box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
     }
   }
@@ -1433,6 +1447,11 @@
       --tw-shadow: -3px 3px 0 0 var(--tw-shadow-color, var(--cat-color));
       box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
     }
+    :is(:where(.group):hover .group-hover\:after\:shadow-\[-3px_3px_0_0_var\(--color-orange-flash\)\])::after {
+      content: var(--tw-content);
+      --tw-shadow: -3px 3px 0 0 var(--tw-shadow-color, var(--color-orange-flash));
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
   }
   :is(.first\:\*\:mt-10:first-child > *) {
     margin-top: calc(var(--spacing) * 10);
@@ -1455,6 +1474,14 @@
     }
     .hover\:bg-beige:hover {
       background-color: var(--Beige);
+    }
+    .hover\:bg-beige\/70:hover {
+      background-color: var(--Beige);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-beige\/70:hover {
+        background-color: color-mix(in oklab, var(--Beige) 70%, transparent);
+      }
     }
     .hover\:bg-purple:hover {
       background-color: var(--Purple);

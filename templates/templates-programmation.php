@@ -115,7 +115,7 @@ foreach ($programme as $jour => $liste) {
                     role="tab"
                     data-jour-bouton="<?php echo esc_attr($jour); ?>"
                     aria-selected="<?php echo $premier ? 'true' : 'false'; ?>"
-                    class="text-beige cursor-pointer hover:bg-purple hover:text-beige aria-selected:bg-beige aria-selected:text-dark px-4 py-2 rounded-md transition-all duration-300">
+                    class="text-beige cursor-pointer hover:bg-beige/70 hover:text-beige aria-selected:bg-beige aria-selected:text-dark px-4 py-2 rounded-md transition-all duration-300">
 
                     <?php echo esc_html($jour); ?>
                 </button>
