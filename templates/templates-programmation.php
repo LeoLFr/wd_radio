@@ -72,7 +72,7 @@ if ($query->have_posts()) {
         $emission = [
             "titre"     => get_the_title(),
             "lien"      => get_permalink(),
-            "extrait"   => wp_trim_words(get_the_excerpt(), 25, " [...]"),
+            "extrait"   => wp_trim_words(get_the_excerpt(), 20, " [...]"),
             "image"     => get_the_post_thumbnail_url(get_the_ID(), "large"),
             "debut"     => $emission_debut,
             "fin"       => $emission_fin,
@@ -115,7 +115,7 @@ foreach ($programme as $jour => $liste) {
                     role="tab"
                     data-jour-bouton="<?php echo esc_attr($jour); ?>"
                     aria-selected="<?php echo $premier ? 'true' : 'false'; ?>"
-                    class="text-beige cursor-pointer hover:bg-beige hover:text-dark aria-selected:bg-beige aria-selected:text-dark px-4 py-2 rounded-md transition-all duration-300">
+                    class="text-beige cursor-pointer hover:bg-purple hover:text-beige aria-selected:bg-beige aria-selected:text-dark px-4 py-2 rounded-md transition-all duration-300">
 
                     <?php echo esc_html($jour); ?>
                 </button>
@@ -152,11 +152,13 @@ foreach ($programme as $jour => $liste) {
 
                     ?>
 
-                    <div class="flex gap-5 py-4 first:*:mt-10 last:mb-10">
+                    <div class="flex gap-5 py-2 first:*:mt-10 last:mb-10 overflow-hidden ">
 
-                        <p class="px-2 py-20 whitespace-nowrap font-semibold gap-2">
-                            <?php echo esc_html($debut_texte); ?>
-                        </p>
+                        <div class="ml-2">
+                            <p class="px-2 py-20 whitespace-nowrap font-semibold gap-2 w-15">
+                                <?php echo esc_html($debut_texte); ?>
+                            </p>
+                        </div>
 
                         <div style="--slot-color: <?php echo esc_attr($periode["couleur"]); ?>; --slot-text: <?php echo esc_attr($periode["texte"]); ?>" 
                         class="flex flex-col w-full goup">
@@ -176,7 +178,7 @@ foreach ($programme as $jour => $liste) {
                                 <img
                                     src="<?php echo esc_url($emission["image"]); ?>"
                                     alt="<?php echo esc_attr($emission["titre"]); ?>"
-                                    class="w-1/3 object-cover h-60">
+                                    class="w-[30vw] object-cover h-60">
 
                             <?php endif; ?>
 
