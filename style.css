@@ -911,6 +911,9 @@
   .p-8 {
     padding: calc(var(--spacing) * 8);
   }
+  .p-15 {
+    padding: calc(var(--spacing) * 15);
+  }
   .px-1 {
     padding-inline: var(--spacing);
   }
