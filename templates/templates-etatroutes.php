@@ -11,6 +11,12 @@ get_header();
 
 ?>
 
+<div class="h-[15vh]"></div>
+
+<div class="container">
+    <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm px-2 py-1 mb-10 text-xl font-semibold text-thv01-text transition-colors duration-300 hover:text-white"><span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-500 transition-transform duration-300 ease-out group-hover:scale-x-100"></span>Retour à l'accueil</a>
+</div>
+
 <section>
 
     <?php
@@ -31,7 +37,6 @@ get_header();
 
     ?>
 
-        <div class="h-[15vh] bg-beige"></div>
 
         <div class="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-15 xl:grid-cols-3 pb-15 container bg-beige">
 
@@ -52,6 +57,7 @@ get_header();
                 <article
                     style="--cat-color: <?php echo esc_attr($cat_color); ?>"
                     class="relative hover:bg-(--color-orange-flash) duration-300 transition-all hover:text-white hover:cursor-pointer group rounded-md">
+
 
                     <!-- lien vide qui recouvre toute la carte (fermé tout de suite) -->
                     <a href="<?php the_permalink(); ?>" class="absolute inset-0 z-10" aria-label="<?php echo esc_attr(get_the_title()); ?>"></a>
@@ -119,7 +125,6 @@ get_header();
         </div>
 
     <?php endif; ?>
-
 </section>
 
 <?php get_footer(); ?>

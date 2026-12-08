@@ -1,9 +1,23 @@
 </main>
 
-    <footer class="container py-20 bg-purple">
+    <div class="bg-beige container py-10">
 
-    <div class="bg-beige rounded-md p-15">
-      <img src="<?php echo get_template_directory_uri(); ?>/assets/images/Logo-white.svg" alt="logo de la radio communautaire" class="flex justify-start object-contain w-45 h-45">
+      <div class="flex flex-col gap-5">
+        <h3 class="text-2xl uppercase">Inscrivez-vous à notre infolettre</h3>
+        <div>
+          <input class="text-2xl w-9/11 lg:w-1/3 border-b border-dark/30 py-2 px-4 focus:outline-none focus:border-b-3 focus:border-purple" type="email" id="email" placeholder="Entrez votre email">
+        </div>
+      </div>
+
+    </div>
+
+    <footer class="px-5 pt-5 bg-beige">
+
+    <div class="bg-purple rounded-t-md container py-10">
+      <img src="<?php echo get_template_directory_uri(); ?>/assets/images/Logo-white.svg" alt="logo de la radio communautaire" class="object-top object-contain w-45 h-45">
+
+      <p>&copy; <?php echo date('Y'); ?></p>
+
     </div>
 
 
@@ -59,7 +73,7 @@
 
 
 <!-- widget radio -->
-<div id="radio-widget" data-stream="" class="fixed bottom-6 right-6 z-999 w-70 select-none max-lg:bottom-0 max-lg:left-0 max-lg:right-0 max-lg:w-full hidden">
+<div id="radio-widget" data-stream="" class="fixed bottom-6 right-6 z-999 w-70 select-none max-lg:bottom-0 max-lg:left-0 max-lg:right-0 max-lg:w-full">
 
   <div id="radio-card" class="relative z-9999 w-full rounded-2xl border-2 border-purple-dark bg-purple p-1 font-sans shadow-[0_12px_32px_rgba(0,0,0,0.15)] max-lg:flex max-lg:items-center max-lg:gap-3 max-lg:rounded-none max-lg:border-x-0 max-lg:border-b-0 max-lg:p-2.5 max-lg:pb-[calc(0.625rem+env(safe-area-inset-bottom))] max-lg:shadow-[0_-6px_20px_rgba(0,0,0,0.15)]">
 
