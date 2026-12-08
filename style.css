@@ -399,6 +399,9 @@
   .mb-20 {
     margin-bottom: calc(var(--spacing) * 20);
   }
+  .ml-2 {
+    margin-left: calc(var(--spacing) * 2);
+  }
   .ml-3 {
     margin-left: calc(var(--spacing) * 3);
   }
@@ -546,6 +549,9 @@
   .w-12 {
     width: calc(var(--spacing) * 12);
   }
+  .w-15 {
+    width: calc(var(--spacing) * 15);
+  }
   .w-18 {
     width: calc(var(--spacing) * 18);
   }
@@ -557,6 +563,9 @@
   }
   .w-80 {
     width: calc(var(--spacing) * 80);
+  }
+  .w-\[30vw\] {
+    width: 30vw;
   }
   .w-fit {
     width: fit-content;
@@ -1438,8 +1447,14 @@
     .hover\:bg-beige:hover {
       background-color: var(--Beige);
     }
+    .hover\:bg-purple:hover {
+      background-color: var(--Purple);
+    }
     .hover\:text-\(--slot-text\):hover {
       color: var(--slot-text);
+    }
+    .hover\:text-beige:hover {
+      color: var(--Beige);
     }
     .hover\:text-dark:hover {
       color: var(--Dark);
