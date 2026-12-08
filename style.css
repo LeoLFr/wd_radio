@@ -386,6 +386,9 @@
   .mb-20 {
     margin-bottom: calc(var(--spacing) * 20);
   }
+  .ml-2 {
+    margin-left: calc(var(--spacing) * 2);
+  }
   .ml-3 {
     margin-left: calc(var(--spacing) * 3);
   }
@@ -500,6 +503,9 @@
   .w-1\/3 {
     width: calc(1 / 3 * 100%);
   }
+  .w-2\/3 {
+    width: calc(2 / 3 * 100%);
+  }
   .w-3 {
     width: calc(var(--spacing) * 3);
   }
@@ -509,11 +515,17 @@
   .w-8 {
     width: calc(var(--spacing) * 8);
   }
+  .w-9\/11 {
+    width: calc(9 / 11 * 100%);
+  }
   .w-10 {
     width: calc(var(--spacing) * 10);
   }
   .w-12 {
     width: calc(var(--spacing) * 12);
+  }
+  .w-15 {
+    width: calc(var(--spacing) * 15);
   }
   .w-18 {
     width: calc(var(--spacing) * 18);
@@ -526,6 +538,18 @@
   }
   .w-80 {
     width: calc(var(--spacing) * 80);
+  }
+  .w-150 {
+    width: calc(var(--spacing) * 150);
+  }
+  .w-\[8vw\] {
+    width: 8vw;
+  }
+  .w-\[20vw\] {
+    width: 20vw;
+  }
+  .w-\[30vw\] {
+    width: 30vw;
   }
   .w-fit {
     width: fit-content;
@@ -909,9 +933,6 @@
   .py-3 {
     padding-block: calc(var(--spacing) * 3);
   }
-  .py-4 {
-    padding-block: calc(var(--spacing) * 4);
-  }
   .py-5 {
     padding-block: calc(var(--spacing) * 5);
   }
@@ -1271,8 +1292,30 @@
     .hover\:bg-beige:hover {
       background-color: var(--Beige);
     }
+    .hover\:bg-beige\/20:hover {
+      background-color: var(--Beige);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-beige\/20:hover {
+        background-color: color-mix(in oklab, var(--Beige) 20%, transparent);
+      }
+    }
+    .hover\:bg-beige\/50:hover {
+      background-color: var(--Beige);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-beige\/50:hover {
+        background-color: color-mix(in oklab, var(--Beige) 50%, transparent);
+      }
+    }
+    .hover\:bg-purple:hover {
+      background-color: var(--Purple);
+    }
     .hover\:text-\(--slot-text\):hover {
       color: var(--slot-text);
+    }
+    .hover\:text-beige:hover {
+      color: var(--Beige);
     }
     .hover\:text-dark:hover {
       color: var(--Dark);
