@@ -10,7 +10,7 @@ get_header();
 
     <div class="container">
 
-    <a href="<?php echo esc_url(get_permalink(get_page_by_path('vitrinelocale'))); ?>" class="group relative isolate inline-block rounded-sm px-2 py-1 mb-5 text-xl font-semibold text-thv01-text transition-colors duration-300 hover:text-white"><span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-500 transition-transform duration-300 ease-out group-hover:scale-x-100"></span>Retour à la vitrine locale</a>
+        <a href="<?php echo esc_url(get_permalink(get_page_by_path('vitrinelocale'))); ?>" class="group relative isolate inline-block rounded-sm px-2 py-1 mb-5 text-xl font-semibold text-thv01-text transition-colors duration-300 hover:text-white"><span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>Retour à la vitrine locale</a>
 
         <?php while (have_posts()) : the_post(); ?>
             <?php
@@ -27,12 +27,12 @@ get_header();
                     <?php the_title(); ?>
                 </h1>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+                <div class="flex flex-col gap-8">
 
                     <?php if (has_post_thumbnail()) : ?>
 
                         <?php the_post_thumbnail('full', [
-                            'class' => 'w-full object-cover max-h-[60vh] rounded-md object-[90%_20%] lg:sticky lg:top-8',
+                            'class' => 'w-full max-h-[60vh] object-cover object-center rounded-md',
                             'alt' => get_the_title()
                         ]); ?>
 
