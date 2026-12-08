@@ -470,8 +470,14 @@
   .h-\[15vh\] {
     height: 15vh;
   }
+  .h-\[20vh\] {
+    height: 20vh;
+  }
   .h-\[30vh\] {
     height: 30vh;
+  }
+  .h-\[40vh\] {
+    height: 40vh;
   }
   .h-\[92vh\] {
     height: 92vh;
@@ -861,8 +867,38 @@
   .object-cover {
     object-fit: cover;
   }
+  .object-\[25\%_75\%\] {
+    object-position: 25% 75%;
+  }
+  .object-\[25\%_85\%\] {
+    object-position: 25% 85%;
+  }
+  .object-\[25\%_90\%\] {
+    object-position: 25% 90%;
+  }
   .object-\[35\%_65\%\] {
     object-position: 35% 65%;
+  }
+  .object-\[50\%_85\%\] {
+    object-position: 50% 85%;
+  }
+  .object-\[60\%_20\%\] {
+    object-position: 60% 20%;
+  }
+  .object-\[60\%_40\%\] {
+    object-position: 60% 40%;
+  }
+  .object-\[60\%_90\%\] {
+    object-position: 60% 90%;
+  }
+  .object-\[80\%_20\%\] {
+    object-position: 80% 20%;
+  }
+  .object-\[80\%_30\%\] {
+    object-position: 80% 30%;
+  }
+  .object-\[90\%_20\%\] {
+    object-position: 90% 20%;
   }
   .object-top {
     object-position: top;
