@@ -8,30 +8,6 @@ Template Name: Vitrine locale
 
 get_header();
 
-// call pour récupérer les champs ACF de la section anniversaire
-$anniversaires = get_field("anniversaires");
-$title_anniversaires = $anniversaires["title-anniversaires"] ?? "";
-$desc_anniversaires = $anniversaires["description-anniversaires"] ?? "";
-$image_anniversaires = $anniversaires["image-anniversaires"] ?? "";
-
-// call pour récupérer les champs ACF de la section avis de décès
-$deces = get_field("deces");
-$title_deces = $deces["title-deces"] ?? "";
-$desc_deces = $deces["description-deces"] ?? "";
-$image_deces = $deces["image-deces"] ?? "";
-
-// call pour récupérer les champs ACF de la section offres d'emploi
-$emplois = get_field("emplois");
-$title_emplois = $emplois["title-emplois"] ?? "";
-$desc_emplois = $emplois["description-emplois"] ?? "";
-$image_emplois = $emplois["image-emplois"] ?? "";
-
-// call pour récupérer les champs ACF de la section petites annonces
-$annonces = get_field("annonces");
-$title_annonces = $annonces["title-annonces"] ?? "";
-$desc_annonces = $annonces["description-annonces"] ?? "";
-$image_annonces = $annonces["image-annonces"] ?? "";
-
 ?>
 
 <!-- header -->
@@ -107,8 +83,8 @@ $image_annonces = $annonces["image-annonces"] ?? "";
                     $premiere_image = $vitrine_image_rep[0]["vitrine-image"] ?? null;
                 }
 
-                $cat_color = function_exists('wd_couleur_vitrine')
-                    ? wd_couleur_vitrine($vitrine_liste)
+                $cat_color = function_exists('wd_couleur_actu')
+                    ? wd_couleur_actu($vitrine_liste)
                     : '#FFFBEF';
 
                 ?>

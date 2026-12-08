@@ -18,7 +18,7 @@ get_header();
 
             <article class="w-full pb-15">
 
-                <span class="inline-block bg-purple text-white px-4 py-1 rounded-full text-sm uppercase font-semibold mb-5">
+                <span class="inline-block bg-(--color-orange-flash) text-white px-4 py-1 rounded-full text-sm uppercase font-semibold mb-5">
                     <p><?php echo esc_html(implode(', ', $lieux)); ?></p>
                 </span>
 

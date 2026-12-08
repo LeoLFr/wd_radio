@@ -351,43 +351,42 @@ function radio_register_post_types()
     ]);
 
 
-// États des routes
-register_post_type('etatsdesroutes', [
-    'labels' => [
-        'name'          => 'États des routes',
-        'singular_name' => 'Alerte',
-        'menu_name'     => 'États des routes',
-        'all_items'     => 'Toutes les alertes',
-        'add_new_item'  => 'Ajouter une alerte',
-        'edit_item'     => 'Modifier une alerte',
-    ],
-    'public'        => true,
-    'has_archive'   => false,
-    'rewrite'       => ['slug' => 'etatsdesroutes'],
-    'menu_icon'     => 'dashicons-car',
-    'menu_position' => 6,
-    'supports'      => ['title', 'editor', 'thumbnail', 'excerpt'],
-    'show_in_rest'  => true,
-]);
+    // États des routes
+    register_post_type('etatsdesroutes', [
+        'labels' => [
+            'name'          => 'État des routes',
+            'singular_name' => 'Alerte',
+            'menu_name'     => 'État des routes',
+            'all_items'     => 'Toutes les alertes',
+            'add_new_item'  => 'Ajouter une alerte',
+            'edit_item'     => 'Modifier une alerte',
+        ],
+        'public'        => true,
+        'has_archive'   => false,
+        'rewrite'       => ['slug' => 'etatdesroutes'],
+        'menu_icon'     => 'dashicons-car',
+        'menu_position' => 6,
+        'supports'      => ['title', 'editor', 'thumbnail', 'excerpt'],
+        'show_in_rest'  => true,
+    ]);
 
-// Vtrine locale
-register_post_type('vitrinelocale', [
-    'labels' => [
-        'name'          => 'Vitrine locale',
-        'singular_name' => 'Vitrine',
-        'menu_name'     => 'Vitrine locale',
-        'all_items'     => 'Toutes les annonces',
-        'add_new_item'  => 'Ajouter une annonce',
-        'edit_item'     => 'Modifier une annonce',
-    ],
-    'public'        => true,
-    'has_archive'   => false,
-    'rewrite'       => ['slug' => 'vitrinelocale'],
-    'menu_icon'     => 'dashicons-grid-view',
-    'menu_position' => 6,
-    'supports'      => ['title', 'editor', 'thumbnail', 'excerpt'],
-    'show_in_rest'  => true,
-]);
-
+    // Vtrine locale
+    register_post_type('vitrinelocale', [
+        'labels' => [
+            'name'          => 'Vitrine locale',
+            'singular_name' => 'Vitrine',
+            'menu_name'     => 'Vitrine locale',
+            'all_items'     => 'Toutes les annonces',
+            'add_new_item'  => 'Ajouter une annonce',
+            'edit_item'     => 'Modifier une annonce',
+        ],
+        'public'        => true,
+        'has_archive'   => false,
+        'rewrite'       => ['slug' => 'vitrinelocale'],
+        'menu_icon'     => 'dashicons-grid-view',
+        'menu_position' => 6,
+        'supports'      => ['title', 'editor', 'thumbnail', 'excerpt'],
+        'show_in_rest'  => true,
+    ]);
 }
 add_action('init', 'radio_register_post_types');
