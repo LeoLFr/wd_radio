@@ -55,6 +55,7 @@
     --default-mono-font-family: var(--font-mono);
     --color-purple-dark: var(--PurpleDark);
     --color-purple: var(--Purple);
+    --color-orange-flash: var(--OrangeFlash);
   }
 }
 @layer base {
@@ -452,6 +453,9 @@
   .h-45 {
     height: calc(var(--spacing) * 45);
   }
+  .h-50 {
+    height: calc(var(--spacing) * 50);
+  }
   .h-56 {
     height: calc(var(--spacing) * 56);
   }
@@ -460,6 +464,9 @@
   }
   .h-80 {
     height: calc(var(--spacing) * 80);
+  }
+  .h-90 {
+    height: calc(var(--spacing) * 90);
   }
   .h-120 {
     height: calc(var(--spacing) * 120);
@@ -888,6 +895,9 @@
   .object-\[35\%_65\%\] {
     object-position: 35% 65%;
   }
+  .object-\[90\%_20\%\] {
+    object-position: 90% 20%;
+  }
   .object-top {
     object-position: top;
   }
@@ -953,6 +963,9 @@
   }
   .pt-10 {
     padding-top: calc(var(--spacing) * 10);
+  }
+  .pt-20 {
+    padding-top: calc(var(--spacing) * 20);
   }
   .pt-32 {
     padding-top: calc(var(--spacing) * 32);
@@ -1285,6 +1298,9 @@
     }
     .hover\:bg-\(--cat-color\):hover {
       background-color: var(--cat-color);
+    }
+    .hover\:bg-\(--color-orange-flash\):hover {
+      background-color: var(--color-orange-flash);
     }
     .hover\:bg-\(--slot-color\):hover {
       background-color: var(--slot-color);
