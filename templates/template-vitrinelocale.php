@@ -72,7 +72,7 @@ $image_annonces = $annonces["image-annonces"] ?? "";
 
 <?php endif; ?>
 
-<section>
+<section class="bg-beige relative z-10">
 
     <?php
 
