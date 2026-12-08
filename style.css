@@ -884,6 +884,9 @@
   .object-\[35\%_65\%\] {
     object-position: 35% 65%;
   }
+  .object-\[90\%_20\%\] {
+    object-position: 90% 20%;
+  }
   .object-top {
     object-position: top;
   }
