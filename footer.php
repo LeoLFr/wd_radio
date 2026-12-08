@@ -1,6 +1,6 @@
 </main>
 
-    <footer class="container py-20 bg-purple">
+    <footer class="container py-25 bg-purple">
 
     <div class="bg-beige rounded-md p-15">
       <img src="<?php echo get_template_directory_uri(); ?>/assets/images/Logo-white.svg" alt="logo de la radio communautaire" class="flex justify-start object-contain w-45 h-45">
