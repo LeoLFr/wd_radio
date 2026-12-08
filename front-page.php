@@ -158,14 +158,14 @@ $query = new WP_Query($args);
 ?>
 
 
-<section class="pt-20 bg-beige">
+<section class="py-20 bg-beige">
     <div class="container">
 
         <h3 class="text-3xl font-semibold mb-20">
             <?php echo esc_html($title_utilitaires); ?>
         </h3>
 
-        <div class="grid grid-cols-4 gap-5">
+        <div class="grid grid-cols-3 gap-10">
 
             <?php if ($query->have_posts()) : ?>
 
@@ -183,7 +183,7 @@ $query = new WP_Query($args);
                             <div class="w-full overflow-hidden ">
                                 <div class="w-full relative overflow-hidden ">
                                     <?php the_post_thumbnail('large', [
-                                        'class' => 'w-full h-full object-cover rounded-t-md'
+                                        'class' => 'w-full h-90 object-cover rounded-t-md'
                                     ]); ?>
                                     <div class="absolute bg-dark text-beige bottom-0 left-0 px-4 py-1 rounded-tr-md group-hover:bg-orange-flash duration-300 transition-all
 
@@ -242,32 +242,32 @@ $query = new WP_Query($args);
                 <?php wp_reset_postdata(); ?>
 
             <?php endif; ?>
+            <div class="grid grid-cols-1 justify-items-end w-full">
+                <div class="w-3/5 mb-5">
 
-            <div class="">
+                    <div class="flex flex-col gap-10 items-center justify-center text-beige bg-dark aspect-square rounded-md">
+                        <p id="meteo-emoji" class="text-6xl"></p>
+                        <div class="flex flex-col gap-2 items-center justify-center">
+                            <p id="meteo-temp" class="text-3xl font-semibold">Chargement...</p>
+                            <p id="meteo-texte" class=""></p>
+                        </div>
 
-                <div class="flex flex-col gap-10 items-center justify-center bg-amber-100 p-2 w-full aspect-square rounded-md">
-                    <p id="meteo-emoji" class="text-6xl"></p>
-                    <div class="flex flex-col gap-2 items-center justify-center">
-                        <p id="meteo-temp" class="text-3xl font-semibold">Chargement...</p>
-                        <p id="meteo-texte" class=""></p>
-                    </div>
-
-                </div>
-            </div>
-
-            <div class="">
-                <div class="flex flex-col gap-10 items-center justify-center bg-amber-100 p-2 w-full aspect-square rounded-md">
-                    <p class="text-6xl">💨</p>
-                    <div class="flex flex-col gap-2 items-center justify-center">
-                        <p class="text-3xl font-semibold" id="meteo-vent"></p>
-                        <h4>Vent</h4>
                     </div>
                 </div>
 
+                <div class="w-3/5 mt-5">
+                    <div class="flex flex-col gap-10 items-center justify-center text-beige bg-dark aspect-square rounded-md">
+                        <p class="text-6xl">💨</p>
+                        <div class="flex flex-col gap-2 items-center justify-center">
+                            <p class="text-3xl font-semibold" id="meteo-vent"></p>
+                            <h4>Vent</h4>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="grid grid-cols-3 gap-5 mx-50 whitespace-nowrap">
-            <a class="text-xl color border-3 rounded-xl rounded-tl-none bg-[#FF8600] p-2 mx-30 my-10 text-center border-b-9 border-r-9" href="./etatsdesroutes">VOIR PLUS</a>
+        <div class="whitespace-nowrap mt-10">
+            <a class="ml-[26.6%] text-lg border-3 p-3 font-semibold shadow-[8px_8px_0px_#000] hover:shadow-[6px_6px_0px_#000] hover:bg-orange-flash hover:border-black hover:text-beige transition-all duration-150" href="./etatsdesroutes">VOIR PLUS D'ALERTES</a>
 
         </div>
 

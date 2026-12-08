@@ -1,3 +1,52 @@
+<?php
+
+$categories_menu = get_terms([
+    'taxonomy'   => 'categorie_menu',
+    'hide_empty' => true,
+    'orderby'    => 'term_id',
+    'order'      => 'ASC',
+]);
+
+if (is_wp_error($categories_menu)) {
+    $categories_menu = [];
+}
+
+usort($categories_menu, function ($a, $b) {
+    $ordreA = (int) get_term_meta($a->term_id, 'ordre', true);
+    $ordreB = (int) get_term_meta($b->term_id, 'ordre', true);
+
+    if ($ordreA === $ordreB) {
+        return $a->term_id - $b->term_id;
+    }
+
+    return $ordreA - $ordreB;
+});
+
+$colonnes = [];
+
+foreach ($categories_menu as $categorie) {
+
+    $pages_categorie = get_posts([
+        'post_type'   => 'page',
+        'post_status' => 'publish',
+        'numberposts' => -1,
+        'orderby'     => ['menu_order' => 'ASC', 'title' => 'ASC'],
+        'tax_query'   => [
+            [
+                'taxonomy' => 'categorie_menu',
+                'field'    => 'term_id',
+                'terms'    => $categorie->term_id,
+            ],
+        ],
+    ]);
+
+    $colonnes[] = [
+        'titre' => $categorie->name,
+        'pages' => $pages_categorie,
+    ];
+}
+?>
+
 </main>
 
     <div class="bg-beige container py-10">
@@ -13,12 +62,66 @@
 
     <footer class="px-5 pt-5 bg-beige">
 
-    <div class="bg-purple rounded-t-md container py-10">
-      <img src="<?php echo get_template_directory_uri(); ?>/assets/images/Logo-white.svg" alt="logo de la radio communautaire" class="object-top object-contain w-45 h-45">
+    <div class="bg-purple rounded-t-md py-10">
 
-      <p>&copy; <?php echo date('Y'); ?></p>
-
+    <div class="container h-15 text-beige">
+      test truc hihi aha
     </div>
+
+    <div class="bg-beige h-0.5 w-full"></div>
+
+      <?php if (!empty($colonnes)) : ?>
+
+          <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 w-9/11 container pt-10">
+
+              <?php foreach ($colonnes as $colonne) : ?>
+                  <div>
+
+                      <p class="mb-6 text-sm uppercase opacity-60 text-beige"><?php echo esc_html($colonne['titre']); ?></p>
+
+                      <ul class="flex flex-col gap-2 text-beige">
+
+                          <?php foreach ($colonne['pages'] as $page) : ?>
+                              <li>
+                                  <a href="<?php echo esc_url(get_permalink($page)); ?>" class="text-xl uppercase transition-opacity hover:opacity-70">
+                                      <?php echo esc_html(get_the_title($page)); ?>
+                                  </a>
+
+                                  <?php if (!empty($page->post_excerpt)) : ?>
+                                      <span class="block text-sm opacity-60"><?php echo esc_html($page->post_excerpt); ?></span>
+                                  <?php endif; ?>
+                              </li>
+                          <?php endforeach; ?>
+
+                      </ul>
+
+                  </div>
+              <?php endforeach; ?>
+
+              <?php elseif (current_user_can('edit_theme_options')) : ?>
+
+                  <p class="text-xl">Aucune page dans le menu</p>
+
+              <?php endif; ?>
+
+              <div class="flex flex-col gap-2 text-beige">
+                <p class="mb-4 text-sm uppercase opacity-60 text-beige">Truc ici</p>
+
+                <a href="#" class="text-xl uppercase transition-opacity hover:opacity-70">Confidentialité</a>
+                <a href="#" class="text-xl uppercase transition-opacity hover:opacity-70">Accessibilité</a>
+
+              </div>
+
+          </div>
+
+          <div class="container">
+
+        <p class="text-beige">&copy; <?php echo date('Y'); ?> Radio communautaire de la Matanie</p>
+        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/Logo-white.svg" alt="logo de la radio communautaire" class="object-top object-contain w-45 h-45">
+
+        </div>
+  </div>
+
 
 
 
