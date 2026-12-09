@@ -461,6 +461,9 @@
   .h-30 {
     height: calc(var(--spacing) * 30);
   }
+  .h-35 {
+    height: calc(var(--spacing) * 35);
+  }
   .h-45 {
     height: calc(var(--spacing) * 45);
   }
@@ -472,6 +475,9 @@
   }
   .h-60 {
     height: calc(var(--spacing) * 60);
+  }
+  .h-63 {
+    height: calc(var(--spacing) * 63);
   }
   .h-70 {
     height: calc(var(--spacing) * 70);
@@ -523,6 +529,9 @@
   }
   .w-1\/3 {
     width: calc(1 / 3 * 100%);
+  }
+  .w-2\/3 {
+    width: calc(2 / 3 * 100%);
   }
   .w-3 {
     width: calc(var(--spacing) * 3);
@@ -695,6 +704,9 @@
   }
   .gap-12 {
     gap: calc(var(--spacing) * 12);
+  }
+  .gap-25 {
+    gap: calc(var(--spacing) * 25);
   }
   .overflow-hidden {
     overflow: hidden;
@@ -907,6 +919,9 @@
   .object-\[35\%_65\%\] {
     object-position: 35% 65%;
   }
+  .object-\[75\%_35\%\] {
+    object-position: 75% 35%;
+  }
   .object-center {
     object-position: center;
   }
@@ -927,6 +942,9 @@
   }
   .p-8 {
     padding: calc(var(--spacing) * 8);
+  }
+  .p-15 {
+    padding: calc(var(--spacing) * 15);
   }
   .px-1 {
     padding-inline: var(--spacing);
@@ -964,6 +982,9 @@
   .py-10 {
     padding-block: calc(var(--spacing) * 10);
   }
+  .py-15 {
+    padding-block: calc(var(--spacing) * 15);
+  }
   .py-20 {
     padding-block: calc(var(--spacing) * 20);
   }
@@ -993,6 +1014,9 @@
   }
   .pb-5 {
     padding-bottom: calc(var(--spacing) * 5);
+  }
+  .pb-7 {
+    padding-bottom: calc(var(--spacing) * 7);
   }
   .pb-10 {
     padding-bottom: calc(var(--spacing) * 10);
@@ -1400,6 +1424,9 @@
     }
     .hover\:bg-orange-flash:hover {
       background-color: var(--OrangeFlash);
+    }
+    .hover\:bg-purple:hover {
+      background-color: var(--Purple);
     }
     .hover\:text-\(--slot-text\):hover {
       color: var(--slot-text);
