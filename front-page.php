@@ -243,9 +243,9 @@ $query = new WP_Query($args);
 
             <?php endif; ?>
             <div class="grid grid-cols-1 justify-items-end w-full">
-                <div class="w-3/5 mb-5">
+                <div class="w-full h-full mb-6">
 
-                    <div class="flex flex-col gap-10 items-center justify-center text-beige bg-dark aspect-square rounded-md">
+                    <div class="h-70 flex flex-col gap-10 items-center justify-center text-beige bg-dark rounded-md">
                         <p id="meteo-emoji" class="text-6xl"></p>
                         <div class="flex flex-col gap-2 items-center justify-center">
                             <p id="meteo-temp" class="text-3xl font-semibold">Chargement...</p>
@@ -255,8 +255,8 @@ $query = new WP_Query($args);
                     </div>
                 </div>
 
-                <div class="w-3/5 mt-5">
-                    <div class="flex flex-col gap-10 items-center justify-center text-beige bg-dark aspect-square rounded-md">
+                <div class="w-full h-full mt-6">
+                    <div class="h-70 flex flex-col gap-10 items-center justify-center text-beige bg-dark rounded-md">
                         <p class="text-6xl">💨</p>
                         <div class="flex flex-col gap-2 items-center justify-center">
                             <p class="text-3xl font-semibold" id="meteo-vent"></p>
