@@ -415,9 +415,6 @@
   .inline-block {
     display: inline-block;
   }
-  .aspect-square {
-    aspect-ratio: 1 / 1;
-  }
   .size-3\.5 {
     width: calc(var(--spacing) * 3.5);
     height: calc(var(--spacing) * 3.5);
@@ -432,9 +429,6 @@
   }
   .h-0\.5 {
     height: calc(var(--spacing) * 0.5);
-  }
-  .h-1\/2 {
-    height: calc(1 / 2 * 100%);
   }
   .h-2 {
     height: calc(var(--spacing) * 2);
@@ -462,9 +456,6 @@
   }
   .h-16 {
     height: calc(var(--spacing) * 16);
-  }
-  .h-20 {
-    height: calc(var(--spacing) * 20);
   }
   .h-35 {
     height: calc(var(--spacing) * 35);
@@ -504,12 +495,6 @@
   }
   .h-145 {
     height: calc(var(--spacing) * 145);
-  }
-  .h-150 {
-    height: calc(var(--spacing) * 150);
-  }
-  .h-155 {
-    height: calc(var(--spacing) * 155);
   }
   .h-\[8vh\] {
     height: 8vh;
@@ -574,9 +559,6 @@
   .w-18 {
     width: calc(var(--spacing) * 18);
   }
-  .w-20 {
-    width: calc(var(--spacing) * 20);
-  }
   .w-45 {
     width: calc(var(--spacing) * 45);
   }
@@ -597,12 +579,6 @@
   }
   .w-145 {
     width: calc(var(--spacing) * 145);
-  }
-  .w-150 {
-    width: calc(var(--spacing) * 150);
-  }
-  .w-155 {
-    width: calc(var(--spacing) * 155);
   }
   .w-\[30vw\] {
     width: 30vw;
@@ -879,12 +855,6 @@
   .border-purple-dark {
     border-color: var(--PurpleDark);
   }
-  .border-purple-dark\/50 {
-    border-color: var(--PurpleDark);
-    @supports (color: color-mix(in lab, red, red)) {
-      border-color: color-mix(in oklab, var(--PurpleDark) 50%, transparent);
-    }
-  }
   .border-purple-dark\/70 {
     border-color: var(--PurpleDark);
     @supports (color: color-mix(in lab, red, red)) {
@@ -899,9 +869,6 @@
   }
   .bg-\(--color-purple\) {
     background-color: var(--color-purple);
-  }
-  .bg-\(--color-purple-dark\) {
-    background-color: var(--color-purple-dark);
   }
   .bg-\(--slot-color\) {
     background-color: var(--slot-color);
@@ -1068,20 +1035,8 @@
   .py-20 {
     padding-block: calc(var(--spacing) * 20);
   }
-  .py-25 {
-    padding-block: calc(var(--spacing) * 25);
-  }
-  .py-35 {
-    padding-block: calc(var(--spacing) * 35);
-  }
-  .py-50 {
-    padding-block: calc(var(--spacing) * 50);
-  }
   .py-60 {
     padding-block: calc(var(--spacing) * 60);
-  }
-  .py-70 {
-    padding-block: calc(var(--spacing) * 70);
   }
   .py-\[3vw\] {
     padding-block: 3vw;
