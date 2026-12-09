@@ -119,10 +119,10 @@ $title_utilitaires = $utilitaires["title-utilitaires"] ?? "";
         <h3 class="text-3xl font-semibold"><?php echo esc_html($title_frequences); ?></h3>
         <p class="text-center text-6xl font-bold py-60 mb-5"><?php echo esc_html($num_frequences); ?></p>
 
-        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 0 border-5 border-orange-light rounded-full w-115 h-115"></div>
-        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 0 border-5 border-orange-flash rounded-full w-125 h-125"></div>
-        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 0 border-5 border-purple-dark/70 rounded-full w-135 h-135"></div>
-        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 0 border-5 border-purple-dark rounded-full w-145 h-145"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 0 border-5 border-orange-light rounded-full w-115 h-115 border-wiggle"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 0 border-5 border-orange-flash rounded-full w-125 h-125 border-wiggle""></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 0 border-5 border-purple-dark/70 rounded-full w-135 h-135 border-wiggle""></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 0 border-5 border-purple-dark rounded-full w-145 h-145 border-wiggle""></div>
 
         </div>
     </div>
