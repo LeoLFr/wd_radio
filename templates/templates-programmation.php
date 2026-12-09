@@ -45,6 +45,7 @@ $periodes = [
 $jours = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
 
 $programme = [];
+$toutes_emissions = [];
 
 foreach ($jours as $jour) {
     $programme[$jour] = [];
@@ -81,6 +82,7 @@ if ($query->have_posts()) {
             "animateur" => $emission_animateur
         ];
 
+    $toutes_emissions[] = $emission;
         foreach ($emission_jours as $jour) {
             if (isset($programme[$jour])) {
                 $programme[$jour][] = $emission;
@@ -232,8 +234,64 @@ foreach ($programme as $jour => $liste) {
         <?php endforeach; ?>
 
     </div>
+    
 
 </section>
+
+    </div>
+
+</section>
+
+
+
+<!-- Toutes les émissions -->
+<section class="bg-beige py-20">
+
+    <div class="container">
+
+        <h2 class="text-4xl font-bold mb-10">
+            Découvrez toutes nos émissions
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+            <?php foreach ($toutes_emissions as $emission) : ?>
+
+                <a href="<?php echo esc_url($emission["lien"]); ?>"
+                    class="bg-dark/5 rounded-md overflow-hidden hover:bg-dark/10 transition-all">
+
+                    <?php if ($emission["image"]) : ?>
+
+                        <img
+                            src="<?php echo esc_url($emission["image"]); ?>"
+                            alt="<?php echo esc_attr($emission["titre"]); ?>"
+                            class="w-full h-48 object-cover">
+
+                    <?php endif; ?>
+
+                    <div class="p-5">
+
+                        <h3 class="text-2xl font-semibold mb-2">
+                            <?php echo esc_html($emission["titre"]); ?>
+                        </h3>
+
+                        <p class="opacity-70">
+                            <?php echo esc_html($emission["extrait"]); ?>
+                        </p>
+
+                    </div>
+
+                </a>
+
+            <?php endforeach; ?>
+
+        </div>
+
+    </div>
+
+</section>
+
+
 
 <script>
     (function() {

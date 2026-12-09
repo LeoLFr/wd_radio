@@ -131,6 +131,8 @@ foreach ($categories_menu as $categorie) {
             </div>
         </div>
 
+        <!-- <div class="fixed inset-0 bg-purple text-white overflow-y-auto content pointer-events-none"></div> -->
+
         <script>
             if (sessionStorage.getItem("menuOuvert")) {
                 document.querySelector(".menu-overlay").style.visibility = "visible";

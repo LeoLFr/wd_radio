@@ -24,6 +24,10 @@ document.addEventListener("DOMContentLoaded", () => {
     gsap.to(".menu-icone-2-JS", { height: 25, duration: 0.6, repeat: -1, yoyo: true });
     gsap.to(".menu-icone-3-JS", { height: 12, duration: 0.6, repeat: -1, yoyo: true, delay: 0.05 });
 
+    const tl = gsap.timeline();
+    tl.from(".curtain-left", { xPercent: -100, duration: 1, ease: "power3.inOut" }, 0)
+    .from(".curtain-right", { xPercent: 100, duration: 1, ease: "power3.inOut" }, 0)
+    .to(".content", { scale: 0.5, opacity: 0, ease: "back.out(1.7)" }, 0.5)
 
 
 let barreCachee = false;
