@@ -325,9 +325,6 @@
   .my-6 {
     margin-block: calc(var(--spacing) * 6);
   }
-  .my-10 {
-    margin-block: calc(var(--spacing) * 10);
-  }
   .-mt-1 {
     margin-top: calc(var(--spacing) * -1);
   }
@@ -457,8 +454,13 @@
   .h-16 {
     height: calc(var(--spacing) * 16);
   }
+<<<<<<< HEAD
   .h-35 {
     height: calc(var(--spacing) * 35);
+=======
+  .h-30 {
+    height: calc(var(--spacing) * 30);
+>>>>>>> e11957202476d4e263cffac57d80098152d84a97
   }
   .h-45 {
     height: calc(var(--spacing) * 45);
@@ -472,12 +474,15 @@
   .h-60 {
     height: calc(var(--spacing) * 60);
   }
+<<<<<<< HEAD
   .h-63 {
     height: calc(var(--spacing) * 63);
   }
   .h-65 {
     height: calc(var(--spacing) * 65);
   }
+=======
+>>>>>>> e11957202476d4e263cffac57d80098152d84a97
   .h-70 {
     height: calc(var(--spacing) * 70);
   }
@@ -486,6 +491,9 @@
   }
   .h-90 {
     height: calc(var(--spacing) * 90);
+  }
+  .h-120 {
+    height: calc(var(--spacing) * 120);
   }
   .h-\[8vh\] {
     height: 8vh;
@@ -790,10 +798,6 @@
     border-right-style: var(--tw-border-style);
     border-right-width: 4px;
   }
-  .border-r-5 {
-    border-right-style: var(--tw-border-style);
-    border-right-width: 5px;
-  }
   .border-r-9 {
     border-right-style: var(--tw-border-style);
     border-right-width: 9px;
@@ -809,10 +813,6 @@
   .border-b-4 {
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 4px;
-  }
-  .border-b-5 {
-    border-bottom-style: var(--tw-border-style);
-    border-bottom-width: 5px;
   }
   .border-b-9 {
     border-bottom-style: var(--tw-border-style);
@@ -950,9 +950,6 @@
   .p-1 {
     padding: var(--spacing);
   }
-  .p-2 {
-    padding: calc(var(--spacing) * 2);
-  }
   .p-3 {
     padding: calc(var(--spacing) * 3);
   }
@@ -1025,9 +1022,12 @@
   .pt-10 {
     padding-top: calc(var(--spacing) * 10);
   }
+<<<<<<< HEAD
   .pt-15 {
     padding-top: calc(var(--spacing) * 15);
   }
+=======
+>>>>>>> e11957202476d4e263cffac57d80098152d84a97
   .pt-32 {
     padding-top: calc(var(--spacing) * 32);
   }
