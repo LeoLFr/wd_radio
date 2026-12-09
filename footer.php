@@ -49,7 +49,7 @@ foreach ($categories_menu as $categorie) {
 
 </main>
 
-    <div class="bg-beige container flex justify-center py-15">
+    <div class="bg-beige container flex justify-center py-15 z-20">
       <div class=" bg-dark/3 p-15 w-full rounded-md">
         <div class="flex flex-col gap-5">
           <h3 class="text-2xl uppercase">Inscrivez-vous à notre infolettre</h3>

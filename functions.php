@@ -48,6 +48,14 @@ function radio_enqueue_scripts_styles()
     );
 
     wp_enqueue_script(
+        "animation",
+        get_template_directory_uri() . "/assets/scripts/animationAll.js",
+        ["gsap"],
+        filemtime(get_template_directory() . "/assets/scripts/animationAll.js"),
+        true
+    );
+
+    wp_enqueue_script(
         'radio-widget',
         get_template_directory_uri() . '/assets/scripts/radioWidget.js',
         [],

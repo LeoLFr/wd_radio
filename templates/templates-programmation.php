@@ -107,28 +107,32 @@ foreach ($programme as $jour => $liste) {
 
     <div class="container pb-15">
 
-        <!-- onglets des jours -->
-        <div role="tablist" class="flex gap-2 md:gap-5 px-2 py-2 rounded-md w-fit max-w-full overflow-x-auto bg-dark">
+        <div class="flex justify-between items-center">
+            <!-- onglets des jours -->
+            <div role="tablist" class="flex gap-2 md:gap-5 px-2 py-2 rounded-md w-fit max-w-full overflow-x-auto bg-dark">
 
-            <?php $premier = true; ?>
+                <?php $premier = true; ?>
 
-            <?php foreach ($programme as $jour => $liste) : ?>
+                <?php foreach ($programme as $jour => $liste) : ?>
 
-                <button
-                    type="button"
-                    role="tab"
-                    data-jour-bouton="<?php echo esc_attr($jour); ?>"
-                    aria-selected="<?php echo $premier ? 'true' : 'false'; ?>"
-                    class="text-beige cursor-pointer hover:bg-beige/70 hover:text-beige aria-selected:bg-beige aria-selected:text-dark px-4 py-2 rounded-md transition-all duration-300">
+                    <button
+                        type="button"
+                        role="tab"
+                        data-jour-bouton="<?php echo esc_attr($jour); ?>"
+                        aria-selected="<?php echo $premier ? 'true' : 'false'; ?>"
+                        class="text-beige cursor-pointer hover:bg-beige/70 hover:text-beige aria-selected:bg-beige aria-selected:text-dark px-2 py-2 rounded-md transition-all duration-300">
 
-                    <?php echo esc_html($jour); ?>
-                </button>
+                        <?php echo esc_html($jour); ?>
+                    </button>
 
 
-                <?php $premier = false; ?>
+                    <?php $premier = false; ?>
 
-            <?php endforeach; ?>
+                <?php endforeach; ?>
 
+            </div>
+
+            <a class="bg-dark text-beige px-2 py-2 rounded-md w-fit" href="#"><div class="text-beige px-2 py-2 cursor-pointer hover:bg-beige/70 hover:text-beige aria-selected:bg-beige aria-selected:text-dark">Déposez un projet d’émission</div></a>
         </div>
 
         <?php $premier = true; ?>
@@ -176,7 +180,7 @@ foreach ($programme as $jour => $liste) {
                                 </h2>
                             </div>
 
-                            <div class="relative flex md:flex-row gap-5 bg-dark/3 hover:bg-(--slot-color) hover:text-(--slot-text) h-60 overflow-hidden rounded-b-md duration-300 transition-all">
+                            <div class="relative flex md:flex-row gap-5 bg-dark/3 hover:bg-(--slot-color) hover:shadow-sm hover:text-(--slot-text) h-60 overflow-hidden rounded-b-md duration-300 transition-all">
 
                                 <?php if ($emission["image"]) : ?>
 
@@ -249,7 +253,7 @@ foreach ($programme as $jour => $liste) {
 
     <div class="container">
 
-        <h2 class="text-4xl font-bold mb-10">
+        <h2 class="text-4xl mb-10 font-semibold">
             Découvrez toutes nos émissions
         </h2>
 
@@ -258,7 +262,7 @@ foreach ($programme as $jour => $liste) {
             <?php foreach ($toutes_emissions as $emission) : ?>
 
                 <a href="<?php echo esc_url($emission["lien"]); ?>"
-                    class="bg-dark/5 rounded-md overflow-hidden hover:bg-dark/10 transition-all">
+                    class="bg-dark/5 rounded-md overflow-hidden hover:bg-dark/10 hover:shadow-sm transition-all">
 
                     <?php if ($emission["image"]) : ?>
 
@@ -266,6 +270,31 @@ foreach ($programme as $jour => $liste) {
                             src="<?php echo esc_url($emission["image"]); ?>"
                             alt="<?php echo esc_attr($emission["titre"]); ?>"
                             class="w-full h-48 object-cover">
+
+                    <?php endif; ?>
+
+                    <!-- jours et horaires -->
+                    <?php if ($jours_texte || $horaire) : ?>
+
+                        <div class="flex flex-wrap gap-3 mb-8">
+
+                            <?php if ($jours_texte) : ?>
+
+                                <span class="border-2 border-(--slot-color) rounded-md px-3 py-1 text-sm font-semibold">
+                                    <?php echo esc_html($jours_texte); ?>
+                                </span>
+
+                            <?php endif; ?>
+
+                            <?php if ($horaire) : ?>
+
+                                <span class="border-2 border-(--slot-color) rounded-md px-3 py-1 text-sm font-semibold">
+                                    <?php echo esc_html($horaire); ?>
+                                </span>
+
+                            <?php endif; ?>
+
+                        </div>
 
                     <?php endif; ?>
 
