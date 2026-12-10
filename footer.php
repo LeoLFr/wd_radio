@@ -118,7 +118,7 @@ foreach ($categories_menu as $categorie) {
               <div class="flex flex-col gap-2 text-beige">
                 <p class="mb-4 text-sm uppercase opacity-60 text-beige">Truc ici</p>
 
-                <a href="#" class="text-xl uppercase transition-opacity hover:opacity-70">Confidentialité</a>
+                <a href="<?php echo esc_url(get_permalink(get_page_by_path('confidentialite'))); ?>" class="text-xl uppercase transition-opacity hover:opacity-70">Confidentialité</a>
                 <a href="#" class="text-xl uppercase transition-opacity hover:opacity-70">Accessibilité</a>
 
               </div>

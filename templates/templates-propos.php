@@ -269,20 +269,6 @@ $position = 0;
 
 </section>
 
-<!-- section : confidentialité -->
-
-<section class="bg-beige container py-[3vw] relative z-10">
-
-    <h2 class="mb-8 font-semibold text-2xl md:text-3xl"><?php echo esc_html($title_confidentialite); ?></h2>
-
-    <?php if (!empty($description_confidentialite)) : ?>
-        <div class="text-base leading-relaxed">
-            <?php echo esc_html($description_confidentialite); ?>
-        </div>
-    <?php endif; ?>
-
-</section>
-
 <!-- modal du membre -->
 
 <div id="carte-membre" class="fixed inset-0 z-50 flex items-center justify-center p-4 opacity-0 invisible pointer-events-none transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="carte-nom">
