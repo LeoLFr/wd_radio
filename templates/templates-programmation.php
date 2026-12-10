@@ -153,6 +153,19 @@ foreach ($programme as $jour => $liste) {
 
     <div class="container pb-15">
 
+    <h2 class="text-4xl mb-10 font-semibold">
+        Programmation
+    </h2>
+    
+    <div class="flex gap-2 mb-5 font-semibold items-center">
+        <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark  px-2 py-1 transition-colors duration-300 hover:text-white">
+            <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+            Accueil
+        </a>
+        <span>></span>
+        <span class="text-dark font-semibold relative">Programmation</span>
+    </div>
+
         <div class="flex justify-between items-center">
             <!-- onglets des jours -->
             <div role="tablist" class="flex gap-2 md:gap-5 px-2 py-2 rounded-md w-fit max-w-full overflow-x-auto bg-dark">
@@ -179,7 +192,7 @@ foreach ($programme as $jour => $liste) {
             </div>
 
             <a class="bg-dark text-beige px-2 py-2 rounded-md w-fit" href="#">
-                <div class="text-beige px-2 py-2 cursor-pointer hover:bg-beige/70 hover:text-beige aria-selected:bg-beige aria-selected:text-dark">Déposez un projet d’émission</div>
+                <div class="text-beige px-2 py-2 cursor-pointer hover:bg-beige/70 hover:text-beige aria-selected:bg-beige rounded-md aria-selected:text-dark">Déposez un projet d’émission</div>
             </a>
         </div>
 

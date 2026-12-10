@@ -28,9 +28,18 @@ get_header();
 
         <div class="h-[15vh] bg-beige"></div>
 
-        <h2 class="text-4xl mb-10 font-semibold container">
-            Nos actualités
-        </h2>
+        <div class="container">
+            <div class="flex gap-2 mb-5 font-semibold items-center">
+                <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark  px-2 py-1 transition-colors duration-300 hover:text-white">
+                    <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+                    Accueil
+                </a>
+                <span>></span>
+                <span class="text-dark font-semibold relative">Actualités</span>
+            </div
+
+
+        </div>
 
         <div class="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-15 xl:grid-cols-4 pb-15 container bg-beige">
 
