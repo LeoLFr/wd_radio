@@ -25,13 +25,13 @@ get_header(); ?>
 
             <div class="bg-beige p-5">
                 <div>
-                    <h2>Titre en cours</h2>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Labore quibusdam fugit ea facilis asperiores aut recusandae velit, itaque molestiae non?</p>
+                    <h2 class="text-reveal">Titre en cours</h2>
+                    <p class="text-reveal">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Labore quibusdam fugit ea facilis asperiores aut recusandae velit, itaque molestiae non?</p>
                 </div>
 
                 <div>
-                    <h2>Prochain :</h2>
-                    <h2>Titre de l'émission</h2>
+                    <h2 class="text-reveal">Prochain :</h2>
+                    <h2 class="text-reveal">Titre de l'émission</h2>
                 </div>
             </div>
 
