@@ -67,9 +67,10 @@ foreach ($categories_menu as $categorie) {
 
         </div>
 
-        <div class="mt-10">
-          <a href="#" class="bg-dark px-5 py-2 rounded-md text-beige hover:bg-purple ">S'inscrire</a>
-        </div>
+        <div class="whitespace-nowrap mt-10">
+          <a class="text-lg border-3 p-3 font-semibold shadow-[8px_8px_0px_#000] hover:shadow-[6px_6px_0px_#000] hover:bg-orange-flash hover:border-black hover:text-beige transition-all duration-150" href="#">S'INSCRIRE</a>
+      </div>
+
       </div>
     </div>
 
@@ -140,7 +141,7 @@ foreach ($categories_menu as $categorie) {
 
 
 
-          <p class="">&copy; <?php echo date('Y'); ?> Radio communautaire de la Matanie</p>
+          <!-- <p class="">&copy; <?php echo date('Y'); ?> Radio communautaire de la Matanie</p> -->
 
   </div>
 
