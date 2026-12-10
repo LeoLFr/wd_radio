@@ -10,7 +10,20 @@ get_header();
 
     <div class="container">
 
-        <a href="<?php echo esc_url(get_permalink(get_page_by_path('vitrinelocale'))); ?>" class="group relative isolate inline-block rounded-sm px-2 py-1 mb-5 text-xl font-semibold text-thv01-text transition-colors duration-300 hover:text-white"><span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>Retour à la vitrine locale</a>
+    <div class="flex gap-2 mb-5 font-semibold">
+        <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark transition-colors duration-300 hover:text-white">
+            <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+            Accueil
+        </a>
+        <span>></span>
+            <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+            <a href="<?php echo esc_url(home_url('/vitrinelocale')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark transition-colors duration-300 hover:text-white">
+            <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+                Vitrine locale
+            </a>
+        <span>></span>
+        <span class="text-dark font-semibold relative">L'article</span>
+    </div>
 
         <?php while (have_posts()) : the_post(); ?>
             <?php

@@ -86,7 +86,14 @@ $number_contact = $contact["number-contact"] ?? "";
 
 <section class="bg-beige container py-[3vw] relative z-10">
 
-    <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm px-2 py-1 mb-10 text-xl font-semibold text-thv01-text transition-colors duration-300 hover:text-white"><span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>Retour à l'accueil</a>
+    <div class="flex gap-2 mb-5 font-semibold">
+        <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark transition-colors duration-300 hover:text-white">
+            <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+            Accueil
+        </a>
+        <span>></span>
+        <span class="text-dark font-semibold relative">À propos</span>
+    </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
 
@@ -266,20 +273,6 @@ $position = 0;
         <?php endif; ?>
 
     </div>
-
-</section>
-
-<!-- section : confidentialité -->
-
-<section class="bg-beige container py-[3vw] relative z-10">
-
-    <h2 class="mb-8 font-semibold text-2xl md:text-3xl"><?php echo esc_html($title_confidentialite); ?></h2>
-
-    <?php if (!empty($description_confidentialite)) : ?>
-        <div class="text-base leading-relaxed">
-            <?php echo esc_html($description_confidentialite); ?>
-        </div>
-    <?php endif; ?>
 
 </section>
 
