@@ -28,6 +28,10 @@ get_header();
 
         <div class="h-[15vh] bg-beige"></div>
 
+        <h2 class="text-4xl mb-10 font-semibold container">
+            Nos actualités
+        </h2>
+
         <div class="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-15 xl:grid-cols-4 pb-15 container bg-beige">
 
             <?php while ($query->have_posts()) : $query->the_post(); ?>
@@ -53,7 +57,7 @@ get_header();
 
                 <article
                     style="--cat-color: <?php echo esc_attr($cat_color); ?>"
-                    class="relative hover:bg-(--cat-color) duration-300 transition-all hover:text-white hover:cursor-pointer group rounded-md"
+                    class="relative bg-(--cat-color) duration-300 transition-all text-beige hover:text-dark hover:bg-beige hover:cursor-pointer group hover:shadow-sm rounded-md"
                 >
 
                     <!-- lien vide qui recouvre toute la carte (fermé tout de suite) -->
@@ -63,7 +67,7 @@ get_header();
 
                         <div class="w-full h-60 relative overflow-hidden">
 
-                            <div class="absolute bg-beige bottom-0 left-0 px-4 py-1 rounded-tr-md group-hover:bg-(--cat-color) duration-300 transition-all
+                            <div class="absolute bottom-0 left-0 px-4 py-1 rounded-tr-md bg-(--cat-color) group-hover:bg-beige duration-300 transition-all
 
                                 after:content-['']
                                 after:absolute
@@ -72,9 +76,9 @@ get_header();
                                 after:w-3
                                 after:h-3
                                 after:rounded-bl-md
-                                after:shadow-[-3px_3px_0_0_#FFFBEF]
 
-                                group-hover:after:shadow-[-3px_3px_0_0_var(--cat-color)]
+                                after:shadow-[-3px_3px_0_0_var(--cat-color)]
+                                group-hover:after:shadow-[-3px_3px_0_0_#FFFBEF]
                                 after:transition-all after:duration-300
 
                                 before:content-['']
@@ -84,13 +88,13 @@ get_header();
                                 before:w-3
                                 before:h-3
                                 before:rounded-bl-md
-                                before:shadow-[-3px_3px_0_0_#FFFBEF]
 
-                                group-hover:before:shadow-[-3px_3px_0_0_var(--cat-color)]
+                                group-hover:before:shadow-[-3px_3px_0_0_#FFFBEF]
+                                before:shadow-[-3px_3px_0_0_var(--cat-color)]
                                 before:transition-all before:duration-300
                             ">
 
-                                <span class="text-sm uppercase font-semibold text-black group-hover:text-white transition-all duration-300">
+                                <span class="text-sm uppercase font-semibold text-beige group-hover:text-dark transition-all duration-300">
 
                                     <?php
 
@@ -157,7 +161,7 @@ get_header();
 
                         </p>
 
-                        <p class="mb-5 opacity-80">
+                        <p class="mb-7 opacity-80">
 
                             <?php echo esc_html(wp_trim_words(get_the_excerpt(), 15, " [...]")); ?>
 

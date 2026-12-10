@@ -104,11 +104,11 @@ $title_utilitaires = $utilitaires["title-utilitaires"] ?? "";
 
 <article>
     <?php if (!empty($accueilpub1)) : ?>
-        <img src="<?php echo esc_url($accueilpub1["url"] ?? $accueilpub1); ?>" alt="" class="w-full object-cover">
+        <img src="<?php echo esc_url($accueilpub1["url"] ?? $accueilpub1); ?>" alt="" class="w-full object-cover fade-in">
     <?php endif; ?>
 
     <?php if (!empty($accueilpub2)) : ?>
-        <img src="<?php echo esc_url($accueilpub2["url"] ?? $accueilpub2); ?>" alt="" class="w-full object-cover">
+        <img src="<?php echo esc_url($accueilpub2["url"] ?? $accueilpub2); ?>" alt="" class="w-full object-cover fade-in">
     <?php endif; ?>
 
 
@@ -263,19 +263,19 @@ $query = new WP_Query($args);
     <div class="flex p-2 gap-2">
         <div class="w-1/3">
             <?php if (!empty($accueilpub3)) : ?>
-                <img src="<?php echo esc_url($accueilpub3["url"] ?? $accueilpub3); ?>" alt="" class="w-full object-cover">
+                <img src="<?php echo esc_url($accueilpub3["url"] ?? $accueilpub3); ?>" alt="" class="w-full object-cover fade-in">
             <?php endif; ?>
         </div>
 
         <div class="w-1/3">
             <?php if (!empty($accueilpub4)) : ?>
-                <img src="<?php echo esc_url($accueilpub4["url"] ?? $accueilpub4); ?>" alt="" class="w-full object-cover">
+                <img src="<?php echo esc_url($accueilpub4["url"] ?? $accueilpub4); ?>" alt="" class="w-full object-cover fade-in">
             <?php endif; ?>
         </div>
 
         <div class="w-1/3">
             <?php if (!empty($accueilpub5)) : ?>
-                <img src="<?php echo esc_url($accueilpub5["url"] ?? $accueilpub5); ?>" alt="" class="w-full object-cover">
+                <img src="<?php echo esc_url($accueilpub5["url"] ?? $accueilpub5); ?>" alt="" class="w-full object-cover fade-in">
             <?php endif; ?>
         </div>
     </div>

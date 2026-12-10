@@ -21,19 +21,7 @@ get_header(); ?>
 
         <div class="relative z-30 justify-center items-center flex h-screen">
 
-            <!-- <h1 class="text-8xl font-semibold text-beige texte-stagger">Radio Ambiance</h1> -->
-
-            <div class="bg-beige p-5">
-                <div>
-                    <h2 class="text-reveal">Titre en cours</h2>
-                    <p class="text-reveal">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Labore quibusdam fugit ea facilis asperiores aut recusandae velit, itaque molestiae non?</p>
-                </div>
-
-                <div>
-                    <h2 class="text-reveal">Prochain :</h2>
-                    <h2 class="text-reveal">Titre de l'émission</h2>
-                </div>
-            </div>
+        
 
         </div>
 
