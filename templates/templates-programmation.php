@@ -10,7 +10,8 @@ get_header();
 
 
 if (!function_exists("wd_format_heure")) {
-    function wd_format_heure($heure) {
+    function wd_format_heure($heure)
+    {
         if ($heure === "24:00") {
             return "minuit";
         }
@@ -19,7 +20,8 @@ if (!function_exists("wd_format_heure")) {
 }
 
 if (!function_exists("wd_periode_emission")) {
-    function wd_periode_emission($debut) {
+    function wd_periode_emission($debut)
+    {
         $heure = (int) substr($debut, 0, 2);
 
         if ($heure < 12) {
@@ -43,6 +45,7 @@ $periodes = [
 $jours = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
 
 $programme = [];
+$toutes_emissions = [];
 
 foreach ($jours as $jour) {
     $programme[$jour] = [];
@@ -79,6 +82,7 @@ if ($query->have_posts()) {
             "animateur" => $emission_animateur
         ];
 
+    $toutes_emissions[] = $emission;
         foreach ($emission_jours as $jour) {
             if (isset($programme[$jour])) {
                 $programme[$jour][] = $emission;
@@ -103,27 +107,32 @@ foreach ($programme as $jour => $liste) {
 
     <div class="container pb-15">
 
-        <!-- onglets des jours -->
-        <div role="tablist" class="flex gap-2 md:gap-5 px-2 py-2 rounded-md w-fit max-w-full overflow-x-auto bg-dark">
+        <div class="flex justify-between items-center">
+            <!-- onglets des jours -->
+            <div role="tablist" class="flex gap-2 md:gap-5 px-2 py-2 rounded-md w-fit max-w-full overflow-x-auto bg-dark">
 
-            <?php $premier = true; ?>
+                <?php $premier = true; ?>
 
-            <?php foreach ($programme as $jour => $liste) : ?>
+                <?php foreach ($programme as $jour => $liste) : ?>
 
-                <button
-                    type="button"
-                    role="tab"
-                    data-jour-bouton="<?php echo esc_attr($jour); ?>"
-                    aria-selected="<?php echo $premier ? 'true' : 'false'; ?>"
-                    class="text-beige cursor-pointer hover:bg-beige/70 hover:text-beige aria-selected:bg-beige aria-selected:text-dark px-4 py-2 rounded-md transition-all duration-300">
+                    <button
+                        type="button"
+                        role="tab"
+                        data-jour-bouton="<?php echo esc_attr($jour); ?>"
+                        aria-selected="<?php echo $premier ? 'true' : 'false'; ?>"
+                        class="text-beige cursor-pointer hover:bg-beige/70 hover:text-beige aria-selected:bg-beige aria-selected:text-dark px-2 py-2 rounded-md transition-all duration-300">
 
-                    <?php echo esc_html($jour); ?>
-                </button>
+                        <?php echo esc_html($jour); ?>
+                    </button>
 
-                <?php $premier = false; ?>
 
-            <?php endforeach; ?>
+                    <?php $premier = false; ?>
 
+                <?php endforeach; ?>
+
+            </div>
+
+            <a class="bg-dark text-beige px-2 py-2 rounded-md w-fit" href="#"><div class="text-beige px-2 py-2 cursor-pointer hover:bg-beige/70 hover:text-beige aria-selected:bg-beige aria-selected:text-dark">Déposez un projet d’émission</div></a>
         </div>
 
         <?php $premier = true; ?>
@@ -160,63 +169,63 @@ foreach ($programme as $jour => $liste) {
                             </p>
                         </div>
 
-                        <div style="--slot-color: <?php echo esc_attr($periode["couleur"]); ?>; --slot-text: <?php echo esc_attr($periode["texte"]); ?>" 
-                        class="flex flex-col w-full goup">
+                        <div style="--slot-color: <?php echo esc_attr($periode["couleur"]); ?>; --slot-text: <?php echo esc_attr($periode["texte"]); ?>"
+                            class="flex flex-col w-full goup">
 
-                        <div
-                        class="bg-dark/3 py-5 px-6 rounded-t-md mb-0.5 relative">
-                            <span class=" bg-(--slot-color) absolute top-0 left-0 rounded-tl-md h-full w-1"></span>
-                            <h2 class="text-2xl font-semibold">
-                                <?php echo esc_html($emission["titre"]); ?>
-                            </h2>
-                        </div>
+                            <div
+                                class="bg-dark/3 py-5 px-6 rounded-t-md mb-0.5 relative">
+                                <span class=" bg-(--slot-color) absolute top-0 left-0 rounded-tl-md h-full w-1"></span>
+                                <h2 class="text-2xl font-semibold">
+                                    <?php echo esc_html($emission["titre"]); ?>
+                                </h2>
+                            </div>
 
-                        <div class="relative flex md:flex-row gap-5 bg-dark/3 hover:bg-(--slot-color) hover:text-(--slot-text) h-60 overflow-hidden rounded-b-md duration-300 transition-all">
+                            <div class="relative flex md:flex-row gap-5 bg-dark/3 hover:bg-(--slot-color) hover:shadow-sm hover:text-(--slot-text) h-60 overflow-hidden rounded-b-md duration-300 transition-all">
 
-                            <?php if ($emission["image"]) : ?>
+                                <?php if ($emission["image"]) : ?>
 
-                                <img
-                                    src="<?php echo esc_url($emission["image"]); ?>"
-                                    alt="<?php echo esc_attr($emission["titre"]); ?>"
-                                    class="w-[30vw] object-cover h-60">
-
-                            <?php endif; ?>
-
-
-                        <div class="flex flex-col mt-6 py-10 px-5">
-
-                            <a href="<?php echo esc_url($emission["lien"]); ?>" class="absolute inset-0 z-10" aria-label="<?php echo esc_attr($emission["titre"]); ?>"></a>
-
-                            <div>
-
-                                <p class="text-sm uppercase font-semibold opacity-80 mb-2">
-                                    <?php echo esc_html($periode["label"]); ?>
-                                </p>
-
-                                <?php if ($emission["animateur"]) : ?>
-
-                                    <p class="font-semibold mb-2">
-                                        <?php echo esc_html($emission["animateur"]); ?>
-                                    </p>
+                                    <img
+                                        src="<?php echo esc_url($emission["image"]); ?>"
+                                        alt="<?php echo esc_attr($emission["titre"]); ?>"
+                                        class="w-[30vw] object-cover h-60">
 
                                 <?php endif; ?>
 
-                                <?php if ($emission["extrait"]) : ?>
 
-                                    <p class="mb-4 opacity-80">
-                                        <?php echo esc_html($emission["extrait"]); ?>
-                                    </p>
+                                <div class="flex flex-col mt-6 py-10 px-5">
 
-                                <?php endif; ?>
+                                    <a href="<?php echo esc_url($emission["lien"]); ?>" class="absolute inset-0 z-10" aria-label="<?php echo esc_attr($emission["titre"]); ?>"></a>
 
-                                <span class="inline-block border border-current rounded-md px-3 py-1 text-sm font-semibold">
-                                    <?php echo esc_html($fin_texte ? $debut_texte . " à " . $fin_texte : $debut_texte); ?>
-                                </span>
+                                    <div>
 
+                                        <p class="text-sm uppercase font-semibold opacity-80 mb-2">
+                                            <?php echo esc_html($periode["label"]); ?>
+                                        </p>
+
+                                        <?php if ($emission["animateur"]) : ?>
+
+                                            <p class="font-semibold mb-2">
+                                                <?php echo esc_html($emission["animateur"]); ?>
+                                            </p>
+
+                                        <?php endif; ?>
+
+                                        <?php if ($emission["extrait"]) : ?>
+
+                                            <p class="mb-4 opacity-80">
+                                                <?php echo esc_html($emission["extrait"]); ?>
+                                            </p>
+
+                                        <?php endif; ?>
+
+                                        <span class="inline-block border border-current rounded-md px-3 py-1 text-sm font-semibold">
+                                            <?php echo esc_html($fin_texte ? $debut_texte . " à " . $fin_texte : $debut_texte); ?>
+                                        </span>
+
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        </div>
-                    </div>
 
                     </div>
 
@@ -229,28 +238,109 @@ foreach ($programme as $jour => $liste) {
         <?php endforeach; ?>
 
     </div>
+    
 
 </section>
 
+    </div>
+
+</section>
+
+
+
+<!-- Toutes les émissions -->
+<section class="bg-beige py-20">
+
+    <div class="container">
+
+        <h2 class="text-4xl mb-10 font-semibold">
+            Découvrez toutes nos émissions
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+            <?php foreach ($toutes_emissions as $emission) : ?>
+
+                <a href="<?php echo esc_url($emission["lien"]); ?>"
+                    class="bg-dark/5 rounded-md overflow-hidden hover:bg-dark/10 hover:shadow-sm transition-all">
+
+                    <?php if ($emission["image"]) : ?>
+
+                        <img
+                            src="<?php echo esc_url($emission["image"]); ?>"
+                            alt="<?php echo esc_attr($emission["titre"]); ?>"
+                            class="w-full h-48 object-cover">
+
+                    <?php endif; ?>
+
+                    <!-- jours et horaires -->
+                    <?php if ($jours_texte || $horaire) : ?>
+
+                        <div class="flex flex-wrap gap-3 mb-8">
+
+                            <?php if ($jours_texte) : ?>
+
+                                <span class="border-2 border-(--slot-color) rounded-md px-3 py-1 text-sm font-semibold">
+                                    <?php echo esc_html($jours_texte); ?>
+                                </span>
+
+                            <?php endif; ?>
+
+                            <?php if ($horaire) : ?>
+
+                                <span class="border-2 border-(--slot-color) rounded-md px-3 py-1 text-sm font-semibold">
+                                    <?php echo esc_html($horaire); ?>
+                                </span>
+
+                            <?php endif; ?>
+
+                        </div>
+
+                    <?php endif; ?>
+
+                    <div class="p-5">
+
+                        <h3 class="text-2xl font-semibold mb-2">
+                            <?php echo esc_html($emission["titre"]); ?>
+                        </h3>
+
+                        <p class="opacity-70">
+                            <?php echo esc_html($emission["extrait"]); ?>
+                        </p>
+
+                    </div>
+
+                </a>
+
+            <?php endforeach; ?>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
 <script>
-    (function () {
-        
+    (function() {
+
         // gestion des onglets des jours
         const boutons = document.querySelectorAll("[data-jour-bouton]");
         const panneaux = document.querySelectorAll("[data-jour-panneau]");
 
         function afficherJour(nom) {
-            boutons.forEach(function (bouton) {
+            boutons.forEach(function(bouton) {
                 bouton.setAttribute("aria-selected", bouton.dataset.jourBouton === nom ? "true" : "false");
             });
 
-            panneaux.forEach(function (panneau) {
+            panneaux.forEach(function(panneau) {
                 panneau.hidden = panneau.dataset.jourPanneau !== nom;
             });
         }
 
-        boutons.forEach(function (bouton) {
-            bouton.addEventListener("click", function () {
+        boutons.forEach(function(bouton) {
+            bouton.addEventListener("click", function() {
                 afficherJour(bouton.dataset.jourBouton);
             });
         });

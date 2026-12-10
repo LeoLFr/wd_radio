@@ -115,33 +115,18 @@ $title_utilitaires = $utilitaires["title-utilitaires"] ?? "";
 </article>
 
 <section class="bg-(--color-purple) text-white">
-    <div class="container py-20">
+    <div class="container py-20 relative">
         <h3 class="text-3xl font-semibold"><?php echo esc_html($title_frequences); ?></h3>
-        <p class="text-center text-6xl font-bold m-50"><?php echo esc_html($num_frequences); ?></p>
+        <p class="text-center text-3xl font-bold py-40 mb-5"><?php echo esc_html($num_frequences); ?></p>
+
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 0 border-5 border-orange-light rounded-full w-100 h-100 border-wiggle"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 0 border-5 border-orange-flash rounded-full w-105 h-105 border-wiggle""></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 0 border-5 border-purple-dark/70 rounded-full w-110 h-110 border-wiggle""></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 0 border-5 border-purple-dark rounded-full w-115 h-115 border-wiggle""></div>
+
+        </div>
     </div>
 </section>
-
-<article>
-    <div class="flex">
-        <div class="w-1/3">
-            <?php if (!empty($accueilpub3)) : ?>
-                <img src="<?php echo esc_url($accueilpub3["url"] ?? $accueilpub3); ?>" alt="" class="w-full object-cover">
-            <?php endif; ?>
-        </div>
-
-        <div class="w-1/3">
-            <?php if (!empty($accueilpub4)) : ?>
-                <img src="<?php echo esc_url($accueilpub4["url"] ?? $accueilpub4); ?>" alt="" class="w-full object-cover">
-            <?php endif; ?>
-        </div>
-
-        <div class="w-1/3">
-            <?php if (!empty($accueilpub5)) : ?>
-                <img src="<?php echo esc_url($accueilpub5["url"] ?? $accueilpub5); ?>" alt="" class="w-full object-cover">
-            <?php endif; ?>
-        </div>
-    </div>
-</article>
 
 <?php
 
@@ -243,9 +228,9 @@ $query = new WP_Query($args);
 
             <?php endif; ?>
             <div class="grid grid-cols-1 justify-items-end w-full">
-                <div class="w-3/5 mb-5">
+                <div class="w-full h-full mb-6">
 
-                    <div class="flex flex-col gap-10 items-center justify-center text-beige bg-dark aspect-square rounded-md">
+                    <div class="h-70 flex flex-col gap-10 items-center justify-center text-beige bg-dark rounded-md">
                         <p id="meteo-emoji" class="text-6xl"></p>
                         <div class="flex flex-col gap-2 items-center justify-center">
                             <p id="meteo-temp" class="text-3xl font-semibold">Chargement...</p>
@@ -255,8 +240,8 @@ $query = new WP_Query($args);
                     </div>
                 </div>
 
-                <div class="w-3/5 mt-5">
-                    <div class="flex flex-col gap-10 items-center justify-center text-beige bg-dark aspect-square rounded-md">
+                <div class="w-full h-full mt-6">
+                    <div class="h-70 flex flex-col gap-10 items-center justify-center text-beige bg-dark rounded-md">
                         <p class="text-6xl">💨</p>
                         <div class="flex flex-col gap-2 items-center justify-center">
                             <p class="text-3xl font-semibold" id="meteo-vent"></p>
@@ -273,6 +258,28 @@ $query = new WP_Query($args);
 
     </div>
 </section>
+
+<article>
+    <div class="flex p-2 gap-2">
+        <div class="w-1/3">
+            <?php if (!empty($accueilpub3)) : ?>
+                <img src="<?php echo esc_url($accueilpub3["url"] ?? $accueilpub3); ?>" alt="" class="w-full object-cover">
+            <?php endif; ?>
+        </div>
+
+        <div class="w-1/3">
+            <?php if (!empty($accueilpub4)) : ?>
+                <img src="<?php echo esc_url($accueilpub4["url"] ?? $accueilpub4); ?>" alt="" class="w-full object-cover">
+            <?php endif; ?>
+        </div>
+
+        <div class="w-1/3">
+            <?php if (!empty($accueilpub5)) : ?>
+                <img src="<?php echo esc_url($accueilpub5["url"] ?? $accueilpub5); ?>" alt="" class="w-full object-cover">
+            <?php endif; ?>
+        </div>
+    </div>
+</article>
 
 <script>
     const descriptions = {

@@ -49,30 +49,41 @@ foreach ($categories_menu as $categorie) {
 
 </main>
 
-    <div class="bg-beige container py-10">
+    <div class="bg-beige container flex justify-center py-15 z-20">
+      <div class=" bg-dark/3 p-15 w-full rounded-md">
+        <div class="flex flex-col gap-5">
+          <h3 class="text-2xl uppercase">Inscrivez-vous à notre infolettre</h3>
+          <div class="flex gap-25 mt-10">
+            <div class="flex flex-col gap-10 w-1/2 h-35 justify-between">
+              <input class="mb-2 text-2xl border-b border-dark/30 py-2 px-4 focus:outline-none focus:border-b-3 focus:border-purple" type="email" id="email" placeholder="Prénom">
+              <input class="mb-2 text-2xl border-b border-dark/30 py-2 px-4 focus:outline-none focus:border-b-3 focus:border-purple" type="email" id="email" placeholder="Nom">
+              <input class="mb-2 text-2xl border-b border-dark/30 py-2 px-4 focus:outline-none focus:border-b-3 focus:border-purple" type="email" id="email" placeholder="Votre email">
+            </div>
 
-      <div class="flex flex-col gap-5">
-        <h3 class="text-2xl uppercase">Inscrivez-vous à notre infolettre</h3>
-        <div>
-          <input class="text-2xl w-9/11 lg:w-1/3 border-b border-dark/30 py-2 px-4 focus:outline-none focus:border-b-3 focus:border-purple" type="email" id="email" placeholder="Entrez votre email">
+            <div class="flex flex-col gap-2 w-1/2 h-63">
+              <textarea class="mb-2 text-2xl border-b border-dark/30 py-2 px-4 focus:outline-none focus:border-b-3 focus:border-purple h-full" name="comment" id="" placeholder="Écris ton message ici"></textarea>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="mt-10">
+          <a href="#" class="bg-dark px-5 py-2 rounded-md text-beige hover:bg-purple ">S'inscrire</a>
         </div>
       </div>
-
     </div>
 
-    <footer class="px-5 pt-5 bg-beige">
+    <footer class="px-5 bg-beige">
 
     <div class="bg-purple rounded-t-md py-10">
 
-    <div class="container h-15 text-beige">
-      test truc hihi aha
-    </div>
+    <div class="container pb-7 text-beige">test truc hihi aha</div>
 
     <div class="bg-beige h-0.5 w-full"></div>
 
       <?php if (!empty($colonnes)) : ?>
 
-          <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 w-9/11 container pt-10">
+          <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 w-2/3 container pt-10">
 
               <?php foreach ($colonnes as $colonne) : ?>
                   <div>
@@ -100,7 +111,7 @@ foreach ($categories_menu as $categorie) {
 
               <?php elseif (current_user_can('edit_theme_options')) : ?>
 
-                  <p class="text-xl">Aucune page dans le menu</p>
+                  <p class="text-xl py-10">Aucune page dans le menu</p>
 
               <?php endif; ?>
 
@@ -114,12 +125,23 @@ foreach ($categories_menu as $categorie) {
 
           </div>
 
-          <div class="container">
+          <div class="container pt-10 text-beige grid grid-cols-4 gap-10 items-center">
 
-        <p class="text-beige">&copy; <?php echo date('Y'); ?> Radio communautaire de la Matanie</p>
-        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/Logo-white.svg" alt="logo de la radio communautaire" class="object-top object-contain w-45 h-45">
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/Logo-white.svg" alt="logo de la radio communautaire" class="object-[75%_35%] object-contain w-45 h-45 mt-10">
 
-        </div>
+            <div>
+              <p>radiolamatanie@gmail.com</p>
+            </div>
+            <div>
+              <p>581-232-7434</p>
+            </div>
+
+          </div>
+
+
+
+          <p class="">&copy; <?php echo date('Y'); ?> Radio communautaire de la Matanie</p>
+
   </div>
 
 

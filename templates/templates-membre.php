@@ -65,24 +65,25 @@ $link_form_membre = $form_membre["link-form-membre"] ?? "";
 
     <div>
         <div>
-            <h2 class="mb-4 font-bold text-xl text-dark">
-                <?php echo esc_html($title_form_membre); ?>
-            </h2>
+            <div class="mb-10">
+                <h2 class="mb-4 font-bold text-xl text-dark">
+                    <?php echo esc_html($title_form_membre); ?>
+                </h2>
 
-            <?php if (!empty($form_description_membre_rep)) : ?>
-                <?php foreach ($form_description_membre_rep as $description) : ?>
+                <?php if (!empty($form_description_membre_rep)) : ?>
+                    <?php foreach ($form_description_membre_rep as $description) : ?>
 
-                    <p class="lg:w-2/3 w-full text-neutral-600 mt-1"><?php echo esc_html($description["form-description-membre"] ?? ""); ?></p>
+                        <p class="lg:w-2/3 w-full text-neutral-600 mt-1"><?php echo esc_html($description["form-description-membre"] ?? ""); ?></p>
 
-                <?php endforeach; ?>
-            <?php endif; ?>
+                    <?php endforeach; ?>
+                <?php endif; ?>
 
-            <?php if (!empty($link_form_membre)) : ?>
+                <?php if (!empty($link_form_membre)) : ?>
+            </div>
+            <a href="<?php echo esc_url($link_form_membre["url"]); ?>" target="<?php echo esc_attr($link_form_membre["target"] ?: "_self"); ?>"
+                class="whitespace-nowrap text-lg border-3 p-3 font-semibold shadow-[8px_8px_0px_#000] hover:shadow-[6px_6px_0px_#000] hover:bg-orange-flash hover:border-black hover:text-beige transition-all duration-150"><?php echo esc_html($link_form_membre["title"]); ?> </a>
 
-                <a href="<?php echo esc_url($link_form_membre["url"]); ?>" target="<?php echo esc_attr($link_form_membre["target"] ?: "_self"); ?>"
-                    class="inline-block mt-10 color border-3 rounded-lg rounded-tl-none bg-beige p-2 my-10 text-center border-b-5 border-r-5"><?php echo esc_html($link_form_membre["title"]); ?> </a>
-
-            <?php endif; ?>
+        <?php endif; ?>
         </div>
     </div>
 </section>
