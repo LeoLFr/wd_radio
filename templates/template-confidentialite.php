@@ -7,6 +7,11 @@ Template Name: Confidentialité
 
 get_header();
 
+// call pour récupérer les champs ACF de confidentialité
+$confidentialite = get_field("confidentialite");
+$title_confidentialite = $confidentialite["title-confidentialite"] ?? "";
+$description_confidentialite = $confidentialite["description-confidentialite"] ?? "";
+
 ?>
 
 <!-- header -->
@@ -48,11 +53,21 @@ get_header();
     <!-- section : confidentialité -->
     <section class="bg-beige container py-[3vw] relative z-10">
 
+
+    <div class="flex gap-2 mb-5 font-semibold">
+        <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark transition-colors duration-300 hover:text-white">
+            <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+            Accueil
+        </a>
+        <span>></span>
+        <span class="text-dark font-semibold relative">Confidentialité</span>
+    </div>
+
     <h2 class="mb-8 font-semibold text-2xl md:text-3xl"><?php echo esc_html($title_confidentialite); ?></h2>
 
     <?php if (!empty($description_confidentialite)) : ?>
-        <div class="text-base leading-relaxed">
-            <?php echo esc_html($description_confidentialite); ?>
+        <div class="text-xl leading-relaxed space-y-4">
+            <?php echo wpautop($description_confidentialite); ?>
         </div>
     <?php endif; ?>
 
