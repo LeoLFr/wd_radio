@@ -8,6 +8,12 @@ Template Name: Programmation
 
 get_header();
 
+$formater_heure = function ($heure) {
+    if ($heure === "24:00") {
+        return "minuit";
+    }
+    return str_replace(":", "h", $heure);
+};
 
 if (!function_exists("wd_format_heure")) {
     function wd_format_heure($heure)
@@ -72,6 +78,18 @@ if ($query->have_posts()) {
             continue;
         }
 
+        $horaire = "";
+
+        if ($emission_debut) {
+            $horaire = $formater_heure($emission_debut);
+
+            if ($emission_fin) {
+                $horaire .= " à " . $formater_heure($emission_fin);
+            }
+        }
+
+        $jours_texte = implode(", ", $emission_jours);
+
         $emission = [
             "titre"     => get_the_title(),
             "lien"      => get_permalink(),
@@ -79,10 +97,38 @@ if ($query->have_posts()) {
             "image"     => get_the_post_thumbnail_url(get_the_ID(), "large"),
             "debut"     => $emission_debut,
             "fin"       => $emission_fin,
-            "animateur" => $emission_animateur
+            "animateur" => $emission_animateur,
+            "jours"     => $jours_texte,
+            "horaire"   => $horaire
         ];
 
-    $toutes_emissions[] = $emission;
+
+        // AM = jaune et PM = violet
+        $heure_debut = $emission_debut ? (int) substr($emission_debut, 0, 2) : 0;
+
+        if (!$emission_debut) {
+            $periode_label = "";
+            $couleur = "var(--Purple)";
+            $texte = "var(--Beige)";
+        } elseif ($heure_debut < 12) {
+            $periode_label = "Matin";
+            $couleur = "var(--OrangeLight)";
+            $texte = "var(--Dark)";
+        } elseif ($heure_debut < 18) {
+            $periode_label = "Après-midi";
+            $couleur = "var(--Purple)";
+            $texte = "var(--Beige)";
+        } else {
+            $periode_label = "Soirée";
+            $couleur = "var(--PurpleDark)";
+            $texte = "var(--Beige)";
+        }
+
+
+
+        $jours_texte = is_array($emission_jours) ? implode(", ", $emission_jours) : "";
+
+        $toutes_emissions[] = $emission;
         foreach ($emission_jours as $jour) {
             if (isset($programme[$jour])) {
                 $programme[$jour][] = $emission;
@@ -132,7 +178,9 @@ foreach ($programme as $jour => $liste) {
 
             </div>
 
-            <a class="bg-dark text-beige px-2 py-2 rounded-md w-fit" href="#"><div class="text-beige px-2 py-2 cursor-pointer hover:bg-beige/70 hover:text-beige aria-selected:bg-beige aria-selected:text-dark">Déposez un projet d’émission</div></a>
+            <a class="bg-dark text-beige px-2 py-2 rounded-md w-fit" href="#">
+                <div class="text-beige px-2 py-2 cursor-pointer hover:bg-beige/70 hover:text-beige aria-selected:bg-beige aria-selected:text-dark">Déposez un projet d’émission</div>
+            </a>
         </div>
 
         <?php $premier = true; ?>
@@ -238,11 +286,11 @@ foreach ($programme as $jour => $liste) {
         <?php endforeach; ?>
 
     </div>
-    
+
 
 </section>
 
-    </div>
+</div>
 
 </section>
 
@@ -262,7 +310,7 @@ foreach ($programme as $jour => $liste) {
             <?php foreach ($toutes_emissions as $emission) : ?>
 
                 <a href="<?php echo esc_url($emission["lien"]); ?>"
-                    class="bg-dark/5 rounded-md overflow-hidden hover:bg-dark/10 hover:shadow-sm transition-all">
+                    class="bg-dark/5 rounded-md overflow-hidden hover:bg-dark hover:text-beige hover:shadow-sm duration-300 transition-all">
 
                     <?php if ($emission["image"]) : ?>
 
@@ -273,36 +321,36 @@ foreach ($programme as $jour => $liste) {
 
                     <?php endif; ?>
 
-                    <!-- jours et horaires -->
-                    <?php if ($jours_texte || $horaire) : ?>
-
-                        <div class="flex flex-wrap gap-3 mb-8">
-
-                            <?php if ($jours_texte) : ?>
-
-                                <span class="border-2 border-(--slot-color) rounded-md px-3 py-1 text-sm font-semibold">
-                                    <?php echo esc_html($jours_texte); ?>
-                                </span>
-
-                            <?php endif; ?>
-
-                            <?php if ($horaire) : ?>
-
-                                <span class="border-2 border-(--slot-color) rounded-md px-3 py-1 text-sm font-semibold">
-                                    <?php echo esc_html($horaire); ?>
-                                </span>
-
-                            <?php endif; ?>
-
-                        </div>
-
-                    <?php endif; ?>
-
                     <div class="p-5">
 
-                        <h3 class="text-2xl font-semibold mb-2">
+                        <h3 class="text-2xl font-semibold mb-4">
                             <?php echo esc_html($emission["titre"]); ?>
                         </h3>
+
+                        <!-- jours et horaires -->
+                        <?php if ($emission["jours"] || $emission["horaire"]) : ?>
+
+                            <div class="flex flex-wrap gap-3 mb-4">
+
+                                <?php if ($emission["jours"]) : ?>
+
+                                    <span class="border-2 border-(--slot-color) rounded-md px-3 py-1 text-sm font-semibold">
+                                        <?php echo esc_html($emission["jours"]); ?>
+                                    </span>
+
+                                <?php endif; ?>
+
+                            </div>
+
+                        <?php endif; ?>
+
+                        <?php if ($emission["animateur"]) : ?>
+
+                            <p class="font-semibold mb-2">
+                                <?php echo esc_html($emission["animateur"]); ?>
+                            </p>
+
+                        <?php endif; ?>
 
                         <p class="opacity-70">
                             <?php echo esc_html($emission["extrait"]); ?>

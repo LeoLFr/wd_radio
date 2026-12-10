@@ -1469,6 +1469,9 @@
         background-color: color-mix(in oklab, var(--Beige) 70%, transparent);
       }
     }
+    .hover\:bg-dark:hover {
+      background-color: var(--Dark);
+    }
     .hover\:bg-dark\/10:hover {
       background-color: var(--Dark);
     }
