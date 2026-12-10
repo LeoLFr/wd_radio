@@ -8,7 +8,9 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-red-500: oklch(63.7% 0.237 25.331);
     --color-orange-500: oklch(70.5% 0.213 47.604);
+    --color-amber-300: oklch(87.9% 0.169 91.605);
     --color-neutral-400: oklch(70.8% 0 none);
     --color-neutral-600: oklch(43.9% 0 none);
     --color-black: #000;
@@ -470,6 +472,9 @@
   .h-48 {
     height: calc(var(--spacing) * 48);
   }
+  .h-55 {
+    height: calc(var(--spacing) * 55);
+  }
   .h-56 {
     height: calc(var(--spacing) * 56);
   }
@@ -478,9 +483,6 @@
   }
   .h-63 {
     height: calc(var(--spacing) * 63);
-  }
-  .h-70 {
-    height: calc(var(--spacing) * 70);
   }
   .h-80 {
     height: calc(var(--spacing) * 80);
@@ -569,8 +571,14 @@
   .w-18 {
     width: calc(var(--spacing) * 18);
   }
+  .w-30 {
+    width: calc(var(--spacing) * 30);
+  }
   .w-45 {
     width: calc(var(--spacing) * 45);
+  }
+  .w-50 {
+    width: calc(var(--spacing) * 50);
   }
   .w-70 {
     width: calc(var(--spacing) * 70);
@@ -888,6 +896,9 @@
   .bg-\(--slot-color\) {
     background-color: var(--slot-color);
   }
+  .bg-amber-300 {
+    background-color: var(--color-amber-300);
+  }
   .bg-beige {
     background-color: var(--Beige);
   }
@@ -944,6 +955,9 @@
   }
   .bg-purple {
     background-color: var(--Purple);
+  }
+  .bg-red-500 {
+    background-color: var(--color-red-500);
   }
   .bg-gradient-to-t {
     --tw-gradient-position: to top in oklab;
@@ -1067,6 +1081,12 @@
   }
   .pr-6 {
     padding-right: calc(var(--spacing) * 6);
+  }
+  .pr-10 {
+    padding-right: calc(var(--spacing) * 10);
+  }
+  .pr-12 {
+    padding-right: calc(var(--spacing) * 12);
   }
   .pr-15 {
     padding-right: calc(var(--spacing) * 15);
@@ -1523,9 +1543,6 @@
     }
     .hover\:bg-orange-flash:hover {
       background-color: var(--OrangeFlash);
-    }
-    .hover\:bg-purple:hover {
-      background-color: var(--Purple);
     }
     .hover\:text-\(--slot-text\):hover {
       color: var(--slot-text);

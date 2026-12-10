@@ -121,7 +121,7 @@ $title_utilitaires = $utilitaires["title-utilitaires"] ?? "";
 
         <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 0 border-5 border-orange-light rounded-full w-100 h-100 border-wiggle"></div>
         <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 0 border-5 border-orange-flash rounded-full w-105 h-105 border-wiggle""></div>
-        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 0 border-5 border-purple-dark/70 rounded-full w-110 h-110 border-wiggle""></div>
+        <div class=" absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 0 border-5 border-purple-dark/70 rounded-full w-110 h-110 border-wiggle""></div>
         <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 0 border-5 border-purple-dark rounded-full w-115 h-115 border-wiggle""></div>
 
         </div>
@@ -143,34 +143,34 @@ $query = new WP_Query($args);
 ?>
 
 
-<section class="py-20 bg-beige">
-    <div class="container">
+<section class=" py-20 bg-beige">
+            <div class="container">
 
-        <h3 class="text-3xl font-semibold mb-20">
-            <?php echo esc_html($title_utilitaires); ?>
-        </h3>
+                <h3 class="text-3xl font-semibold mb-20">
+                    <?php echo esc_html($title_utilitaires); ?>
+                </h3>
 
-        <div class="grid grid-cols-3 gap-10">
+                <div class="grid grid-cols-3 gap-10">
 
-            <?php if ($query->have_posts()) : ?>
+                    <?php if ($query->have_posts()) : ?>
 
 
 
-                <?php while ($query->have_posts()) : $query->the_post(); ?>
+                        <?php while ($query->have_posts()) : $query->the_post(); ?>
 
-                    <?php $lieux = get_field("lieux"); ?>
-                    <?php $categories = get_field("categories"); ?>
+                            <?php $lieux = get_field("lieux"); ?>
+                            <?php $categories = get_field("categories"); ?>
 
-                    <a href="<?php the_permalink(); ?>"
-                        class="w-full bg-dark rounded-md hover:bg-(--color-orange-flash) transition-all duration-300 group">
+                            <a href="<?php the_permalink(); ?>"
+                                class="w-full bg-dark rounded-md hover:bg-(--color-orange-flash) transition-all duration-300 group">
 
-                        <?php if (has_post_thumbnail()) : ?>
-                            <div class="w-full overflow-hidden ">
-                                <div class="w-full relative overflow-hidden ">
-                                    <?php the_post_thumbnail('large', [
-                                        'class' => 'w-full h-90 object-cover rounded-t-md'
-                                    ]); ?>
-                                    <div class="absolute bg-dark text-beige bottom-0 left-0 px-4 py-1 rounded-tr-md group-hover:bg-orange-flash duration-300 transition-all
+                                <?php if (has_post_thumbnail()) : ?>
+                                    <div class="w-full overflow-hidden ">
+                                        <div class="w-full relative overflow-hidden ">
+                                            <?php the_post_thumbnail('large', [
+                                                'class' => 'w-full h-90 object-cover rounded-t-md'
+                                            ]); ?>
+                                            <div class="absolute bg-dark text-beige bottom-0 left-0 px-4 py-1 rounded-tr-md group-hover:bg-orange-flash duration-300 transition-all
 
                                 after:content-['']
                                 after:absolute
@@ -196,67 +196,88 @@ $query = new WP_Query($args);
                                 group-hover:before:shadow-[-3px_3px_0_0_var(--OrangeFlash)]
                                 before:transition-all before:duration-300
                             ">
-                                        <span class="text-sm uppercase font-semibold text-beige transition-all duration-300"><?php echo esc_html(implode(', ', $categories)); ?></span>
+                                                <span class="text-sm uppercase font-semibold text-beige transition-all duration-300"><?php echo esc_html(implode(', ', $categories)); ?></span>
+
+                                            </div>
+
+                                        </div>
 
                                     </div>
+                                <?php endif; ?>
+                                <div class="p-4 text-beige">
+                                    <p class="text-sm opacity-60 font-semibold mt-1 mb-2"><?php echo esc_html(implode(', ', $lieux)); ?></p>
+                                    <p class="text-2xl font-semibold md:whitespace-normal whitespace-nowrap mb-5 mt-5 leading-tight">
 
+                                        <?php the_title(); ?>
+
+                                    </p>
+
+                                    <p class="mb-5 opacity-80">
+
+                                        <?php echo esc_html(wp_trim_words(get_the_excerpt(), 15, " [...]")); ?>
+
+                                    </p>
+                                </div>
+
+
+                            </a>
+
+                        <?php endwhile; ?>
+
+                        <?php wp_reset_postdata(); ?>
+
+                    <?php endif; ?>
+                    <div class="grid grid-cols-1 justify-items-end w-full">
+                        <div class="w-full h-full">
+
+                            <div class="h-55 flex flex-col gap-10 items-center justify-center text-beige bg-dark rounded-md">
+                                <div class="flex">
+                                    <div>
+                                        <p id="meteo-emoji" class="text-6xl"></p>
+                                    </div>
+                                    <div class="flex flex-col gap-2 items-center justify-center text-center w-30">
+                                        <p id="meteo-temp" class="text-3xl font-semibold">Chargement...</p>
+                                        <p id="meteo-texte" class=""></p>
+                                    </div>
                                 </div>
 
                             </div>
-                        <?php endif; ?>
-                        <div class="p-4 text-beige">
-                            <p class="text-sm opacity-60 font-semibold mt-1 mb-2"><?php echo esc_html(implode(', ', $lieux)); ?></p>
-                            <p class="text-2xl font-semibold md:whitespace-normal whitespace-nowrap mb-5 mt-5 leading-tight">
-
-                                <?php the_title(); ?>
-
-                            </p>
-
-                            <p class="mb-5 opacity-80">
-
-                                <?php echo esc_html(wp_trim_words(get_the_excerpt(), 15, " [...]")); ?>
-
-                            </p>
                         </div>
 
-
-                    </a>
-
-                <?php endwhile; ?>
-
-                <?php wp_reset_postdata(); ?>
-
-            <?php endif; ?>
-            <div class="grid grid-cols-1 justify-items-end w-full">
-                <div class="w-full h-full mb-6">
-
-                    <div class="h-70 flex flex-col gap-10 items-center justify-center text-beige bg-dark rounded-md">
-                        <p id="meteo-emoji" class="text-6xl"></p>
-                        <div class="flex flex-col gap-2 items-center justify-center">
-                            <p id="meteo-temp" class="text-3xl font-semibold">Chargement...</p>
-                            <p id="meteo-texte" class=""></p>
+                        <div class="w-full h-full mt-6">
+                            <div class="h-55 flex flex-col gap-10 items-center justify-center text-beige bg-dark rounded-md">
+                                <div class="flex">
+                                    <div>
+                                        <p class="text-6xl">💨</p>
+                                    </div>
+                                    <div class="flex flex-col gap-2 items-center justify-center  text-center w-30">
+                                        <p class="text-3xl font-semibold" id="meteo-vent"></p>
+                                        <h4>Vent</h4>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-
-                    </div>
-                </div>
-
-                <div class="w-full h-full mt-6">
-                    <div class="h-70 flex flex-col gap-10 items-center justify-center text-beige bg-dark rounded-md">
-                        <p class="text-6xl">💨</p>
-                        <div class="flex flex-col gap-2 items-center justify-center">
-                            <p class="text-3xl font-semibold" id="meteo-vent"></p>
-                            <h4>Vent</h4>
+                        <div class="w-full h-full mt-6">
+                            <div class="h-55 flex flex-col gap-10 items-center justify-center text-beige bg-dark rounded-md">
+                                <div class="flex">
+                                    <div>
+                                        <p class="text-6xl">🌊</p>
+                                    </div>
+                                    <div class="flex flex-col gap-2 items-center justify-center text-center w-30">
+                                        <p class="text-3xl font-semibold">3.2m</p>
+                                        <h4>Niveau d'eau maintenant</h4>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
+                <div class="whitespace-nowrap mt-10">
+                    <a class="ml-[26.6%] text-lg border-3 p-3 font-semibold shadow-[8px_8px_0px_#000] hover:shadow-[6px_6px_0px_#000] hover:bg-orange-flash hover:border-black hover:text-beige transition-all duration-150" href="./etatsdesroutes">VOIR PLUS D'ALERTES</a>
+
+                </div>
+
             </div>
-        </div>
-        <div class="whitespace-nowrap mt-10">
-            <a class="ml-[26.6%] text-lg border-3 p-3 font-semibold shadow-[8px_8px_0px_#000] hover:shadow-[6px_6px_0px_#000] hover:bg-orange-flash hover:border-black hover:text-beige transition-all duration-150" href="./etatsdesroutes">VOIR PLUS D'ALERTES</a>
-
-        </div>
-
-    </div>
 </section>
 
 <article>
