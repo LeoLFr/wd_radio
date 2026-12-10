@@ -1,11 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     const blobs = [
-        { selector: '.blob-purple',   x: '-15vw', y: '25vh',  scale: 1.3, duration: 9  },
-        { selector: '.blob-orange',   x: '20vw',  y: '-25vh', scale: 1.5, duration: 11 },
-        { selector: '.blob-yellow',   x: '-30vw', y: '-25vh', scale: 1.6, duration: 8  },
-        { selector: '.blob-dark',     x: '20vw',  y: '20vh',  scale: 1.4, duration: 12 },
-        { selector: '.blob-purple-2', x: '15vw',  y: '-15vh', scale: 1.3, duration: 8 },
+        { selector: '.blob-purple',   x: '-15vw', y: '25vh',  scale: 1.3, duration: 5  },
+        { selector: '.blob-orange',   x: '20vw',  y: '-25vh', scale: 1.5, duration: 7 },
+        { selector: '.blob-yellow',   x: '-30vw', y: '-25vh', scale: 1.6, duration: 4  },
+        { selector: '.blob-dark',     x: '20vw',  y: '20vh',  scale: 1.4, duration: 6 },
+        { selector: '.blob-purple-2', x: '15vw',  y: '-15vh', scale: 1.3, duration: 4 },
     ];
 
     blobs.forEach((blob) => {
