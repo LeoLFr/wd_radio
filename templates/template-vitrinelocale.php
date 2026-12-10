@@ -18,12 +18,12 @@ get_header();
 
         <?php
         the_post_thumbnail('full', [
-            'class' => 'fixed top-0 left-0 w-full h-[30vh] object-cover object-[35%_65%] z-0',
+            'class' => 'absolute top-0 left-0 w-full h-[30vh] object-cover object-[35%_65%] z-0',
             'alt'   => get_the_title()
         ]);
         ?>
 
-        <div class="fixed inset-0 bg-black/30 pointer-events-none z-1 h-[30vh]"></div>
+        <div class="absolute inset-0 bg-black/30 pointer-events-none z-1 h-[30vh]"></div>
 
         <div class="relative h-[30vh] z-2">
 
