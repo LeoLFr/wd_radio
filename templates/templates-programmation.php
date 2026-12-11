@@ -102,32 +102,6 @@ if ($query->have_posts()) {
             "horaire"   => $horaire
         ];
 
-
-        // AM = jaune et PM = violet
-        $heure_debut = $emission_debut ? (int) substr($emission_debut, 0, 2) : 0;
-
-        if (!$emission_debut) {
-            $periode_label = "";
-            $couleur = "var(--Purple)";
-            $texte = "var(--Beige)";
-        } elseif ($heure_debut < 12) {
-            $periode_label = "Matin";
-            $couleur = "var(--OrangeLight)";
-            $texte = "var(--Dark)";
-        } elseif ($heure_debut < 18) {
-            $periode_label = "Après-midi";
-            $couleur = "var(--Purple)";
-            $texte = "var(--Beige)";
-        } else {
-            $periode_label = "Soirée";
-            $couleur = "var(--PurpleDark)";
-            $texte = "var(--Beige)";
-        }
-
-
-
-        $jours_texte = is_array($emission_jours) ? implode(", ", $emission_jours) : "";
-
         $toutes_emissions[] = $emission;
         foreach ($emission_jours as $jour) {
             if (isset($programme[$jour])) {
@@ -153,22 +127,26 @@ foreach ($programme as $jour => $liste) {
 
     <div class="container pb-15">
 
-    <h2 class="text-4xl mb-10 font-semibold">
-        Programmation
-    </h2>
-    
-    <div class="flex gap-2 mb-5 font-semibold items-center">
-        <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark  px-2 py-1 transition-colors duration-300 hover:text-white">
-            <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
-            Accueil
-        </a>
-        <span>></span>
-        <span class="text-dark font-semibold relative">Programmation</span>
-    </div>
+        <h2 class="text-3xl md:text-4xl mb-6 md:mb-10 font-semibold">
+            Programmation
+        </h2>
 
-        <div class="flex justify-between items-center">
-            <!-- onglets des jours -->
-            <div role="tablist" class="flex gap-2 md:gap-5 px-2 py-2 rounded-md w-fit max-w-full overflow-x-auto bg-dark">
+        <!-- Fil d'Ariane -->
+        <div class="flex gap-2 mb-5 font-semibold items-center">
+            <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark px-2 py-1 transition-colors duration-300 hover:text-white">
+                <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+                Accueil
+            </a>
+            <span>></span>
+            <span class="text-dark font-semibold relative">Programmation</span>
+        </div>
+
+        <div class="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+
+            <div
+                id="onglets-jours"
+                role="tablist"
+                class="relative flex w-full gap-1 overflow-x-auto rounded-md bg-dark p-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:gap-2 xl:w-fit">
 
                 <?php $premier = true; ?>
 
@@ -179,11 +157,10 @@ foreach ($programme as $jour => $liste) {
                         role="tab"
                         data-jour-bouton="<?php echo esc_attr($jour); ?>"
                         aria-selected="<?php echo $premier ? 'true' : 'false'; ?>"
-                        class="text-beige cursor-pointer hover:bg-beige/70 hover:text-beige aria-selected:bg-beige aria-selected:text-dark px-2 py-2 rounded-md transition-all duration-300">
+                        class="shrink-0 cursor-pointer rounded-md px-3 py-2 text-center text-beige transition-all duration-300 hover:bg-beige/20 aria-selected:bg-beige aria-selected:text-dark md:flex-1 md:px-4 xl:flex-none">
 
                         <?php echo esc_html($jour); ?>
                     </button>
-
 
                     <?php $premier = false; ?>
 
@@ -191,8 +168,10 @@ foreach ($programme as $jour => $liste) {
 
             </div>
 
-            <a class="bg-dark text-beige px-2 py-2 rounded-md w-fit" href="#">
-                <div class="text-beige px-2 py-2 cursor-pointer hover:bg-beige/70 hover:text-beige aria-selected:bg-beige rounded-md aria-selected:text-dark">Déposez un projet d’émission</div>
+            <a
+                href="#"
+                class="w-full rounded-md bg-dark px-5 py-3 text-center font-semibold whitespace-nowrap text-beige transition-colors duration-300 hover:bg-orange-flash xl:w-auto">
+                Déposez un projet d’émission
             </a>
         </div>
 
@@ -222,7 +201,7 @@ foreach ($programme as $jour => $liste) {
 
                     ?>
 
-                    <div class="flex lg:gap-5 py-2 lg:first:*:mt-10 lg:last:mb-10 lg:overflow-hidden lg:flex-row flex-col first:*mt-2 last:mb-2 gap-0">
+                    <div class="flex lg:gap-5 py-2 lg:first:*:mt-10 lg:last:mb-10 lg:overflow-hidden lg:flex-row flex-col first:*:mt-2 last:mb-2 gap-0">
 
                         <div class="lg:ml-2">
                             <p class="px-2 lg:py-20 whitespace-nowrap font-semibold gap-2 w-15 py-5">
@@ -231,7 +210,7 @@ foreach ($programme as $jour => $liste) {
                         </div>
 
                         <div style="--slot-color: <?php echo esc_attr($periode["couleur"]); ?>; --slot-text: <?php echo esc_attr($periode["texte"]); ?>"
-                            class="flex flex-col w-full goup">
+                            class="flex flex-col w-full group">
 
                             <div
                                 class="bg-dark/3 py-5 px-6 rounded-t-md mb-0.5 relative">
@@ -300,21 +279,16 @@ foreach ($programme as $jour => $liste) {
 
     </div>
 
-
-</section>
-
-</div>
-
 </section>
 
 
 
 <!-- Toutes les émissions -->
-<section class="bg-beige py-20">
+<section class="bg-beige py-12 md:py-20">
 
     <div class="container">
 
-        <h2 class="text-4xl mb-10 font-semibold">
+        <h2 class="text-3xl md:text-4xl mb-6 md:mb-10 font-semibold">
             Découvrez toutes nos émissions
         </h2>
 
@@ -386,13 +360,26 @@ foreach ($programme as $jour => $liste) {
 <script>
     (function() {
 
-        // gestion des onglets des jours
+        const liste = document.getElementById("onglets-jours");
         const boutons = document.querySelectorAll("[data-jour-bouton]");
         const panneaux = document.querySelectorAll("[data-jour-panneau]");
 
-        function afficherJour(nom) {
+        function centrerOnglet(bouton, animer) {
+            const gauche = bouton.offsetLeft - (liste.clientWidth - bouton.offsetWidth) / 2;
+            liste.scrollTo({
+                left: gauche,
+                behavior: animer ? "smooth" : "auto"
+            });
+        }
+
+        function afficherJour(nom, animer) {
             boutons.forEach(function(bouton) {
-                bouton.setAttribute("aria-selected", bouton.dataset.jourBouton === nom ? "true" : "false");
+                const actif = bouton.dataset.jourBouton === nom;
+                bouton.setAttribute("aria-selected", actif ? "true" : "false");
+
+                if (actif) {
+                    centrerOnglet(bouton, animer);
+                }
             });
 
             panneaux.forEach(function(panneau) {
@@ -402,13 +389,12 @@ foreach ($programme as $jour => $liste) {
 
         boutons.forEach(function(bouton) {
             bouton.addEventListener("click", function() {
-                afficherJour(bouton.dataset.jourBouton);
+                afficherJour(bouton.dataset.jourBouton, true);
             });
         });
 
-        // ouvre automatique le
         const jours = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
-        afficherJour(jours[new Date().getDay()]);
+        afficherJour(jours[new Date().getDay()], false);
     })();
 </script>
 

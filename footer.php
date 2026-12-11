@@ -45,160 +45,129 @@ foreach ($categories_menu as $categorie) {
         'pages' => $pages_categorie,
     ];
 }
+
+$page_confidentialite = get_page_by_path('confidentialite');
+$url_confidentialite  = $page_confidentialite ? get_permalink($page_confidentialite) : '#';
 ?>
 
 </main>
 
-    <div class="bg-beige container flex justify-center py-15 z-20">
-      <div class=" bg-dark/3 p-15 w-full rounded-md">
-        <div class="flex flex-col gap-5">
-          <h3 class="text-2xl uppercase">Inscrivez-vous à notre infolettre</h3>
-          <div class="flex gap-25 mt-10">
-            <div class="flex flex-col gap-10 w-1/2 h-35 justify-between">
-              <input class="mb-2 text-2xl border-b border-dark/30 py-2 px-4 focus:outline-none focus:border-b-3 focus:border-purple" type="email" id="email" placeholder="Prénom">
-              <input class="mb-2 text-2xl border-b border-dark/30 py-2 px-4 focus:outline-none focus:border-b-3 focus:border-purple" type="email" id="email" placeholder="Nom">
-              <input class="mb-2 text-2xl border-b border-dark/30 py-2 px-4 focus:outline-none focus:border-b-3 focus:border-purple" type="email" id="email" placeholder="Votre email">
-            </div>
+<div class="bg-beige container flex justify-center py-10 md:py-15 z-20">
+  <div class="bg-dark/3 w-full rounded-md p-6 md:p-10 lg:p-15">
 
-            <div class="flex flex-col gap-2 w-1/2 h-63">
-              <textarea class="mb-2 text-2xl border-b border-dark/30 py-2 px-4 focus:outline-none focus:border-b-3 focus:border-purple h-full" name="comment" id="" placeholder="Écris ton message ici"></textarea>
-            </div>
-          </div>
+    <h3 class="text-xl md:text-2xl uppercase">Inscrivez-vous à notre infolettre</h3>
 
+    <form action="#" method="post" class="mt-6 md:mt-10">
+
+      <div class="flex flex-col gap-8 md:flex-row lg:gap-25">
+
+        <div class="flex w-full flex-col gap-6 md:w-1/2 md:gap-10">
+          <input
+            class="w-full border-b border-dark/30 px-4 py-2 text-lg md:text-2xl focus:outline-none focus:border-b-3 focus:border-purple"
+            type="text" id="prenom" name="prenom" placeholder="Prénom" aria-label="Prénom" autocomplete="given-name">
+
+          <input
+            class="w-full border-b border-dark/30 px-4 py-2 text-lg md:text-2xl focus:outline-none focus:border-b-3 focus:border-purple"
+            type="text" id="nom" name="nom" placeholder="Nom" aria-label="Nom" autocomplete="family-name">
+
+          <input
+            class="w-full border-b border-dark/30 px-4 py-2 text-lg md:text-2xl focus:outline-none focus:border-b-3 focus:border-purple"
+            type="email" id="email" name="email" placeholder="Votre email" aria-label="Votre email" autocomplete="email">
         </div>
 
-        <div class="whitespace-nowrap mt-10">
-          <a class="text-lg border-3 p-3 font-semibold shadow-[8px_8px_0px_#000] hover:shadow-[6px_6px_0px_#000] hover:bg-orange-flash hover:border-black hover:text-beige transition-all duration-150" href="#">S'INSCRIRE</a>
-      </div>
+        <div class="flex w-full md:w-1/2">
+          <textarea
+            class="h-full min-h-40 w-full resize-none border-b border-dark/30 px-4 py-2 text-lg md:text-2xl focus:outline-none focus:border-b-3 focus:border-purple"
+            name="comment" id="comment" placeholder="Écris ton message ici" aria-label="Votre message"></textarea>
+        </div>
 
       </div>
-    </div>
 
-    <footer class="px-5 bg-beige">
+      <div class="mt-8 md:mt-10">
+        <button
+          type="submit"
+          class="w-full cursor-pointer border-3 p-3 text-center text-base font-semibold whitespace-nowrap shadow-[8px_8px_0px_#000] transition-all duration-150 hover:border-black hover:bg-orange-flash hover:text-beige hover:shadow-[6px_6px_0px_#000] sm:w-auto md:text-lg">
+          S'INSCRIRE
+        </button>
+      </div>
 
-    <div class="bg-purple rounded-t-md py-10">
+    </form>
+  </div>
+</div>
 
-    <div class="container pb-7 text-beige">Contact</div>
+<footer class="bg-beige px-3 sm:px-5">
 
-    <div class="bg-beige h-0.5 w-full"></div>
+  <div class="rounded-t-md bg-purple py-8 md:py-10 max-lg:pb-28">
+
+    <div class="container px-4 pb-5 text-beige md:px-0 md:pb-7"></div>
+
+    <div class="h-0.5 w-full bg-beige"></div>
+
+
+    <div class="container grid grid-cols-[repeat(auto-fit,minmax(11rem,1fr))] gap-8 px-4 pt-8 md:gap-10 md:px-0 md:pt-10">
 
       <?php if (!empty($colonnes)) : ?>
 
-          <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 w-2/3 container pt-10">
+        <?php foreach ($colonnes as $colonne) : ?>
+          <div>
+            <p class="mb-4 text-sm uppercase text-beige opacity-60 md:mb-6"><?php echo esc_html($colonne['titre']); ?></p>
 
-              <?php foreach ($colonnes as $colonne) : ?>
-                  <div>
+            <ul class="flex flex-col gap-3 text-beige md:gap-2">
 
-                      <p class="mb-6 text-sm uppercase opacity-60 text-beige"><?php echo esc_html($colonne['titre']); ?></p>
+              <?php foreach ($colonne['pages'] as $page) : ?>
+                <li>
+                  <a href="<?php echo esc_url(get_permalink($page)); ?>" class="text-lg uppercase transition-opacity hover:opacity-70 md:text-xl">
+                    <?php echo esc_html(get_the_title($page)); ?>
+                  </a>
 
-                      <ul class="flex flex-col gap-2 text-beige">
-
-                          <?php foreach ($colonne['pages'] as $page) : ?>
-                              <li>
-                                  <a href="<?php echo esc_url(get_permalink($page)); ?>" class="text-xl uppercase transition-opacity hover:opacity-70">
-                                      <?php echo esc_html(get_the_title($page)); ?>
-                                  </a>
-
-                                  <?php if (!empty($page->post_excerpt)) : ?>
-                                      <span class="block text-sm opacity-60"><?php echo esc_html($page->post_excerpt); ?></span>
-                                  <?php endif; ?>
-                              </li>
-                          <?php endforeach; ?>
-
-                      </ul>
-
-                  </div>
+                  <?php if (!empty($page->post_excerpt)) : ?>
+                    <span class="block text-sm opacity-60"><?php echo esc_html($page->post_excerpt); ?></span>
+                  <?php endif; ?>
+                </li>
               <?php endforeach; ?>
 
-              <?php elseif (current_user_can('edit_theme_options')) : ?>
-
-                  <p class="text-xl py-10">Aucune page dans le menu</p>
-
-              <?php endif; ?>
-
-              <div class="flex flex-col gap-2 text-beige">
-                <p class="mb-4 text-sm uppercase opacity-60 text-beige">Truc ici</p>
-
-                <a href="<?php echo esc_url(get_permalink(get_page_by_path('confidentialite'))); ?>" class="text-xl uppercase transition-opacity hover:opacity-70">Confidentialité</a>
-                <a href="#" class="text-xl uppercase transition-opacity hover:opacity-70">Accessibilité</a>
-
-              </div>
-
+            </ul>
           </div>
+        <?php endforeach; ?>
 
-          <div class="container pt-10 text-beige grid grid-cols-4 gap-10 items-center">
+      <?php elseif (current_user_can('edit_theme_options')) : ?>
 
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/Logo-white.svg" alt="logo de la radio communautaire" class="object-[75%_35%] object-contain w-45 h-45 mt-10">
+        <p class="py-10 text-xl text-beige">Aucune page dans le menu</p>
 
-            <div>
-              <p>radiolamatanie@gmail.com</p>
-            </div>
-            <div>
-              <p>581-232-7434</p>
-            </div>
+      <?php endif; ?>
 
-          </div>
+      <div class="flex flex-col gap-3 text-beige md:gap-2">
+        <p class="mb-1 text-sm uppercase text-beige opacity-60 md:mb-4">Truc ici</p>
 
+        <a href="<?php echo esc_url($url_confidentialite); ?>" class="text-lg uppercase transition-opacity hover:opacity-70 md:text-xl">Confidentialité</a>
+        <a href="#" class="text-lg uppercase transition-opacity hover:opacity-70 md:text-xl">Accessibilité</a>
+      </div>
 
+    </div>
 
-          <!-- <p class="">&copy; <?php echo date('Y'); ?> Radio communautaire de la Matanie</p> -->
+    <div class="container grid grid-cols-1 items-center gap-6 px-4 pt-8 text-beige sm:grid-cols-2 md:gap-10 md:px-0 md:pt-10 lg:grid-cols-4">
+
+      <img
+        src="<?php echo get_template_directory_uri(); ?>/assets/images/Logo-white.svg"
+        alt="logo de la radio communautaire"
+        class="h-32 w-32 object-contain object-[75%_35%] md:h-45 md:w-45">
+
+      <div>
+        <a href="mailto:radiolamatanie@gmail.com" class="break-all transition-opacity hover:opacity-70">radiolamatanie@gmail.com</a>
+      </div>
+
+      <div>
+        <a href="tel:+15812327434" class="transition-opacity hover:opacity-70">581-232-7434</a>
+      </div>
+
+    </div>
+
+    <!-- <p>&copy; <?php echo date('Y'); ?> Radio communautaire de la Matanie</p> -->
 
   </div>
 
+</footer>
 
-
-
-
-
-
-        <!-- <div class="flex flex-col gap-3">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/Logo-white.svg" alt="logo de la radio communautaire" class="flex justify-start object-contain w-45 h-45">
-            <p>&copy; <?php echo date('Y'); ?></p>
-
-            <div class="flex flex-col w-full">
-
-                <p class="pb-5">INSCRIVEZ-VOUS À NOTRE INFOLETTRE</p>
-
-            <div class="border-b-2 border-beige mb-5"></div>
-
-                <p class="pb-5">ENTREZ VOTRE COURRIEL ...</p>
-            </div>
-
-
-            <div class="flex gap-4">
-
-                <a href="https://www.youtube.com/" target="_blank">
-                    <i class="fa-brands fa-youtube text-4xl"></i>
-                </a>
-                <a href="#">
-                    <i class="fa-brands fa-facebook text-4xl"></i>
-                </a>
-                
-            </div>
-        </div>
-
-        <div class="flex flex-col gap-5 items-end text-right mt-auto">
-            <div>
-                <p>Confidentialité</p>
-                <p>Accessibilité</p>
-            </div>
-            <div>
-                <p>radiolamatanie@gmail.com</p>
-                <p>581-232-7434</p>
-            </div>
-            <div>
-                <p>Association des radios communautaires du Québec (ARCQ)</p>
-            </div>
-        </div> -->
-    </footer>
-  
-
-
-
-
-
-
-<!-- widget radio -->
 <div id="radio-widget" data-stream="" class="fixed bottom-6 right-6 z-999 w-70 select-none max-lg:bottom-0 max-lg:left-0 max-lg:right-0 max-lg:w-full">
 
   <div id="radio-card" class="relative z-9999 w-full rounded-2xl border-2 border-purple-dark bg-purple p-1 font-sans shadow-[0_12px_32px_rgba(0,0,0,0.15)] max-lg:flex max-lg:items-center max-lg:gap-3 max-lg:rounded-none max-lg:border-x-0 max-lg:border-b-0 max-lg:p-2.5 max-lg:pb-[calc(0.625rem+env(safe-area-inset-bottom))] max-lg:shadow-[0_-6px_20px_rgba(0,0,0,0.15)]">
@@ -256,9 +225,7 @@ foreach ($categories_menu as $categorie) {
   </div>
 </div>
 
-    <?php wp_footer(); ?>
+<?php wp_footer(); ?>
 </body>
 
 </html>
-
-<?php /* bloginfo('name'); */ ?>

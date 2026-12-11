@@ -6,44 +6,135 @@ Template Name: Actualités
 
 get_header();
 
+$args = [
+    "post_type"      => "actualite",
+    "post_status"    => "publish",
+    "posts_per_page" => 12,
+    "order"          => "DESC",
+    "orderby"        => "ID"
+];
+
+$query = new WP_Query($args);
+
+function wd_actu_categories($valeur)
+{
+    if (is_array($valeur)) {
+        $liste = array_map("strval", $valeur);
+    } else {
+        $liste = [(string) $valeur];
+    }
+
+    return array_values(array_filter($liste, function ($cat) {
+        return trim($cat) !== "";
+    }));
+}
+
+$categories_filtre = [];
+
+foreach ($query->posts as $actu) {
+    foreach (wd_actu_categories(get_field("actu-liste", $actu->ID)) as $cat) {
+
+        $slug = sanitize_title($cat);
+
+        if (!isset($categories_filtre[$slug])) {
+            $categories_filtre[$slug] = ["nom" => $cat, "nb" => 0];
+        }
+
+        $categories_filtre[$slug]["nb"]++;
+    }
+}
+
 ?>
 
 <section class="relative">
 
-    <?php
+    <div class="h-[15vh] bg-beige"></div>
 
-    $args = [
-        "post_type"      => "actualite",
-        "post_status"    => "publish",
-        "posts_per_page" => 12,
-        "order"          => "DESC",
-        "orderby"        => "ID"
-    ];
+    <?php if ($query->have_posts()) : ?>
 
-    $query = new WP_Query($args);
+        <div class="container">
 
-    if ($query->have_posts()) :
-
-    ?>
-
-        <div class="h-[15vh] bg-beige"></div>
-
-            <div class="container">
-                <div class="flex gap-2 mb-5 font-semibold items-center">
-                    <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark  px-2 py-1 transition-colors duration-300 hover:text-white">
-                        <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
-                        Accueil
-                    </a>
-                    <span>></span>
-                    <span class="text-dark font-semibold relative">Actualités</span>
-                </div>
-
-                <h2 class="text-4xl mb-10 font-semibold">
-                    Nos actualités
-                </h2>
+            <div class="flex gap-2 mb-5 font-semibold items-center">
+                <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark px-2 py-1 transition-colors duration-300 hover:text-white">
+                    <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+                    Accueil
+                </a>
+                <span>></span>
+                <span class="text-dark font-semibold relative">Actualités</span>
             </div>
 
-        <div class="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-15 xl:grid-cols-4 pb-15 container bg-beige relative">
+            <h2 class="text-3xl md:text-4xl mb-6 md:mb-10 font-semibold">
+                Nos actualités
+            </h2>
+
+            <?php if (!empty($categories_filtre)) : ?>
+
+                <div class="mb-8 md:mb-10">
+
+                    <div id="filtre" class="relative w-full sm:w-80">
+
+                        <button
+                            type="button"
+                            id="filtre-bouton"
+                            aria-haspopup="listbox"
+                            aria-expanded="false"
+                            aria-controls="filtre-liste"
+                            class="flex w-full cursor-pointer items-center justify-between gap-4 rounded-md border-3 border-dark bg-beige px-4 py-3 text-left font-semibold text-dark transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple">
+
+                            <span class="flex min-w-0 items-baseline gap-2">
+                                <div class="flex gap-2 items-baseline-last"><span class="text-sm uppercase opacity-60">Catégorie</span><span>|</span></div>
+                                <span id="filtre-valeur" class="truncate">Toutes</span>
+                            </span>
+
+                            <svg id="filtre-fleche" viewBox="0 0 24 24" class="size-5 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M6 9l6 6 6-6" />
+                            </svg>
+                        </button>
+
+                        <ul
+                            id="filtre-liste"
+                            role="listbox"
+                            hidden
+                            class="absolute left-0 right-0 top-full z-30 mt-3 max-h-72 overflow-y-auto rounded-md border-3 border-dark bg-beige p-1">
+
+                            <li role="presentation">
+                                <button
+                                    type="button"
+                                    role="option"
+                                    data-valeur="tout"
+                                    data-nom="Toutes"
+                                    aria-selected="true"
+                                    class="flex w-full cursor-pointer items-center justify-between gap-3 rounded-sm px-3 py-3 text-left font-semibold transition-colors duration-200 hover:bg-dark/10 aria-selected:bg-dark aria-selected:text-beige">
+                                    <span>Toutes</span>
+                                    <span class="text-sm opacity-60"><?php echo count($query->posts); ?></span>
+                                </button>
+                            </li>
+
+                            <?php foreach ($categories_filtre as $slug => $cat) : ?>
+                                <li role="presentation">
+                                    <button
+                                        type="button"
+                                        role="option"
+                                        data-valeur="<?php echo esc_attr($slug); ?>"
+                                        data-nom="<?php echo esc_attr($cat["nom"]); ?>"
+                                        aria-selected="false"
+                                        class="flex w-full cursor-pointer items-center justify-between gap-3 rounded-sm px-3 py-3 text-left font-semibold transition-colors duration-200 hover:bg-dark/10 aria-selected:bg-dark aria-selected:text-beige">
+                                        <span><?php echo esc_html($cat["nom"]); ?></span>
+                                        <span class="text-sm opacity-60"><?php echo (int) $cat["nb"]; ?></span>
+                                    </button>
+                                </li>
+                            <?php endforeach; ?>
+
+                        </ul>
+
+                    </div>
+                </div>
+
+            <?php endif; ?>
+
+        </div>
+
+        <div class="grid grid-cols-1 gap-8 pb-15 container bg-beige relative md:grid-cols-2 md:gap-10 lg:grid-cols-3 lg:gap-15 xl:grid-cols-4">
 
             <?php while ($query->have_posts()) : $query->the_post(); ?>
 
@@ -52,14 +143,15 @@ get_header();
                 $actu_image_rep = get_field("actu-image-rep");
                 $actu_liste = get_field("actu-liste");
 
-                // Récupération sécurisée de la première image
+                $actu_categories = wd_actu_categories($actu_liste);
+                $actu_slugs = implode(" ", array_map("sanitize_title", $actu_categories));
+
                 $premiere_image = null;
 
                 if (is_array($actu_image_rep) && !empty($actu_image_rep)) {
                     $premiere_image = $actu_image_rep[0]["actu-image"] ?? null;
                 }
 
-                // Couleur de la catégorie principale
                 $cat_color = function_exists('wd_couleur_actu')
                     ? wd_couleur_actu($actu_liste)
                     : '#FFFBEF';
@@ -67,16 +159,16 @@ get_header();
                 ?>
 
                 <article
+                    data-categories="<?php echo esc_attr($actu_slugs); ?>"
                     style="--cat-color: <?php echo esc_attr($cat_color); ?>"
                     class="relative bg-(--cat-color) duration-300 transition-all text-beige hover:text-dark hover:bg-beige hover:cursor-pointer group hover:shadow-sm rounded-md"
                 >
 
-                    <!-- lien vide qui recouvre toute la carte (fermé tout de suite) -->
                     <a href="<?php the_permalink(); ?>" class="absolute inset-0 z-10" aria-label="<?php echo esc_attr(get_the_title()); ?>"></a>
 
                     <?php if ($premiere_image) : ?>
 
-                        <div class="w-full h-60 relative overflow-hidden">
+                        <div class="w-full h-52 md:h-60 relative overflow-hidden">
 
                             <div class="absolute bottom-0 left-0 px-4 py-1 rounded-tr-md bg-(--cat-color) group-hover:bg-beige duration-300 transition-all
 
@@ -106,24 +198,13 @@ get_header();
                             ">
 
                                 <span class="text-sm uppercase font-semibold text-beige group-hover:text-dark transition-all duration-300">
-
-                                    <?php
-
-                                    if (is_array($actu_liste)) {
-                                        echo esc_html(implode(", ", $actu_liste));
-                                    } else {
-                                        echo esc_html($actu_liste ?? "");
-                                    }
-
-                                    ?>
-
+                                    <?php echo esc_html(implode(", ", $actu_categories)); ?>
                                 </span>
 
                             </div>
 
                             <?php
 
-                            // Format ACF : Image Array
                             if (is_array($premiere_image)) {
 
                                 $image_url = $premiere_image["url"] ?? "";
@@ -137,7 +218,6 @@ get_header();
 
                             }
 
-                            // Format ACF : Image ID
                             elseif (is_numeric($premiere_image)) {
 
                                 echo wp_get_attachment_image(
@@ -151,7 +231,6 @@ get_header();
 
                             }
 
-                            // Format ACF : Image URL
                             elseif (is_string($premiere_image)) {
 
                                 echo '<img src="' . esc_url($premiere_image) . '" alt="' . esc_attr(get_the_title()) . '" class="h-full w-full object-cover rounded-t-md rounded-br-md">';
@@ -164,18 +243,14 @@ get_header();
 
                     <?php endif; ?>
 
-                    <div class="my-6 mx-3 justify-end">
+                    <div class="my-5 mx-3 justify-end md:my-6">
 
-                        <p class="text-2xl font-semibold md:whitespace-normal whitespace-nowrap mb-5 leading-tight">
-
+                        <p class="text-xl md:text-2xl font-semibold mb-4 md:mb-5 leading-tight">
                             <?php the_title(); ?>
-
                         </p>
 
-                        <p class="mb-7 opacity-80">
-
+                        <p class="mb-5 md:mb-7 opacity-80">
                             <?php echo esc_html(wp_trim_words(get_the_excerpt(), 15, " [...]")); ?>
-
                         </p>
 
                     </div>
@@ -186,10 +261,105 @@ get_header();
 
             <?php wp_reset_postdata(); ?>
 
+            <p id="actus-vide" hidden class="col-span-full py-10 text-center opacity-70">
+                Aucune actualité dans cette catégorie pour le moment.
+            </p>
+
+        </div>
+
+    <?php else : ?>
+
+        <div class="container pb-15">
+            <p class="opacity-70">Aucune actualité pour le moment.</p>
         </div>
 
     <?php endif; ?>
 
 </section>
+
+
+<script>
+    (function() {
+
+        const boite = document.getElementById("filtre");
+
+        if (!boite) return;
+
+        const bouton = document.getElementById("filtre-bouton");
+        const valeur = document.getElementById("filtre-valeur");
+        const fleche = document.getElementById("filtre-fleche");
+        const liste = document.getElementById("filtre-liste");
+        const options = liste.querySelectorAll("[data-valeur]");
+        const cartes = document.querySelectorAll("[data-categories]");
+        const messageVide = document.getElementById("actus-vide");
+
+        function ouvrir() {
+            liste.hidden = false;
+            bouton.setAttribute("aria-expanded", "true");
+            fleche.classList.add("rotate-180");
+        }
+
+        function fermer() {
+            liste.hidden = true;
+            bouton.setAttribute("aria-expanded", "false");
+            fleche.classList.remove("rotate-180");
+        }
+
+        bouton.addEventListener("click", function() {
+            if (liste.hidden) {
+                ouvrir();
+            } else {
+                fermer();
+            }
+        });
+
+        document.addEventListener("click", function(e) {
+            if (!boite.contains(e.target)) {
+                fermer();
+            }
+        });
+
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape") {
+                fermer();
+                bouton.focus();
+            }
+        });
+
+        function filtrer(choix) {
+
+            let visibles = 0;
+
+            cartes.forEach(function(carte) {
+
+                const categories = carte.dataset.categories.split(" ");
+
+                const afficher = choix === "tout" || categories.includes(choix);
+
+                carte.hidden = !afficher;
+
+                if (afficher) {
+                    visibles++;
+                }
+            });
+
+            messageVide.hidden = visibles !== 0;
+        }
+
+        options.forEach(function(option) {
+            option.addEventListener("click", function() {
+
+                options.forEach(function(o) {
+                    o.setAttribute("aria-selected", o === option ? "true" : "false");
+                });
+
+                valeur.textContent = option.dataset.nom;
+                filtrer(option.dataset.valeur);
+                fermer();
+            });
+        });
+
+    })();
+</script>
 
 <?php get_footer(); ?>
