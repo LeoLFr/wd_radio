@@ -12,13 +12,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let estOuvert = false;
 
+    gsap.set(menu, { xPercent: 100, visibility: "visible" });
+
     const split = SplitText.create(liens, {
         type: "lines",
         mask: "lines",
+        autoSplit: true,
+        onSplit: (self) => {
+            gsap.set(self.lines, { yPercent: estOuvert ? 0 : 100 });
+        },
     });
-
-    gsap.set(menu, { xPercent: 100, visibility: "visible" });
-    gsap.set(split.lines, { yPercent: 100 });
 
     gsap.to(".menu-icone-1-JS", { height: 18, duration: 0.6, repeat: -1, yoyo: true, delay: 0.25 });
     gsap.to(".menu-icone-2-JS", { height: 25, duration: 0.6, repeat: -1, yoyo: true });
@@ -26,57 +29,45 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const tl = gsap.timeline();
     tl.from(".curtain-left", { xPercent: -100, duration: 1, ease: "power3.inOut" }, 0)
-    .from(".curtain-right", { xPercent: 100, duration: 1, ease: "power3.inOut" }, 0)
-    .to(".content", { scale: 0.5, opacity: 0, ease: "back.out(1.7)" }, 0.5)
+        .from(".curtain-right", { xPercent: 100, duration: 1, ease: "power3.inOut" }, 0)
+        .to(".content", { scale: 0.5, opacity: 0, ease: "back.out(1.7)" }, 0.5);
 
 
-let barreCachee = false;
-let dernierScroll = window.scrollY;
+    let barreCachee = false;
+    let dernierScroll = window.scrollY;
 
-function cacherBarre() {
-    if (barreCachee) return;
-    barreCachee = true;
+    function cacherBarre() {
+        if (barreCachee) return;
+        barreCachee = true;
 
-    gsap.to(barre, {
-        yPercent: -100,
-        duration: 0.3,
-        ease: "power2.out",
-        overwrite: true
-    });
-}
-
-function montrerBarre() {
-    if (!barreCachee) return;
-    barreCachee = false;
-
-    gsap.to(barre, {
-        yPercent: 0,
-        duration: 0.3,
-        ease: "power2.out",
-        overwrite: true
-    });
-}
-
-window.addEventListener("scroll", () => {
-
-    if (estOuvert) return;
-
-    const scrollActuel = window.scrollY;
-    const difference = scrollActuel - dernierScroll;
-
-    if (scrollActuel <= 50) {
-        montrerBarre();
-    } 
-    else if (difference > 0) {
-        cacherBarre();
-    } 
-    else if (difference < 0) {
-        montrerBarre();
+        gsap.to(barre, { yPercent: -100, duration: 0.3, ease: "power2.out", overwrite: true });
     }
 
-    dernierScroll = scrollActuel;
+    function montrerBarre() {
+        if (!barreCachee) return;
+        barreCachee = false;
 
-}, { passive: true });
+        gsap.to(barre, { yPercent: 0, duration: 0.3, ease: "power2.out", overwrite: true });
+    }
+
+    window.addEventListener("scroll", () => {
+
+        if (estOuvert) return;
+
+        const scrollActuel = window.scrollY;
+        const difference = scrollActuel - dernierScroll;
+
+        if (scrollActuel <= 50) {
+            montrerBarre();
+        } else if (difference > 0) {
+            cacherBarre();
+        } else if (difference < 0) {
+            montrerBarre();
+        }
+
+        dernierScroll = scrollActuel;
+
+    }, { passive: true });
 
 
     function ouvrirMenu() {
@@ -84,6 +75,8 @@ window.addEventListener("scroll", () => {
         document.body.style.overflow = "hidden";
 
         montrerBarre();
+
+        menu.scrollTop = 0;
 
         gsap.to(menu, {
             xPercent: 0,
@@ -96,8 +89,8 @@ window.addEventListener("scroll", () => {
             yPercent: 0,
             duration: 0.7,
             ease: "power3.out",
-            stagger: 0.08,
-            delay: 0.25,
+            stagger: 0.05,
+            delay: 0.35,
             overwrite: true,
         });
 
@@ -168,11 +161,11 @@ window.addEventListener("scroll", () => {
 
         sessionStorage.removeItem("menuOuvert");
 
+        estOuvert = true;
         gsap.set(menu, { xPercent: 0 });
         gsap.set(split.lines, { yPercent: 0 });
         label.textContent = "Fermer";
         document.body.style.overflow = "hidden";
-        estOuvert = true;
 
         gsap.delayedCall(0.3, fermerMenu);
     }

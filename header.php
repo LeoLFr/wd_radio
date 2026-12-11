@@ -60,7 +60,7 @@ foreach ($categories_menu as $categorie) {
 
     <header class="fixed z-99 top-0 w-full">
 
-        <div class="header-barre-JS relative z-10 flex justify-between md:py-0 py-2 container bg-beige items-center overflow-hidden">
+        <div class="header-barre-JS relative z-10 flex sm:justify-between justify-end-safe md:py-0 py-2 container bg-beige items-center overflow-hidden">
 
             <div class="flex items-center">
                 <div class="md:h-18 md:w-26 h-12 w-18 object-cover flex items-center rounded-lg px-1 py-3 cursor-pointer">
@@ -89,8 +89,8 @@ foreach ($categories_menu as $categorie) {
 
         </div>
 
-        <div class="menu-overlay invisible fixed inset-0 bg-purple text-white overflow-y-auto">
-            <div class="container pt-32 pb-10">
+        <div class="menu-overlay invisible fixed top-0 right-0 w-full bg-purple text-white overflow-y-auto shadow-sm">
+            <div class="container pt-32 pb-15">
 
                 <?php if (!empty($colonnes)) : ?>
 

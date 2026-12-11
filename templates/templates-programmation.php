@@ -222,10 +222,10 @@ foreach ($programme as $jour => $liste) {
 
                     ?>
 
-                    <div class="flex gap-5 py-2 first:*:mt-10 last:mb-10 overflow-hidden ">
+                    <div class="flex lg:gap-5 py-2 lg:first:*:mt-10 lg:last:mb-10 lg:overflow-hidden lg:flex-row flex-col first:*mt-2 last:mb-2 gap-0">
 
-                        <div class="ml-2">
-                            <p class="px-2 py-20 whitespace-nowrap font-semibold gap-2 w-15">
+                        <div class="lg:ml-2">
+                            <p class="px-2 lg:py-20 whitespace-nowrap font-semibold gap-2 w-15 py-5">
                                 <?php echo esc_html($debut_texte); ?>
                             </p>
                         </div>
@@ -241,23 +241,23 @@ foreach ($programme as $jour => $liste) {
                                 </h2>
                             </div>
 
-                            <div class="relative flex md:flex-row gap-5 bg-dark/3 hover:bg-(--slot-color) hover:shadow-sm hover:text-(--slot-text) h-60 overflow-hidden rounded-b-md duration-300 transition-all">
+                            <div class="relative flex lg:flex-row flex-col gap-5 lg:bg-dark/3 lg:hover:bg-(--slot-color) bg-(--slot-color) lg:hover:shadow-sm lg:text-dark lg:hover:text-(--slot-text) text-(--slot-text) lg:h-60 h-auto overflow-hidden rounded-b-md duration-300 transition-all">
 
                                 <?php if ($emission["image"]) : ?>
 
                                     <img
                                         src="<?php echo esc_url($emission["image"]); ?>"
                                         alt="<?php echo esc_attr($emission["titre"]); ?>"
-                                        class="w-[30vw] object-cover h-60">
+                                        class="lg:w-[30vw] object-cover h-60 w-full">
 
                                 <?php endif; ?>
 
 
-                                <div class="flex flex-col mt-6 py-10 px-5">
+                                <div class="flex flex-col lg:mt-6 lg:py-10 lg:px-5 mt-0 py-2 px-2">
 
                                     <a href="<?php echo esc_url($emission["lien"]); ?>" class="absolute inset-0 z-10" aria-label="<?php echo esc_attr($emission["titre"]); ?>"></a>
 
-                                    <div>
+                                    <div class="">
 
                                         <p class="text-sm uppercase font-semibold opacity-80 mb-2">
                                             <?php echo esc_html($periode["label"]); ?>
