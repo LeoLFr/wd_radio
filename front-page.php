@@ -258,14 +258,12 @@ $query = new WP_Query($args);
                             </div>
                         </div>
                         <div class="w-full h-full mt-6">
-                            <div class="h-55 flex flex-col gap-10 items-center justify-center text-beige bg-dark rounded-md">
+                            <div class="h-55 flex flex-col items-center justify-center text-beige bg-dark rounded-md">
                                 <div class="flex">
-                                    <div>
-                                        <p class="text-6xl">🌊</p>
-                                    </div>
-                                    <div class="flex flex-col gap-2 items-center justify-center text-center w-30">
-                                        <p class="text-3xl font-semibold">3.2m</p>
-                                        <h4>Niveau d'eau maintenant</h4>
+                                    <p class="text-6xl">🌊</p>
+                                    <div class="flex flex-col gap-2 items-center justify-center  text-center w-30">
+                                        <p class=" text-3xl font-semibold" id="maree-hauteur">Chargement...</p>
+                                        <h4>Hauteur prévue</h4>
                                     </div>
                                 </div>
                             </div>
@@ -345,6 +343,67 @@ $query = new WP_Query($args);
         .catch(function() {
             document.getElementById("meteo-temp").textContent = "Météo indisponible";
         });
+</script>
+
+<script>
+    async function chargerMaree() {
+
+        const affichage = document.getElementById("maree-hauteur");
+        const api = "https://api-iwls.dfo-mpo.gc.ca/api/v1";
+
+        try {
+
+            // Station la plus proche de matane
+            const reponseStation = await fetch(api + "/stations?code=02955");
+            const stations = await reponseStation.json();
+
+            if (!stations.length) throw new Error("Station introuvable");
+
+            const station = stations[0];
+
+            if (!station.timeSeries.some(s => s.code === "wlp")) {
+                throw new Error("Prédictions indisponibles");
+            }
+
+            const maintenant = new Date();
+
+            const debut = new Date(maintenant.getTime() - 60 * 60 * 1000);
+            const fin = new Date(maintenant.getTime() + 60 * 60 * 1000);
+
+            const params = new URLSearchParams({
+                "time-series-code": "wlp",
+                "from": debut.toISOString(),
+                "to": fin.toISOString()
+            });
+
+            const reponse = await fetch(
+                `${api}/stations/${station.id}/data?${params}`
+            );
+
+            if (!reponse.ok) throw new Error("Erreur API");
+
+            const donnees = await reponse.json();
+
+            if (!donnees.length) throw new Error("Aucune donnée");
+
+            // Prédiction la plus proche
+            const point = donnees.reduce((a, b) =>
+                Math.abs(new Date(a.eventDate) - maintenant) <
+                Math.abs(new Date(b.eventDate) - maintenant) ? a : b
+            );
+
+            affichage.textContent =
+                Number(point.value).toFixed(2).replace(".", ",") + " m";
+
+        } catch (erreur) {
+
+            console.error("Erreur marées :", erreur);
+            affichage.textContent = "--";
+
+        }
+    }
+
+    chargerMaree();
 </script>
 
 <?php get_footer(); ?>
