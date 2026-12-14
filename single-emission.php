@@ -11,7 +11,7 @@ $formater_heure = function ($heure) {
 
 ?>
 
-<section class="bg-beige">
+<section class="bg-beige relative">
 
     <div class="h-[15vh]"></div>
 
@@ -62,12 +62,18 @@ $formater_heure = function ($heure) {
 
         <article class="container pb-15" style="--slot-color: <?php echo esc_attr($couleur); ?>; --slot-text: <?php echo esc_attr($texte); ?>">
 
-            <div class="flex gap-2 mb-5 font-semibold">
-                <a href="<?php echo esc_url(home_url('/')); ?>" class="">Accueil</a>
+            <div class="flex gap-2 mb-5 font-semibold items-center">
+                <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark  px-2 py-1 transition-colors duration-300 hover:text-white">
+                    <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+                    Accueil
+                </a>
                 <span>></span>
-                <a href="<?php echo esc_url(home_url('/programmation')); ?>" class="">Programmation</a>
+                <a href="./programmation" class="group relative isolate inline-block rounded-sm font-semibold text-dark px-2 py-1 transition-colors duration-300 hover:text-white">
+                    <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash  transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+                    Programmation
+                </a>
                 <span>></span>
-                <span>L'émission</span>
+                <span class="text-dark font-semibold relative">Vitrine locale</span>
             </div>
 
             <?php if ($periode_label) : ?>

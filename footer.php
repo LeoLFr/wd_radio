@@ -78,7 +78,7 @@ foreach ($categories_menu as $categorie) {
 
     <div class="bg-purple rounded-t-md py-10">
 
-    <div class="container pb-7 text-beige">test truc hihi aha</div>
+    <div class="container pb-7 text-beige">Contact</div>
 
     <div class="bg-beige h-0.5 w-full"></div>
 

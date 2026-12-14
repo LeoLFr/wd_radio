@@ -214,7 +214,7 @@ $query = new WP_Query($args);
 
                                     <p class="mb-5 opacity-80">
 
-                                        <?php echo esc_html(wp_trim_words(get_the_excerpt(), 15, " [...]")); ?>
+                                        <?php echo esc_html(wp_trim_words(get_the_excerpt(), 35, " [...]")); ?>
 
                                     </p>
                                 </div>
