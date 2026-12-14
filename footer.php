@@ -168,7 +168,10 @@ $url_confidentialite  = $page_confidentialite ? get_permalink($page_confidential
 
 </footer>
 
-<div id="radio-widget" data-stream="" class="fixed bottom-6 right-6 z-999 w-70 select-none max-lg:bottom-0 max-lg:left-0 max-lg:right-0 max-lg:w-full">
+
+
+<!-- widget radio -->
+<div id="radio-widget" data-titre-url="<?php echo esc_url(rest_url('radio/v1/titre')); ?>" class="fixed bottom-6 right-6 z-999 w-70 select-none max-lg:bottom-0 max-lg:left-0 max-lg:right-0 max-lg:w-full">
 
   <div id="radio-card" class="relative z-9999 w-full rounded-2xl border-2 border-purple-dark bg-purple p-1 font-sans shadow-[0_12px_32px_rgba(0,0,0,0.15)] max-lg:flex max-lg:items-center max-lg:gap-3 max-lg:rounded-none max-lg:border-x-0 max-lg:border-b-0 max-lg:p-2.5 max-lg:pb-[calc(0.625rem+env(safe-area-inset-bottom))] max-lg:shadow-[0_-6px_20px_rgba(0,0,0,0.15)]">
 
@@ -184,9 +187,9 @@ $url_confidentialite  = $page_confidentialite ? get_permalink($page_confidential
       </p>
 
       <div class="mt-3 max-lg:col-start-2 max-lg:row-start-2 max-lg:mt-0 max-lg:flex max-lg:min-w-0 max-lg:flex-col max-lg:gap-0">
-        <p class="text-xs font-bold max-lg:text-[9px]">Prochain titre :</p>
-        <p id="radio-next" class="text-sm font-semibold leading-tight text-neutral-400 max-lg:min-w-0 max-lg:truncate max-lg:text-[10px]">
-          Titre
+        <p class="text-xs font-bold max-lg:text-[9px]">En ce moment :</p>
+        <p id="radio-title" data-unused class="text-sm font-semibold leading-tight text-neutral-400 max-lg:min-w-0 max-lg:truncate max-lg:text-[10px]">
+          WIT FM en direct
         </p>
       </div>
 

@@ -1,7 +1,13 @@
+document.addEventListener('turbo:before-render', (e) => {
+  e.detail.newBody.querySelector('#radio-widget')?.setAttribute('data-turbo-permanent', '');
+});
+
 document.addEventListener('DOMContentLoaded', () => {
 
   const widget = document.getElementById('radio-widget');
-  if (!widget) return;
+  if (!widget || widget.dataset.pret) return;
+  widget.dataset.pret = 'oui';
+  widget.setAttribute('data-turbo-permanent', '');
 
   const handle = document.getElementById('radio-handle');
   const playBtn = document.getElementById('radio-play');
@@ -9,11 +15,25 @@ document.addEventListener('DOMContentLoaded', () => {
   const iconPause = document.getElementById('radio-icon-pause');
   const dot = document.getElementById('radio-dot');
   const volume = document.getElementById('radio-volume');
-  const streamUrl = widget.dataset.stream;
 
-  const audio = new Audio();
+  const fallbackUrl = 'https://start-witfm.ice.infomaniak.ch/start-witfm-high.mp3';
+  const streamUrl = widget.dataset.stream || fallbackUrl;
+
+  const titre = document.getElementById('radio-title');
+  const titreUrl = widget.dataset.titreUrl;
+
+  window.wdAudio = window.wdAudio || new Audio();
+  const audio = window.wdAudio;
 
   let isPlaying = false;
+
+  // localStorage = petite mémoire du navigateur qui survit au changement de page
+  function lire(cle) {
+    try { return localStorage.getItem(cle); } catch (e) { return null; }
+  }
+  function garder(cle, valeur) {
+    try { localStorage.setItem(cle, valeur); } catch (e) {}
+  }
 
   function updateUI() {
     iconPlay.toggleAttribute('hidden', isPlaying);
@@ -23,20 +43,51 @@ document.addEventListener('DOMContentLoaded', () => {
     dot.classList.toggle('animate-pulse', isPlaying);
   }
 
-  playBtn.addEventListener('click', () => {
-    isPlaying = !isPlaying;
+  function jouer() {
+    isPlaying = true;
     updateUI();
 
-    if (!streamUrl) return;
+    // On recharge le flux à chaque lecture pour revenir au direct
+    audio.src = streamUrl;
+    audio.play().catch((error) => {
+      // AbortError = on a mis pause avant que ça démarre, c'est normal
+      if (error.name === 'AbortError') return;
 
+      isPlaying = false;
+      updateUI();
+
+      // Le navigateur bloque la lecture automatique : on repart au premier clic
+      if (error.name === 'NotAllowedError') {
+        document.addEventListener('click', reprendre);
+      } else {
+        console.error('Impossible de lire la radio :', error);
+      }
+    });
+  }
+
+  function arreter() {
+    isPlaying = false;
+    updateUI();
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load(); // coupe le téléchargement du flux
+  }
+
+  function reprendre(e) {
+    document.removeEventListener('click', reprendre);
+    // Si le clic est sur le bouton lecture, le bouton s'en occupe déjà
+    if (playBtn.contains(e.target) || isPlaying) return;
+    jouer();
+  }
+
+  playBtn.addEventListener('click', () => {
+    document.removeEventListener('click', reprendre);
     if (isPlaying) {
-      audio.src = streamUrl;
-      audio.play();
+      arreter();
     } else {
-      audio.pause();
-      audio.removeAttribute('src');
-      audio.load();
+      jouer();
     }
+    garder('radio-joue', isPlaying);
   });
 
   updateUI();
@@ -44,10 +95,38 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateVolume() {
     audio.volume = Number(volume.value);
     volume.style.setProperty('--vol', volume.value * 100 + '%');
+    garder('radio-volume', volume.value);
   }
 
+  // On remet le volume choisi sur la page d'avant
+  volume.value = lire('radio-volume') ?? volume.value;
   volume.addEventListener('input', updateVolume);
   updateVolume();
+
+  // Si la radio jouait sur la page d'avant, on la repart
+  if (audio.getAttribute('src') && !audio.paused) {
+    // Elle joue déjà : on met juste les boutons à jour, sans la relancer
+    isPlaying = true;
+    updateUI();
+  } else if (lire('radio-joue') === 'true') {
+    jouer();
+  }
+
+  // Titre en cours, demandé à WordPress toutes les 20 secondes
+  async function majTitre() {
+    if (!titre || !titreUrl) return;
+    try {
+      const reponse = await fetch(titreUrl);
+      const data = await reponse.json();
+      titre.textContent = data.titre || 'WIT FM en direct';
+    } catch (e) {
+      titre.textContent = 'WIT FM en direct';
+    }
+  }
+
+  majTitre();
+  clearInterval(window.wdMinuterie);
+  window.wdMinuterie = setInterval(majTitre, 20000);
 
   const isDesktop = () => window.matchMedia('(min-width: 1024px)').matches;
 
@@ -55,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let offsetX = 0;
   let offsetY = 0;
 
-  handle.addEventListener('pointerdown', (e) => {
+  handle?.addEventListener('pointerdown', (e) => {
     if (!isDesktop()) return;
     isDragging = true;
 
@@ -71,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
     handle.setPointerCapture(e.pointerId);
   });
 
-  handle.addEventListener('pointermove', (e) => {
+  handle?.addEventListener('pointermove', (e) => {
     if (!isDragging) return;
 
     let x = e.clientX - offsetX;
@@ -85,10 +164,20 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   function stopDragging() {
+    if (!isDragging) return;
     isDragging = false;
+    garder('radio-x', widget.style.left);
+    garder('radio-y', widget.style.top);
   }
-  handle.addEventListener('pointerup', stopDragging);
-  handle.addEventListener('pointercancel', stopDragging);
+  handle?.addEventListener('pointerup', stopDragging);
+  handle?.addEventListener('pointercancel', stopDragging);
+
+  if (isDesktop() && lire('radio-x')) {
+    widget.style.left = lire('radio-x');
+    widget.style.top = lire('radio-y');
+    widget.style.right = 'auto';
+    widget.style.bottom = 'auto';
+  }
 
   window.addEventListener('resize', () => {
     if (!isDesktop()) {
@@ -106,4 +195,6 @@ document.addEventListener('DOMContentLoaded', () => {
       widget.style.top = Math.max(0, y) + 'px';
     }
   });
+
+  window.dispatchEvent(new Event('resize'));
 });
