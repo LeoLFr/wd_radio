@@ -1,3 +1,4 @@
+
 <?php
 
 /*
@@ -16,28 +17,28 @@ $args = [
 
 $query = new WP_Query($args);
 
-function wd_actu_categories($valeur)
-{
-    if (is_array($valeur)) {
-        $liste = array_map("strval", $valeur);
-    } else {
-        $liste = [(string) $valeur];
-    }
 
-    return array_values(array_filter($liste, function ($cat) {
-        return trim($cat) !== "";
-    }));
-}
+// ---------- Catégories dynamiques ----------
 
 $categories_filtre = [];
 
 foreach ($query->posts as $actu) {
-    foreach (wd_actu_categories(get_field("actu-liste", $actu->ID)) as $cat) {
 
-        $slug = sanitize_title($cat);
+    $termes = get_the_terms($actu->ID, 'categorie_article');
+
+    if (!$termes || is_wp_error($termes)) {
+        continue;
+    }
+
+    foreach ($termes as $terme) {
+
+        $slug = $terme->slug;
 
         if (!isset($categories_filtre[$slug])) {
-            $categories_filtre[$slug] = ["nom" => $cat, "nb" => 0];
+            $categories_filtre[$slug] = [
+                "nom" => $terme->name,
+                "nb"  => 0
+            ];
         }
 
         $categories_filtre[$slug]["nb"]++;
@@ -69,9 +70,9 @@ foreach ($query->posts as $actu) {
 
             <?php if (!empty($categories_filtre)) : ?>
 
-                <div class="mb-8 md:mb-10">
+                <div class="mb-8 md:mb-10 grid grid-cols-4 lg:gap-15 md:gap-10 gap-8 w-full">
 
-                    <div id="filtre" class="relative w-full sm:w-80">
+                    <div id="filtre" class="relative w-full">
 
                         <button
                             type="button"
@@ -79,7 +80,7 @@ foreach ($query->posts as $actu) {
                             aria-haspopup="listbox"
                             aria-expanded="false"
                             aria-controls="filtre-liste"
-                            class="flex w-full cursor-pointer items-center justify-between gap-4 rounded-md border-3 border-dark bg-beige px-4 py-3 text-left font-semibold text-dark transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple">
+                            class="flex w-full cursor-pointer items-center justify-between gap-4 rounded-md border-2 border-dark bg-beige px-4 py-3 text-left font-semibold text-dark transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple ">
 
                             <span class="flex min-w-0 items-baseline gap-2">
                                 <div class="flex gap-2 items-baseline-last"><span class="text-sm uppercase opacity-60">Catégorie</span><span>|</span></div>
@@ -95,7 +96,7 @@ foreach ($query->posts as $actu) {
                             id="filtre-liste"
                             role="listbox"
                             hidden
-                            class="absolute left-0 right-0 top-full z-30 mt-3 max-h-72 overflow-y-auto rounded-md border-3 border-dark bg-beige p-1">
+                            class="absolute left-0 right-0 top-full z-30 mt-3 max-h-72 overflow-y-auto rounded-md border-2 border-dark bg-beige p-1">
 
                             <li role="presentation">
                                 <button
@@ -104,7 +105,7 @@ foreach ($query->posts as $actu) {
                                     data-valeur="tout"
                                     data-nom="Toutes"
                                     aria-selected="true"
-                                    class="flex w-full cursor-pointer items-center justify-between gap-3 rounded-sm px-3 py-3 text-left font-semibold transition-colors duration-200 hover:bg-dark/10 aria-selected:bg-dark aria-selected:text-beige">
+                                    class="flex w-full cursor-pointer items-center justify-between gap-3 rounded-sm px-3 py-3 text-left font-semibold transition-colors duration-200 hover:bg-dark/10 aria-selected:bg-purple aria-selected:text-beige">
                                     <span>Toutes</span>
                                     <span class="text-sm opacity-60"><?php echo count($query->posts); ?></span>
                                 </button>
@@ -118,7 +119,7 @@ foreach ($query->posts as $actu) {
                                         data-valeur="<?php echo esc_attr($slug); ?>"
                                         data-nom="<?php echo esc_attr($cat["nom"]); ?>"
                                         aria-selected="false"
-                                        class="flex w-full cursor-pointer items-center justify-between gap-3 rounded-sm px-3 py-3 text-left font-semibold transition-colors duration-200 hover:bg-dark/10 aria-selected:bg-dark aria-selected:text-beige">
+                                        class="flex w-full cursor-pointer items-center justify-between gap-3 rounded-sm px-3 py-3 text-left font-semibold transition-colors duration-200 hover:bg-dark/10 aria-selected:bg-purple aria-selected:text-beige">
                                         <span><?php echo esc_html($cat["nom"]); ?></span>
                                         <span class="text-sm opacity-60"><?php echo (int) $cat["nb"]; ?></span>
                                     </button>
@@ -140,11 +141,9 @@ foreach ($query->posts as $actu) {
 
                 <?php
 
-                $actu_image_rep = get_field("actu-image-rep");
-                $actu_liste = get_field("actu-liste");
+                // Images
 
-                $actu_categories = wd_actu_categories($actu_liste);
-                $actu_slugs = implode(" ", array_map("sanitize_title", $actu_categories));
+                $actu_image_rep = get_field("actu-image-rep");
 
                 $premiere_image = null;
 
@@ -152,9 +151,37 @@ foreach ($query->posts as $actu) {
                     $premiere_image = $actu_image_rep[0]["actu-image"] ?? null;
                 }
 
-                $cat_color = function_exists('wd_couleur_actu')
-                    ? wd_couleur_actu($actu_liste)
-                    : '#FFFBEF';
+
+                // Catégories de la taxonomie
+
+                $termes = get_the_terms(get_the_ID(), 'categorie_article');
+
+                $actu_categories = [];
+                $actu_slugs = [];
+
+                if ($termes && !is_wp_error($termes)) {
+
+                    foreach ($termes as $terme) {
+
+                        $actu_categories[] = $terme->name;
+                        $actu_slugs[] = $terme->slug;
+
+                    }
+
+                }
+
+                $actu_slugs = implode(" ", $actu_slugs);
+
+
+                // Couleur personnalisée SCF
+
+                $cat_color = get_field("actu-couleur");
+
+                $cat_color = sanitize_hex_color($cat_color);
+
+                if (!$cat_color) {
+                    $cat_color = "#6B4EFF";
+                }
 
                 ?>
 

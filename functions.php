@@ -398,3 +398,37 @@ function radio_register_post_types()
     ]);
 }
 add_action('init', 'radio_register_post_types');
+
+
+
+
+
+
+
+
+
+
+
+function radio_register_categories_actualites() {
+
+    register_taxonomy('categorie_article', ['actualite'], [
+        'labels' => [
+            'name'              => 'Catégories d’actualités',
+            'singular_name'     => 'Catégorie d’actualité',
+            'menu_name'         => 'Catégories',
+            'all_items'         => 'Toutes les catégories',
+            'add_new_item'      => 'Ajouter une catégorie',
+            'edit_item'         => 'Modifier la catégorie',
+            'new_item_name'     => 'Nom de la catégorie',
+            'search_items'      => 'Rechercher une catégorie',
+        ],
+        'hierarchical'      => true,
+        'public'            => true,
+        'show_ui'           => true,
+        'show_admin_column' => true,
+        'show_in_rest'      => true,
+        'rewrite'           => ['slug' => 'categorie-actualite'],
+    ]);
+}
+
+add_action('init', 'radio_register_categories_actualites');
