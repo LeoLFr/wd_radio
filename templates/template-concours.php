@@ -6,13 +6,14 @@ Template Name: Concours
 
 get_header();
 
-// call pour récupérer les champs ACF du prochain tirage
-$prochaintirage = get_field("prochain-tirage");
-$title_tirage = $prochaintirage["title-tirage"] ?? "";
-$date_tirage = $prochaintirage["date-tirage"] ?? "";
-$desc_tirage = $prochaintirage["description-tirage"] ?? "";
-$recompense_tirage = $prochaintirage["recompense-tirage"] ?? [];
-$img_tirage = $prochaintirage["img-tirage"] ?? "";
+// call pour récupérer les champs ACF de concours
+$concours = get_field("concours");
+$title_concours = $concours["title-concours"] ?? "";
+$date_concours = $concours["date-concours"] ?? "";
+$description_concours = $concours["description-concours"] ?? "";
+$comment_participer = $concours["comment-participer"] ?? "";
+$recompense_concours = $concours["recompense-concours"] ?? [];
+$img_concours = $concours["img-concours"] ?? "";
 
 ?>
 
@@ -66,36 +67,48 @@ $img_tirage = $prochaintirage["img-tirage"] ?? "";
 
             <div class="flex flex-col gap-5">
 
-                <span class="text-sm font-bold uppercase tracking-[0.2em] text-orange-flash">Prochain tirage</span>
 
                 <h2 class="font-semibold text-3xl md:text-4xl lg:text-5xl uppercase">
-                    <?php echo esc_html($title_tirage); ?>
+                    <?php echo esc_html($title_concours); ?>
                 </h2>
 
-                <?php if (!empty($date_tirage)) : ?>
+                <?php if (!empty($date_concours)) : ?>
 
                     <div class="flex items-center gap-3 mt-2">
 
                         <span class="w-1 h-8 bg-orange-flash rounded-full"></span>
 
                         <p class="font-semibold text-lg">
-                            <?php echo esc_html($date_tirage); ?>
+                            <span>Le concours prend fin le</span>
+                            <?php echo esc_html($date_concours); ?>
                         </p>
 
                     </div>
 
                 <?php endif; ?>
 
-                <?php if (!empty($desc_tirage)) : ?>
+                <?php if (!empty($description_concours)) : ?>
 
                     <p class="leading-relaxed text-base md:text-lg mt-2">
-                        <?php echo esc_html($desc_tirage); ?>
+                        <?php echo esc_html($description_concours); ?>
                     </p>
 
                 <?php endif; ?>
 
 
-                <?php if (!empty($recompense_tirage)) : ?>
+                <?php if (!empty($comment_participer)) : ?>
+
+                    <h3 class="font-semibold uppercase tracking-wider text-sm mt-4">
+                        Comment participer?
+                    </h3>
+
+                    <p class="leading-relaxed text-base md:text-lg">
+                        <?php echo esc_html($comment_participer); ?>
+                    </p>
+
+                <?php endif; ?>
+
+                <?php if (!empty($recompense_concours)) : ?>
 
                     <div class="mt-5">
 
@@ -105,39 +118,39 @@ $img_tirage = $prochaintirage["img-tirage"] ?? "";
 
                         <div class="flex flex-col gap-3">
 
-                            <?php foreach ($recompense_tirage as $recompense) : ?>
+                            <?php foreach ($recompense_concours as $recompense) : ?>
 
-                                <?php if (!empty($recompense["premiere-recompense"])) : ?>
+                                <?php if (!empty($recompense["premiere-recompense-concours"])) : ?>
 
                                     <div class="flex items-center gap-3">
                                         <span class="w-2 h-2 bg-orange-flash rounded-full shrink-0"></span>
 
                                         <p>
-                                            <?php echo esc_html($recompense["premiere-recompense"]); ?>
+                                            <?php echo esc_html($recompense["premiere-recompense-concours"]); ?>
                                         </p>
                                     </div>
 
                                 <?php endif; ?>
 
-                                <?php if (!empty($recompense["deuxieme-recompense"])) : ?>
+                                <?php if (!empty($recompense["deuxieme-recompense-concours"])) : ?>
 
                                     <div class="flex items-center gap-3">
                                         <span class="w-2 h-2 bg-orange-flash rounded-full shrink-0"></span>
 
                                         <p>
-                                            <?php echo esc_html($recompense["deuxieme-recompense"]); ?>
+                                            <?php echo esc_html($recompense["deuxieme-recompense-concours"]); ?>
                                         </p>
                                     </div>
 
                                 <?php endif; ?>
 
-                                <?php if (!empty($recompense["troisieme-recompense"])) : ?>
+                                <?php if (!empty($recompense["troisieme-recompense-concours"])) : ?>
 
                                     <div class="flex items-center gap-3">
                                         <span class="w-2 h-2 bg-orange-flash rounded-full shrink-0"></span>
 
                                         <p>
-                                            <?php echo esc_html($recompense["troisieme-recompense"]); ?>
+                                            <?php echo esc_html($recompense["troisieme-recompense-concours"]); ?>
                                         </p>
                                     </div>
 
@@ -155,10 +168,10 @@ $img_tirage = $prochaintirage["img-tirage"] ?? "";
 
             <div>
 
-                <?php if (!empty($img_tirage)) : ?>
+                <?php if (!empty($img_concours)) : ?>
 
                     <img
-                        src="<?php echo esc_url($img_tirage["url"] ?? $img_tirage); ?>"
+                        src="<?php echo esc_url($img_concours["url"] ?? $img_concours); ?>"
                         alt=""
                         class="w-full h-[300px] md:h-[400px] lg:h-[450px] rounded-md object-cover">
 

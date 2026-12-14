@@ -66,10 +66,20 @@ get_header();
 
     ?>
 
-    <div class="h-8 bg-beige"></div>
+        <div class="h-8 bg-beige"></div>
 
-<div class="container pb-12">
+        <div class="container pb-12">
 
+<<<<<<< HEAD
+            <div class="flex gap-2 mb-5 font-semibold">
+                <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark transition-colors duration-300 hover:text-white">
+                    <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+                    Accueil
+                </a>
+                <span>></span>
+                <span class="text-dark font-semibold relative">Vitrine locale</span>
+            </div>
+=======
     <div class="flex gap-2 mb-5 font-semibold items-center">
         <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark px-2 py-1 transition-colors duration-300 hover:text-white">
             <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
@@ -78,52 +88,53 @@ get_header();
         <span>></span>
         <span class="text-dark font-semibold relative">Vitrine locale</span>
     </div>
+>>>>>>> dbe7a74b89df9fbd5f961c815b9252b054362097
 
-    <div role="tablist" class="flex flex-wrap gap-2 md:gap-5 px-2 py-2 mb-5 rounded-md w-fit max-w-full bg-dark">
+            <div role="tablist" class="flex flex-wrap gap-2 md:gap-5 px-2 py-2 mb-5 rounded-md w-fit max-w-full bg-dark">
 
-        <button
-            type="button"
-            data-categorie-bouton="toutes"
-            aria-selected="true"
-            class="text-beige cursor-pointer aria-selected:bg-beige aria-selected:text-dark px-4 py-2 rounded-md transition-all duration-300">
-            Toutes
-        </button>
+                <button
+                    type="button"
+                    data-categorie-bouton="toutes"
+                    aria-selected="true"
+                    class="text-beige cursor-pointer aria-selected:bg-beige aria-selected:text-dark px-4 py-2 rounded-md transition-all duration-300">
+                    Toutes
+                </button>
 
-        <button
-            type="button"
-            data-categorie-bouton="Petites annonces"
-            aria-selected="false"
-            class="text-beige cursor-pointer aria-selected:bg-beige aria-selected:text-dark px-4 py-2 rounded-md transition-all duration-300">
-            Petites annonces
-        </button>
+                <button
+                    type="button"
+                    data-categorie-bouton="Petites annonces"
+                    aria-selected="false"
+                    class="text-beige cursor-pointer aria-selected:bg-beige aria-selected:text-dark px-4 py-2 rounded-md transition-all duration-300">
+                    Petites annonces
+                </button>
 
-        <button
-            type="button"
-            data-categorie-bouton="Anniversaires"
-            aria-selected="false"
-            class="text-beige cursor-pointer aria-selected:bg-beige aria-selected:text-dark px-4 py-2 rounded-md transition-all duration-300">
-            Anniversaires
-        </button>
+                <button
+                    type="button"
+                    data-categorie-bouton="Anniversaires"
+                    aria-selected="false"
+                    class="text-beige cursor-pointer aria-selected:bg-beige aria-selected:text-dark px-4 py-2 rounded-md transition-all duration-300">
+                    Anniversaires
+                </button>
 
-        <button
-            type="button"
-            data-categorie-bouton="Avis de décès"
-            aria-selected="false"
-            class="text-beige cursor-pointer aria-selected:bg-beige aria-selected:text-dark px-4 py-2 rounded-md transition-all duration-300">
-            Avis de décès
-        </button>
+                <button
+                    type="button"
+                    data-categorie-bouton="Avis de décès"
+                    aria-selected="false"
+                    class="text-beige cursor-pointer aria-selected:bg-beige aria-selected:text-dark px-4 py-2 rounded-md transition-all duration-300">
+                    Avis de décès
+                </button>
 
-        <button
-            type="button"
-            data-categorie-bouton="Offres d'emploi"
-            aria-selected="false"
-            class="text-beige cursor-pointer aria-selected:bg-beige aria-selected:text-dark px-4 py-2 rounded-md transition-all duration-300">
-            Offres d'emploi
-        </button>
+                <button
+                    type="button"
+                    data-categorie-bouton="Offres d'emploi"
+                    aria-selected="false"
+                    class="text-beige cursor-pointer aria-selected:bg-beige aria-selected:text-dark px-4 py-2 rounded-md transition-all duration-300">
+                    Offres d'emploi
+                </button>
 
-    </div>
+            </div>
 
-</div>
+        </div>
 
         <div class="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-15 xl:grid-cols-4 pb-5 container bg-beige">
 
@@ -146,19 +157,18 @@ get_header();
 
                 ?>
 
-                    <article
-                        data-categorie="<?php echo esc_attr(is_array($vitrine_liste) ? implode(',', $vitrine_liste) : $vitrine_liste); ?>"
-                        style="--cat-color: <?php echo esc_attr($cat_color); ?>"
-                        class="relative hover:bg-(--cat-color) duration-300 transition-all hover:text-white hover:cursor-pointer group rounded-md"
-                    >
+                <article
+                    data-categorie="<?php echo esc_attr(is_array($vitrine_liste) ? implode(',', $vitrine_liste) : $vitrine_liste); ?>"
+                    style="--cat-color: <?php echo esc_attr($cat_color); ?>"
+                    class="relative hover:bg-(--cat-color) duration-300 transition-all hover:text-white hover:cursor-pointer group rounded-md">
 
                     <a href="<?php the_permalink(); ?>" class="absolute inset-0 z-10" aria-label="<?php echo esc_attr(get_the_title()); ?>"></a>
 
 
-                        <div class="w-full h-60 relative overflow-hidden">
+                    <div class="w-full h-60 relative overflow-hidden">
                         <?php the_post_thumbnail('large'); ?>
 
-                            <div class="absolute bg-beige bottom-0 left-0 px-4 py-1 rounded-tr-md group-hover:bg-(--cat-color) duration-300 transition-all
+                        <div class="absolute bg-beige bottom-0 left-0 px-4 py-1 rounded-tr-md group-hover:bg-(--cat-color) duration-300 transition-all
 
                                 after:content-['']
                                 after:absolute
@@ -185,23 +195,23 @@ get_header();
                                 before:transition-all before:duration-300
                             ">
 
-                                <span class="text-sm uppercase font-semibold text-black group-hover:text-white transition-all duration-300">
+                            <span class="text-sm uppercase font-semibold text-black group-hover:text-white transition-all duration-300">
 
-                                    <?php
+                                <?php
 
-                                    if (is_array($vitrine_liste)) {
-                                        echo esc_html(implode(", ", $vitrine_liste));
-                                    } else {
-                                        echo esc_html($vitrine_liste ?? "");
-                                    }
+                                if (is_array($vitrine_liste)) {
+                                    echo esc_html(implode(", ", $vitrine_liste));
+                                } else {
+                                    echo esc_html($vitrine_liste ?? "");
+                                }
 
-                                    ?>
+                                ?>
 
-                                </span>
-
-                            </div>
+                            </span>
 
                         </div>
+
+                    </div>
 
 
                     <div class="my-6 mx-3 justify-end">
@@ -233,42 +243,42 @@ get_header();
 </section>
 
 <script>
-(function () {
+    (function() {
 
-    const boutons = document.querySelectorAll("[data-categorie-bouton]");
-    const cartes = document.querySelectorAll("[data-categorie]");
+        const boutons = document.querySelectorAll("[data-categorie-bouton]");
+        const cartes = document.querySelectorAll("[data-categorie]");
 
-    function afficherCategorie(nom) {
+        function afficherCategorie(nom) {
 
-        boutons.forEach(function (bouton) {
-            bouton.setAttribute(
-                "aria-selected",
-                bouton.dataset.categorieBouton === nom ? "true" : "false"
-            );
+            boutons.forEach(function(bouton) {
+                bouton.setAttribute(
+                    "aria-selected",
+                    bouton.dataset.categorieBouton === nom ? "true" : "false"
+                );
+            });
+
+            cartes.forEach(function(carte) {
+
+                const categories = carte.dataset.categorie.split(",");
+
+                if (nom === "toutes" || categories.includes(nom)) {
+                    carte.hidden = false;
+                } else {
+                    carte.hidden = true;
+                }
+
+            });
+        }
+
+        boutons.forEach(function(bouton) {
+            bouton.addEventListener("click", function() {
+                afficherCategorie(bouton.dataset.categorieBouton);
+            });
         });
 
-        cartes.forEach(function (carte) {
+        afficherCategorie("toutes");
 
-            const categories = carte.dataset.categorie.split(",");
-
-            if (nom === "toutes" || categories.includes(nom)) {
-                carte.hidden = false;
-            } else {
-                carte.hidden = true;
-            }
-
-        });
-    }
-
-    boutons.forEach(function (bouton) {
-        bouton.addEventListener("click", function () {
-            afficherCategorie(bouton.dataset.categorieBouton);
-        });
-    });
-
-    afficherCategorie("toutes");
-
-})();
+    })();
 </script>
 
 <?php get_footer(); ?>
