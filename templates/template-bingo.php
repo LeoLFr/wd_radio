@@ -15,6 +15,12 @@ $desc_tirage = $prochaintirage["description-tirage"] ?? "";
 $recompense_tirage = $prochaintirage["recompense-tirage"] ?? [];
 $img_tirage = $prochaintirage["img-tirage"] ?? "";
 
+// call pour récupérer les champs ACF des commerces
+$commercebingo = get_field("commerce-bingo");
+$title_commerce = $commercebingo["title-commerce"] ?? "";
+$nom_commerce = $commercebingo["nom-commerce"] ?? [];
+$site_commerce = $commercebingo["site-commerce"] ?? "";
+
 ?>
 
 <!-- header -->
@@ -59,124 +65,197 @@ $img_tirage = $prochaintirage["img-tirage"] ?? "";
 
         <div class="container pb-12">
 
-    <div class="flex gap-2 mb-5 font-semibold">
-        <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark transition-colors duration-300 hover:text-white">
-            <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
-            Accueil
-        </a>
-        <span>></span>
-        <span class="text-dark font-semibold relative">Radio Bingo</span>
-    </div>
-        
-        </div>
+            <div class="flex gap-2 mb-5 font-semibold items-center">
 
-<div class="container grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-center">
+                <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark px-2 py-1 transition-colors duration-300 hover:text-white">
 
-    <div class="flex flex-col gap-5">
+                    <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
 
-        <span class="text-sm font-bold uppercase tracking-[0.2em] text-orange-flash">Prochain tirage</span>
+                    Accueil
 
-        <h2 class="font-semibold text-3xl md:text-4xl lg:text-5xl uppercase">
-            <?php echo esc_html($title_tirage); ?>
-        </h2>
+                </a>
 
-        <?php if (!empty($date_tirage)) : ?>
+                <span>></span>
 
-            <div class="flex items-center gap-3 mt-2">
-
-                <span class="w-1 h-8 bg-orange-flash rounded-full"></span>
-
-                <p class="font-semibold text-lg">
-                    <?php echo esc_html($date_tirage); ?>
-                </p>
+                <span class="text-dark font-semibold relative">Radio Bingo</span>
 
             </div>
 
-        <?php endif; ?>
+        </div>
 
-        <?php if (!empty($desc_tirage)) : ?>
+        <div class="container grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-center">
 
-            <p class="leading-relaxed text-base md:text-lg mt-2">
-                <?php echo esc_html($desc_tirage); ?>
-            </p>
+            <div class="flex flex-col gap-5">
 
-        <?php endif; ?>
+                <span class="text-sm font-bold uppercase tracking-[0.2em] text-orange-flash">
+                    Prochain tirage
+                </span>
 
+                <h2 class="font-semibold text-3xl md:text-4xl lg:text-5xl uppercase">
+                    <?php echo esc_html($title_tirage); ?>
+                </h2>
 
-<?php if (!empty($recompense_tirage)) : ?>
+                <?php if (!empty($date_tirage)) : ?>
 
-    <div class="mt-5">
+                    <div class="flex items-center gap-3 mt-2">
 
-        <h3 class="font-semibold uppercase tracking-wider text-sm mb-4">
-            À gagner
-        </h3>
+                        <span class="w-1 h-8 bg-orange-flash rounded-full"></span>
 
-        <div class="flex flex-col gap-3">
-
-            <?php foreach ($recompense_tirage as $recompense) : ?>
-
-                <?php if (!empty($recompense["premiere-recompense"])) : ?>
-
-                    <div class="flex items-center gap-3">
-                        <span class="w-2 h-2 bg-orange-flash rounded-full shrink-0"></span>
-
-                        <p>
-                            <?php echo esc_html($recompense["premiere-recompense"]); ?>
+                        <p class="font-semibold text-lg">
+                            <?php echo esc_html($date_tirage); ?>
                         </p>
+
                     </div>
 
                 <?php endif; ?>
 
-                <?php if (!empty($recompense["deuxieme-recompense"])) : ?>
+                <?php if (!empty($desc_tirage)) : ?>
 
-                    <div class="flex items-center gap-3">
-                        <span class="w-2 h-2 bg-orange-flash rounded-full shrink-0"></span>
+                    <p class="leading-relaxed text-base md:text-lg mt-2">
+                        <?php echo esc_html($desc_tirage); ?>
+                    </p>
 
-                        <p>
-                            <?php echo esc_html($recompense["deuxieme-recompense"]); ?>
-                        </p>
+                <?php endif; ?>
+
+                <?php if (!empty($recompense_tirage)) : ?>
+
+                    <div class="mt-5">
+
+                        <h3 class="font-semibold uppercase tracking-wider text-sm mb-4">
+                            À gagner
+                        </h3>
+
+                        <div class="flex flex-col gap-3">
+
+                            <?php foreach ($recompense_tirage as $recompense) : ?>
+
+                                <?php if (!empty($recompense["premiere-recompense"])) : ?>
+
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-2 h-2 bg-orange-flash rounded-full shrink-0"></span>
+
+                                        <p>
+                                            <?php echo esc_html($recompense["premiere-recompense"]); ?>
+                                        </p>
+                                    </div>
+
+                                <?php endif; ?>
+
+                                <?php if (!empty($recompense["deuxieme-recompense"])) : ?>
+
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-2 h-2 bg-orange-flash rounded-full shrink-0"></span>
+
+                                        <p>
+                                            <?php echo esc_html($recompense["deuxieme-recompense"]); ?>
+                                        </p>
+                                    </div>
+
+                                <?php endif; ?>
+
+                                <?php if (!empty($recompense["troisieme-recompense"])) : ?>
+
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-2 h-2 bg-orange-flash rounded-full shrink-0"></span>
+
+                                        <p>
+                                            <?php echo esc_html($recompense["troisieme-recompense"]); ?>
+                                        </p>
+                                    </div>
+
+                                <?php endif; ?>
+
+                            <?php endforeach; ?>
+
+                        </div>
+
                     </div>
 
                 <?php endif; ?>
 
-                <?php if (!empty($recompense["troisieme-recompense"])) : ?>
+            </div>
 
-                    <div class="flex items-center gap-3">
-                        <span class="w-2 h-2 bg-orange-flash rounded-full shrink-0"></span>
+            <div>
 
-                        <p>
-                            <?php echo esc_html($recompense["troisieme-recompense"]); ?>
-                        </p>
-                    </div>
+                <?php if (!empty($img_tirage)) : ?>
+
+                    <img
+                        src="<?php echo esc_url($img_tirage["url"] ?? $img_tirage); ?>"
+                        alt=""
+                        class="w-full h-[300px] md:h-[400px] lg:h-[450px] rounded-md object-cover"
+                    >
 
                 <?php endif; ?>
+
+            </div>
+
+        </div>
+
+    </section>
+
+<?php endif; ?>
+
+
+<!-- section : commerces qui vendent le bingo -->
+
+<?php
+
+$couleurs = [
+    ["couleur" => "var(--OrangeLight)", "texte" => "var(--Beige)"],
+    ["couleur" => "var(--Purple)", "texte" => "var(--Beige)"],
+    ["couleur" => "var(--OrangeFlash)", "texte" => "var(--Beige)"],
+];
+
+$position = 0;
+
+?>
+
+<?php if (!empty($nom_commerce)) : ?>
+
+    <section class="bg-beige container py-[3vw] relative z-10">
+
+        <h2 class="mb-8 font-semibold text-2xl md:text-3xl">
+            <?php echo esc_html($title_commerce); ?>
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-14">
+
+            <?php foreach ($nom_commerce as $index => $commerce) : ?>
+
+                <?php
+
+                $nom = $commerce["nom-commerce"] ?? "";
+                $site = $commerce["site-commerce"] ?? "";
+
+                if (empty($nom)) continue;
+
+                $couleur = $couleurs[$position % count($couleurs)];
+                $position++;
+
+                ?>
+
+                    <a href="<?php echo esc_url($site); ?>" target="_blank" rel="noopener noreferrer" style="--slot-color: <?php echo esc_attr($couleur["couleur"]); ?>; --slot-text: <?php echo esc_attr($couleur["texte"]); ?>;" class="group relative flex flex-col gap-6 border-2 border-(--slot-color) rounded-xl rounded-tl-none border-b-4 border-r-4 p-6 transition-all duration-300 hover:bg-(--slot-color) hover:text-(--slot-text)">
+
+                        <div class="flex-1">
+
+                            <h3 class="text-2xl font-semibold">
+                                <?php echo esc_html($nom); ?>
+                            </h3>
+
+                            <p class="text-sm mt-2 opacity-80">
+                                Visiter le site Web
+                                <span aria-hidden="true">↗</span>
+                            </p>
+
+                        </div>
+
+                    </a>
+
+                </a>
 
             <?php endforeach; ?>
 
         </div>
-
-    </div>
-
-<?php endif; ?>
-
-    </div>
-
-    <div>
-
-        <?php if (!empty($img_tirage)) : ?>
-
-            <img
-                src="<?php echo esc_url($img_tirage["url"] ?? $img_tirage); ?>"
-                alt=""
-                class="w-full h-[300px] md:h-[400px] lg:h-[450px] rounded-md object-cover"
-            >
-
-        <?php endif; ?>
-
-    </div>
-
-</div>
-
 
     </section>
 
