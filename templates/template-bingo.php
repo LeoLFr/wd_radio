@@ -70,9 +70,7 @@ $site_commerce = $commercebingo["site-commerce"] ?? "";
                 <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark px-2 py-1 transition-colors duration-300 hover:text-white">
 
                     <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
-
                     Accueil
-
                 </a>
 
                 <span>></span>
@@ -95,20 +93,6 @@ $site_commerce = $commercebingo["site-commerce"] ?? "";
                     <?php echo esc_html($title_tirage); ?>
                 </h2>
 
-                <?php if (!empty($date_tirage)) : ?>
-
-                    <div class="flex items-center gap-3 mt-2">
-
-                        <span class="w-1 h-8 bg-orange-flash rounded-full"></span>
-
-                        <p class="font-semibold text-lg">
-                            <?php echo esc_html($date_tirage); ?>
-                        </p>
-
-                    </div>
-
-                <?php endif; ?>
-
                 <?php if (!empty($desc_tirage)) : ?>
 
                     <p class="leading-relaxed text-base md:text-lg mt-2">
@@ -125,16 +109,16 @@ $site_commerce = $commercebingo["site-commerce"] ?? "";
                             À gagner
                         </h3>
 
-                        <div class="flex flex-col gap-3">
+                        <div class="flex flex-col gap-4">
 
                             <?php foreach ($recompense_tirage as $recompense) : ?>
 
                                 <?php if (!empty($recompense["premiere-recompense"])) : ?>
 
-                                    <div class="flex items-center gap-3">
-                                        <span class="w-2 h-2 bg-orange-flash rounded-full shrink-0"></span>
+                                    <div class="flex items-center gap-4">
+                                        <span class="w-9 h-9 rounded-full bg-orange-flash text-white font-bold flex items-center justify-center shrink-0">1</span>
 
-                                        <p>
+                                        <p class="font-medium">
                                             <?php echo esc_html($recompense["premiere-recompense"]); ?>
                                         </p>
                                     </div>
@@ -143,10 +127,10 @@ $site_commerce = $commercebingo["site-commerce"] ?? "";
 
                                 <?php if (!empty($recompense["deuxieme-recompense"])) : ?>
 
-                                    <div class="flex items-center gap-3">
-                                        <span class="w-2 h-2 bg-orange-flash rounded-full shrink-0"></span>
+                                    <div class="flex items-center gap-4">
+                                        <span class="w-9 h-9 rounded-full bg-orange-flash text-white font-bold flex items-center justify-center shrink-0">2</span>
 
-                                        <p>
+                                        <p class="font-medium">
                                             <?php echo esc_html($recompense["deuxieme-recompense"]); ?>
                                         </p>
                                     </div>
@@ -155,10 +139,10 @@ $site_commerce = $commercebingo["site-commerce"] ?? "";
 
                                 <?php if (!empty($recompense["troisieme-recompense"])) : ?>
 
-                                    <div class="flex items-center gap-3">
-                                        <span class="w-2 h-2 bg-orange-flash rounded-full shrink-0"></span>
+                                    <div class="flex items-center gap-4">
+                                        <span class="w-9 h-9 rounded-full bg-orange-flash text-white font-bold flex items-center justify-center shrink-0">3</span>
 
-                                        <p>
+                                        <p class="font-medium">
                                             <?php echo esc_html($recompense["troisieme-recompense"]); ?>
                                         </p>
                                     </div>
@@ -175,15 +159,21 @@ $site_commerce = $commercebingo["site-commerce"] ?? "";
 
             </div>
 
-            <div>
+            <div class="relative">
 
                 <?php if (!empty($img_tirage)) : ?>
 
-                    <img
-                        src="<?php echo esc_url($img_tirage["url"] ?? $img_tirage); ?>"
-                        alt=""
-                        class="w-full h-[300px] md:h-[400px] lg:h-[450px] rounded-md object-cover"
-                    >
+                    <div class="absolute -bottom-4 -right-4 w-full h-full bg-orange-flash rounded-md"></div>
+
+                    <img src="<?php echo esc_url($img_tirage["url"] ?? $img_tirage); ?>" alt="" class="relative w-full h-[300px] md:h-[400px] lg:h-[450px] rounded-md object-cover">
+
+                    <?php if (!empty($date_tirage)) : ?>
+
+                        <p class="absolute top-4 left-4 bg-purple-dark text-orange-light font-semibold px-4 py-2 rounded-full text-xl">
+                            <?php echo esc_html($date_tirage); ?>
+                        </p>
+
+                    <?php endif; ?>
 
                 <?php endif; ?>
 

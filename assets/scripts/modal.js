@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const cartePoste = carte.querySelector('.carte-poste');
     const carteDesc = carte.querySelector('.carte-description');
     let lastFocused = null;
+    let scrollPosition = 0;
 
     const ouvrirCarte = (index) => {
         const data = document.querySelector(`[data-member-content="${index}"]`);
@@ -25,19 +26,28 @@ document.addEventListener('DOMContentLoaded', () => {
             if (carteContent) carteContent.classList.add('scale-100');
         });
 
-        document.body.style.overflow = 'hidden';
         if (carteContent) carteContent.querySelector('[data-carte-close]').focus();
+
+        scrollPosition = window.scrollY;
+
+        document.body.classList.add('fixed', 'w-full', 'overflow-hidden');
+        document.body.style.top = `-${scrollPosition}px`;
     };
 
     const fermerCarte = () => {
         carte.classList.remove('opacity-100');
         carte.classList.add('opacity-0');
+
         if (carteContent) {
             carteContent.classList.remove('scale-100');
             carteContent.classList.add('scale-95');
         }
 
-        document.body.style.overflow = '';
+        document.body.classList.remove('fixed', 'w-full', 'overflow-hidden');
+        document.body.style.top = '';
+
+        window.scrollTo(0, scrollPosition);
+
         if (lastFocused) lastFocused.focus();
 
         setTimeout(() => {
