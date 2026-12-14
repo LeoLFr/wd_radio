@@ -432,3 +432,5 @@ function radio_register_categories_actualites() {
 }
 
 add_action('init', 'radio_register_categories_actualites');
+
+require get_template_directory() . '/radio-titre.php';
