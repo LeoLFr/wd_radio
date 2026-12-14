@@ -39,6 +39,7 @@
     --text-6xl--line-height: 1;
     --text-8xl: 6rem;
     --text-8xl--line-height: 1;
+    --font-weight-medium: 500;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
     --tracking-tight: -0.025em;
@@ -239,14 +240,23 @@
   .top-1\/2 {
     top: calc(1 / 2 * 100%);
   }
+  .top-4 {
+    top: calc(var(--spacing) * 4);
+  }
   .top-full {
     top: 100%;
+  }
+  .-right-4 {
+    right: calc(var(--spacing) * -4);
   }
   .right-0 {
     right: 0px;
   }
   .right-6 {
     right: calc(var(--spacing) * 6);
+  }
+  .-bottom-4 {
+    bottom: calc(var(--spacing) * -4);
   }
   .bottom-0 {
     bottom: 0px;
@@ -259,6 +269,9 @@
   }
   .left-1\/2 {
     left: calc(1 / 2 * 100%);
+  }
+  .left-4 {
+    left: calc(var(--spacing) * 4);
   }
   .left-\[-100vw\] {
     left: -100vw;
@@ -589,6 +602,9 @@
   }
   .w-8 {
     width: calc(var(--spacing) * 8);
+  }
+  .w-9 {
+    width: calc(var(--spacing) * 9);
   }
   .w-10 {
     width: calc(var(--spacing) * 10);
@@ -1010,6 +1026,9 @@
   .bg-purple {
     background-color: var(--Purple);
   }
+  .bg-purple-dark {
+    background-color: var(--PurpleDark);
+  }
   .bg-red-500 {
     background-color: var(--color-red-500);
   }
@@ -1246,6 +1265,10 @@
     --tw-font-weight: var(--font-weight-bold);
     font-weight: var(--font-weight-bold);
   }
+  .font-medium {
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+  }
   .font-semibold {
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
@@ -1288,6 +1311,9 @@
   }
   .text-orange-flash {
     color: var(--OrangeFlash);
+  }
+  .text-orange-light {
+    color: var(--OrangeLight);
   }
   .text-white {
     color: var(--color-white);
