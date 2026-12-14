@@ -8,6 +8,7 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-red-500: oklch(63.7% 0.237 25.331);
     --color-neutral-400: oklch(70.8% 0 none);
     --color-neutral-600: oklch(43.9% 0 none);
     --color-black: #000;
@@ -379,6 +380,9 @@
   .mt-\[15vh\] {
     margin-top: 15vh;
   }
+  .mt-auto {
+    margin-top: auto;
+  }
   .mb-0\.5 {
     margin-bottom: calc(var(--spacing) * 0.5);
   }
@@ -475,6 +479,12 @@
   .h-32 {
     height: calc(var(--spacing) * 32);
   }
+  .h-35 {
+    height: calc(var(--spacing) * 35);
+  }
+  .h-45 {
+    height: calc(var(--spacing) * 45);
+  }
   .h-48 {
     height: calc(var(--spacing) * 48);
   }
@@ -489,6 +499,9 @@
   }
   .h-60 {
     height: calc(var(--spacing) * 60);
+  }
+  .h-63 {
+    height: calc(var(--spacing) * 63);
   }
   .h-80 {
     height: calc(var(--spacing) * 80);
@@ -562,6 +575,9 @@
   .w-2 {
     width: calc(var(--spacing) * 2);
   }
+  .w-2\/3 {
+    width: calc(2 / 3 * 100%);
+  }
   .w-3 {
     width: calc(var(--spacing) * 3);
   }
@@ -588,6 +604,9 @@
   }
   .w-32 {
     width: calc(var(--spacing) * 32);
+  }
+  .w-45 {
+    width: calc(var(--spacing) * 45);
   }
   .w-70 {
     width: calc(var(--spacing) * 70);
@@ -715,6 +734,9 @@
   .items-center {
     align-items: center;
   }
+  .items-end {
+    align-items: flex-end;
+  }
   .items-start {
     align-items: flex-start;
   }
@@ -729,6 +751,9 @@
   }
   .justify-end-safe {
     justify-content: safe flex-end;
+  }
+  .justify-start {
+    justify-content: flex-start;
   }
   .justify-items-end {
     justify-items: end;
@@ -768,6 +793,9 @@
   }
   .gap-12 {
     gap: calc(var(--spacing) * 12);
+  }
+  .gap-25 {
+    gap: calc(var(--spacing) * 25);
   }
   :where(.space-y-4 > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -865,6 +893,10 @@
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 1px;
   }
+  .border-b-2 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 2px;
+  }
   .border-b-4 {
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 4px;
@@ -875,6 +907,9 @@
   }
   .border-\(--slot-color\) {
     border-color: var(--slot-color);
+  }
+  .border-beige {
+    border-color: var(--Beige);
   }
   .border-current {
     border-color: currentcolor;
@@ -972,6 +1007,9 @@
   .bg-purple {
     background-color: var(--Purple);
   }
+  .bg-red-500 {
+    background-color: var(--color-red-500);
+  }
   .bg-gradient-to-t {
     --tw-gradient-position: to top in oklab;
     background-image: linear-gradient(var(--tw-gradient-stops));
@@ -1032,6 +1070,9 @@
   .p-8 {
     padding: calc(var(--spacing) * 8);
   }
+  .p-15 {
+    padding: calc(var(--spacing) * 15);
+  }
   .px-1 {
     padding-inline: var(--spacing);
   }
@@ -1074,6 +1115,9 @@
   .py-12 {
     padding-block: calc(var(--spacing) * 12);
   }
+  .py-15 {
+    padding-block: calc(var(--spacing) * 15);
+  }
   .py-20 {
     padding-block: calc(var(--spacing) * 20);
   }
@@ -1107,6 +1151,9 @@
   .pb-5 {
     padding-bottom: calc(var(--spacing) * 5);
   }
+  .pb-7 {
+    padding-bottom: calc(var(--spacing) * 7);
+  }
   .pb-12 {
     padding-bottom: calc(var(--spacing) * 12);
   }
@@ -1121,6 +1168,9 @@
   }
   .text-left {
     text-align: left;
+  }
+  .text-right {
+    text-align: right;
   }
   .font-sans {
     font-family: var(--font-sans);
@@ -1550,6 +1600,14 @@
         background-color: color-mix(in oklab, var(--Beige) 20%, transparent);
       }
     }
+    .hover\:bg-beige\/70:hover {
+      background-color: var(--Beige);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-beige\/70:hover {
+        background-color: color-mix(in oklab, var(--Beige) 70%, transparent);
+      }
+    }
     .hover\:bg-dark:hover {
       background-color: var(--Dark);
     }
@@ -1639,6 +1697,9 @@
   }
   .aria-selected\:bg-beige[aria-selected="true"] {
     background-color: var(--Beige);
+  }
+  .aria-selected\:bg-dark[aria-selected="true"] {
+    background-color: var(--Dark);
   }
   .aria-selected\:bg-purple[aria-selected="true"] {
     background-color: var(--Purple);
@@ -1813,6 +1874,9 @@
     }
   }
   @media (width >= 40rem) {
+    .sm\:w-80 {
+      width: calc(var(--spacing) * 80);
+    }
     .sm\:w-auto {
       width: auto;
     }
