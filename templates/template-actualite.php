@@ -186,10 +186,14 @@ foreach ($query->posts as $actu) {
                     data-categories="<?php echo esc_attr($actu_slugs); ?>"
                     style="--cat-color: <?php echo esc_attr($cat_color); ?>"
 <<<<<<< HEAD
+<<<<<<< HEAD
                     class="relative bg-(--cat-color) duration-300 transition-all text-beige hover:text-dark hover:bg-beige hover:cursor-pointer group hover:shadow-sm rounded-md">
 =======
                     class="relative bg-(--cat-color) actu-card duration-300 transition-all text-beige hover:text-dark hover:bg-beige hover:cursor-pointer group hover:shadow-sm rounded-md">
 >>>>>>> 56fcac3c370f672b512017555b4265bd85c6640b
+=======
+                    class="relative bg-(--cat-color) card-reveal duration-300 transition-all text-beige hover:text-dark hover:bg-beige hover:cursor-pointer group hover:shadow-sm rounded-md">
+>>>>>>> f6e93f27cf4a5d2c1fcdb4f42e703982c805ad54
 
                     <a href="<?php the_permalink(); ?>" class="absolute inset-0 z-10" aria-label="<?php echo esc_attr(get_the_title()); ?>"></a>
 

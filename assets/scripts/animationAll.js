@@ -58,24 +58,36 @@ gsap.registerPlugin(ScrollTrigger);
 });
 
 
+function initCardReveal() {
 
-gsap.registerPlugin(ScrollTrigger);
+    gsap.registerPlugin(ScrollTrigger);
 
-const cards = gsap.utils.toArray('.actu-card');
+    const cards = gsap.utils.toArray('.card-reveal');
 
-ScrollTrigger.batch(cards, {
-    start: 'top 88%',
+    if (!cards.length) return;
 
-    onEnter: (elements) => {
-        gsap.to(elements, {
-            opacity: 1,
-            y: 0,
-            duration: 0.4,
-            stagger: 0.10,
-            ease: 'back.out(0.8)',
-            overwrite: true
-        });
-    },
+    ScrollTrigger.batch(cards, {
+        start: 'top 88%',
 
-    once: true
-});
+        onEnter: (elements) => {
+            gsap.to(elements, {
+                opacity: 1,
+                y: 0,
+                duration: 0.4,
+                stagger: 0.10,
+                ease: 'back.out(0.8)',
+                overwrite: true
+            });
+        },
+
+        once: true
+    });
+
+    ScrollTrigger.refresh();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCardReveal);
+} else {
+    initCardReveal();
+}

@@ -208,10 +208,14 @@ get_header();
 
                 ?>
 
+<<<<<<< HEAD
                 <article
                     data-categorie="<?php echo esc_attr(is_array($vitrine_liste) ? implode(',', $vitrine_liste) : $vitrine_liste); ?>"
                     style="--cat-color: <?php echo esc_attr($cat_color); ?>"
                     class="relative hover:bg-(--cat-color) duration-300 transition-all hover:text-white hover:cursor-pointer group rounded-md">
+=======
+                    <article data-categorie="<?php echo esc_attr(is_array($vitrine_liste) ? implode(',', $vitrine_liste) : $vitrine_liste); ?>" style="--cat-color: <?php echo esc_attr($cat_color); ?>" class="relative text-beige bg-(--cat-color) sm:bg-transparent sm:text-dark sm:hover:bg-(--cat-color) duration-300 transition-all sm:hover:text-beige hover:cursor-pointer group rounded-md">
+>>>>>>> f6e93f27cf4a5d2c1fcdb4f42e703982c805ad54
 
                     <a href="<?php the_permalink(); ?>" class="absolute inset-0 z-10" aria-label="<?php echo esc_attr(get_the_title()); ?>"></a>
 
@@ -219,7 +223,11 @@ get_header();
                     <div class="w-full h-60 relative overflow-hidden">
                         <?php the_post_thumbnail('large'); ?>
 
+<<<<<<< HEAD
                         <div class="absolute bg-beige bottom-0 left-0 px-4 py-1 rounded-tr-md group-hover:bg-(--cat-color) duration-300 transition-all
+=======
+                            <div class="absolute bg-(--cat-color) text-beige sm:text-dark sm:bg-beige bottom-0 left-0 px-4 py-1 rounded-tr-md group-hover:bg-(--cat-color) duration-300 transition-all
+>>>>>>> f6e93f27cf4a5d2c1fcdb4f42e703982c805ad54
 
                                 after:content-['']
                                 after:absolute

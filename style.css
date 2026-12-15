@@ -1848,6 +1848,9 @@
     .sm\:gap-14 {
       gap: calc(var(--spacing) * 14);
     }
+    .sm\:bg-beige {
+      background-color: var(--Beige);
+    }
     .sm\:bg-transparent {
       background-color: transparent;
     }
@@ -1862,6 +1865,9 @@
       color: var(--Dark);
     }
     @media (hover: hover) {
+      .sm\:hover\:bg-\(--cat-color\):hover {
+        background-color: var(--cat-color);
+      }
       .sm\:hover\:bg-\(--slot-color\):hover {
         background-color: var(--slot-color);
       }
@@ -2292,7 +2298,7 @@ html {
   max-height: 100dvh;
   overscroll-behavior: contain;
 }
-.actu-card {
+.card-reveal {
   opacity: 0;
   transform: translateY(20px);
 }
