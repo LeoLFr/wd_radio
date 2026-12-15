@@ -569,9 +569,6 @@
   .w-1\/2 {
     width: calc(1 / 2 * 100%);
   }
-  .w-1\/3 {
-    width: calc(1 / 3 * 100%);
-  }
   .w-2 {
     width: calc(var(--spacing) * 2);
   }
@@ -707,9 +704,6 @@
   .grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }
-  .grid-cols-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
   .grid-cols-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -800,6 +794,9 @@
   }
   .overflow-x-auto {
     overflow-x: auto;
+  }
+  .overflow-x-clip {
+    overflow-x: clip;
   }
   .overflow-y-auto {
     overflow-y: auto;
@@ -1556,9 +1553,6 @@
     .hover\:border-black:hover {
       border-color: var(--color-black);
     }
-    .hover\:bg-\(--cat-color\):hover {
-      background-color: var(--cat-color);
-    }
     .hover\:bg-\(--color-orange-flash\):hover {
       background-color: var(--color-orange-flash);
     }
@@ -1931,6 +1925,9 @@
     .md\:w-1\/2 {
       width: calc(1 / 2 * 100%);
     }
+    .md\:w-1\/3 {
+      width: calc(1 / 3 * 100%);
+    }
     .md\:w-26 {
       width: calc(var(--spacing) * 26);
     }
@@ -1945,6 +1942,9 @@
     }
     .md\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .md\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .md\:flex-row {
       flex-direction: row;
@@ -2054,6 +2054,12 @@
     }
     .lg\:max-h-\[50vh\] {
       max-height: 50vh;
+    }
+    .lg\:w-1\/2 {
+      width: calc(1 / 2 * 100%);
+    }
+    .lg\:w-1\/3 {
+      width: calc(1 / 3 * 100%);
     }
     .lg\:w-2\/3 {
       width: calc(2 / 3 * 100%);
