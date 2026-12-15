@@ -2281,6 +2281,10 @@ html {
   max-height: 100dvh;
   overscroll-behavior: contain;
 }
+.actu-card {
+  opacity: 0;
+  transform: translateY(20px);
+}
 @property --tw-translate-x {
   syntax: "*";
   inherits: false;

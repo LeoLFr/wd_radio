@@ -188,8 +188,7 @@ foreach ($query->posts as $actu) {
                 <article
                     data-categories="<?php echo esc_attr($actu_slugs); ?>"
                     style="--cat-color: <?php echo esc_attr($cat_color); ?>"
-                    class="relative bg-(--cat-color) duration-300 transition-all text-beige hover:text-dark hover:bg-beige hover:cursor-pointer group hover:shadow-sm rounded-md"
-                >
+                    class="relative bg-(--cat-color) actu-card duration-300 transition-all text-beige hover:text-dark hover:bg-beige hover:cursor-pointer group hover:shadow-sm rounded-md">
 
                     <a href="<?php the_permalink(); ?>" class="absolute inset-0 z-10" aria-label="<?php echo esc_attr(get_the_title()); ?>"></a>
 
