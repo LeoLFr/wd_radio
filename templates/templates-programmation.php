@@ -113,6 +113,7 @@ if ($query->have_posts()) {
     wp_reset_postdata();
 }
 
+$jour_actuel = $jours[(int) wp_date("N") - 1];
 foreach ($programme as $jour => $liste) {
     usort($programme[$jour], function ($a, $b) {
         return strcmp($a["debut"], $b["debut"]);
@@ -125,30 +126,78 @@ foreach ($programme as $jour => $liste) {
 
     <div class="h-[15vh] bg-beige"></div>
 
+    <!-- Fil d'Ariane -->
+    <div class="flex gap-2 mb-5 font-semibold items-center container">
+        <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark px-2 py-1 transition-colors duration-300 hover:text-white">
+            <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+            Accueil
+        </a>
+        <span>></span>
+        <span class="text-dark font-semibold relative">Programmation</span>
+    </div>
+
     <div class="container pb-15">
 
         <h2 class="text-3xl md:text-4xl mb-6 md:mb-10 font-semibold">
             Programmation
         </h2>
 
-        <!-- Fil d'Ariane -->
-        <div class="flex gap-2 mb-5 font-semibold items-center">
-            <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark px-2 py-1 transition-colors duration-300 hover:text-white">
-                <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
-                Accueil
-            </a>
-            <span>></span>
-            <span class="text-dark font-semibold relative">Programmation</span>
-        </div>
 
         <div class="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+
+            <!-- Menu qui déroule -->
+            <div id="filtre" class="relative w-full md:hidden">
+
+                <button
+                    type="button"
+                    id="filtre-bouton"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-controls="filtre-liste"
+                    class="flex w-full cursor-pointer items-center justify-between gap-4 rounded-md border-2 border-dark bg-beige px-4 py-3 text-left font-semibold text-dark transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple">
+
+                    <span class="flex min-w-0 items-baseline gap-2">
+                        <span class="flex items-baseline gap-2">
+                            <span class="text-sm uppercase opacity-60">Jour</span>
+                            <span>|</span>
+                        </span>
+                        <span id="filtre-valeur" class="truncate"><?php echo esc_html($jour_actuel); ?></span>
+                    </span>
+
+                    <svg id="filtre-fleche" viewBox="0 0 24 24" class="size-5 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 9l6 6 6-6" />
+                    </svg>
+                </button>
+
+                <ul
+                    id="filtre-liste"
+                    role="listbox"
+                    hidden
+                    class="mt-3 rounded-md border-2 border-dark bg-beige p-1">
+
+                    <?php foreach ($programme as $jour => $liste) : ?>
+                        <li role="presentation">
+                            <button
+                                type="button"
+                                role="option"
+                                data-valeur="<?php echo esc_attr($jour); ?>"
+                                data-nom="<?php echo esc_attr($jour); ?>"
+                                aria-selected="<?php echo $jour === $jour_actuel ? 'true' : 'false'; ?>"
+                                class="flex w-full cursor-pointer items-center justify-between gap-3 rounded-sm px-3 py-3 text-left font-semibold transition-colors duration-200 hover:bg-dark/10 aria-selected:bg-purple aria-selected:text-beige">
+                                <span><?php echo esc_html($jour); ?></span>
+                                <span class="text-sm opacity-60"><?php echo count($liste); ?></span>
+                            </button>
+                        </li>
+                    <?php endforeach; ?>
+
+                </ul>
+
+            </div>
 
             <div
                 id="onglets-jours"
                 role="tablist"
-                class="relative flex w-full gap-1 overflow-x-auto rounded-md bg-dark p-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:gap-2 xl:w-fit">
-
-                <?php $premier = true; ?>
+                class="relative hidden w-full gap-1 overflow-x-auto rounded-md bg-dark p-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex md:gap-2 xl:w-fit">
 
                 <?php foreach ($programme as $jour => $liste) : ?>
 
@@ -156,13 +205,10 @@ foreach ($programme as $jour => $liste) {
                         type="button"
                         role="tab"
                         data-jour-bouton="<?php echo esc_attr($jour); ?>"
-                        aria-selected="<?php echo $premier ? 'true' : 'false'; ?>"
+                        aria-selected="<?php echo $jour === $jour_actuel ? 'true' : 'false'; ?>"
                         class="shrink-0 cursor-pointer rounded-md px-3 py-2 text-center text-beige transition-all duration-300 hover:bg-beige/20 aria-selected:bg-beige aria-selected:text-dark md:flex-1 md:px-4 xl:flex-none">
-
                         <?php echo esc_html($jour); ?>
                     </button>
-
-                    <?php $premier = false; ?>
 
                 <?php endforeach; ?>
 
@@ -175,14 +221,13 @@ foreach ($programme as $jour => $liste) {
             </a>
         </div>
 
-        <?php $premier = true; ?>
+
 
         <?php foreach ($programme as $jour => $liste) : ?>
 
             <div
-                role="tabpanel"
                 data-jour-panneau="<?php echo esc_attr($jour); ?>"
-                <?php echo $premier ? '' : 'hidden'; ?>>
+                <?php echo $jour === $jour_actuel ? '' : 'hidden'; ?>>
 
                 <?php if (empty($liste)) : ?>
 
@@ -273,7 +318,7 @@ foreach ($programme as $jour => $liste) {
 
             </div>
 
-            <?php $premier = false; ?>
+
 
         <?php endforeach; ?>
 
@@ -360,41 +405,104 @@ foreach ($programme as $jour => $liste) {
 <script>
     (function() {
 
-        const liste = document.getElementById("onglets-jours");
+        const boite = document.getElementById("filtre");
+        const bouton = document.getElementById("filtre-bouton");
+        const valeur = document.getElementById("filtre-valeur");
+        const fleche = document.getElementById("filtre-fleche");
+        const liste = document.getElementById("filtre-liste");
+        const options = document.querySelectorAll("#filtre-liste [data-valeur]");
+
+        const onglets = document.getElementById("onglets-jours");
         const boutons = document.querySelectorAll("[data-jour-bouton]");
         const panneaux = document.querySelectorAll("[data-jour-panneau]");
 
-        function centrerOnglet(bouton, animer) {
-            const gauche = bouton.offsetLeft - (liste.clientWidth - bouton.offsetWidth) / 2;
-            liste.scrollTo({
+        // ---------- Menu déroulant ----------
+
+        function ouvrir() {
+            liste.hidden = false;
+            bouton.setAttribute("aria-expanded", "true");
+            fleche.classList.add("rotate-180");
+        }
+
+        function fermer() {
+            liste.hidden = true;
+            bouton.setAttribute("aria-expanded", "false");
+            fleche.classList.remove("rotate-180");
+        }
+
+        bouton.addEventListener("click", function() {
+            liste.hidden ? ouvrir() : fermer();
+        });
+
+        document.addEventListener("click", function(e) {
+            if (!boite.contains(e.target)) {
+                fermer();
+            }
+        });
+
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape") {
+                fermer();
+                bouton.focus();
+            }
+        });
+
+
+        function centrerOnglet(el, animer) {
+            // L'écran peut être trop petit pour afficher les onglets (display: none)
+            if (!el.offsetWidth) return;
+
+            const gauche = el.offsetLeft - (onglets.clientWidth - el.offsetWidth) / 2;
+            onglets.scrollTo({
                 left: gauche,
                 behavior: animer ? "smooth" : "auto"
             });
         }
 
+
         function afficherJour(nom, animer) {
-            boutons.forEach(function(bouton) {
-                const actif = bouton.dataset.jourBouton === nom;
-                bouton.setAttribute("aria-selected", actif ? "true" : "false");
+
+            boutons.forEach(function(b) {
+                const actif = b.dataset.jourBouton === nom;
+                b.setAttribute("aria-selected", actif ? "true" : "false");
 
                 if (actif) {
-                    centrerOnglet(bouton, animer);
+                    centrerOnglet(b, animer);
                 }
             });
 
-            panneaux.forEach(function(panneau) {
-                panneau.hidden = panneau.dataset.jourPanneau !== nom;
+            options.forEach(function(o) {
+                const actif = o.dataset.valeur === nom;
+                o.setAttribute("aria-selected", actif ? "true" : "false");
+
+                if (actif) {
+                    valeur.textContent = o.dataset.nom;
+                }
+            });
+
+            panneaux.forEach(function(p) {
+                p.hidden = p.dataset.jourPanneau !== nom;
             });
         }
 
-        boutons.forEach(function(bouton) {
-            bouton.addEventListener("click", function() {
-                afficherJour(bouton.dataset.jourBouton, true);
+        boutons.forEach(function(b) {
+            b.addEventListener("click", function() {
+                afficherJour(b.dataset.jourBouton, true);
             });
         });
 
-        const jours = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
-        afficherJour(jours[new Date().getDay()], false);
+        options.forEach(function(o) {
+            o.addEventListener("click", function() {
+                afficherJour(o.dataset.valeur, false);
+                fermer();
+            });
+        });
+
+        const initial = document.querySelector("#filtre-liste [aria-selected='true']");
+        if (initial) {
+            afficherJour(initial.dataset.valeur, false);
+        }
+
     })();
 </script>
 

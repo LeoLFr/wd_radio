@@ -1553,6 +1553,9 @@
     .hover\:border-black:hover {
       border-color: var(--color-black);
     }
+    .hover\:bg-\(--cat-color\):hover {
+      background-color: var(--cat-color);
+    }
     .hover\:bg-\(--color-orange-flash\):hover {
       background-color: var(--color-orange-flash);
     }
