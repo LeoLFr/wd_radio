@@ -126,25 +126,26 @@ foreach ($programme as $jour => $liste) {
 
     <div class="h-[15vh] bg-beige"></div>
 
+    <!-- Fil d'Ariane -->
+    <div class="flex gap-2 mb-5 font-semibold items-center container">
+        <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark px-2 py-1 transition-colors duration-300 hover:text-white">
+            <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+            Accueil
+        </a>
+        <span>></span>
+        <span class="text-dark font-semibold relative">Programmation</span>
+    </div>
+
     <div class="container pb-15">
 
         <h2 class="text-3xl md:text-4xl mb-6 md:mb-10 font-semibold">
             Programmation
         </h2>
 
-        <!-- Fil d'Ariane -->
-        <div class="flex gap-2 mb-5 font-semibold items-center">
-            <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark px-2 py-1 transition-colors duration-300 hover:text-white">
-                <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
-                Accueil
-            </a>
-            <span>></span>
-            <span class="text-dark font-semibold relative">Programmation</span>
-        </div>
 
         <div class="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
 
-            <!-- Menu déroulant : mobile seulement -->
+            <!-- Menu qui déroule -->
             <div id="filtre" class="relative w-full md:hidden">
 
                 <button
@@ -172,7 +173,7 @@ foreach ($programme as $jour => $liste) {
                     id="filtre-liste"
                     role="listbox"
                     hidden
-                    class="absolute left-0 right-0 top-full z-30 mt-3 max-h-72 overflow-y-auto rounded-md border-2 border-dark bg-beige p-1">
+                    class="mt-3 rounded-md border-2 border-dark bg-beige p-1">
 
                     <?php foreach ($programme as $jour => $liste) : ?>
                         <li role="presentation">
@@ -446,7 +447,6 @@ foreach ($programme as $jour => $liste) {
             }
         });
 
-        // ---------- Onglets ----------
 
         function centrerOnglet(el, animer) {
             // L'écran peut être trop petit pour afficher les onglets (display: none)
@@ -459,7 +459,6 @@ foreach ($programme as $jour => $liste) {
             });
         }
 
-        // ---------- Affichage commun ----------
 
         function afficherJour(nom, animer) {
 
@@ -499,7 +498,6 @@ foreach ($programme as $jour => $liste) {
             });
         });
 
-        // État initial (le jour actuel, déjà rendu côté PHP)
         const initial = document.querySelector("#filtre-liste [aria-selected='true']");
         if (initial) {
             afficherJour(initial.dataset.valeur, false);
