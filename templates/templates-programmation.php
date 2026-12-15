@@ -405,15 +405,17 @@ foreach ($programme as $jour => $liste) {
     (function() {
 
         const boite = document.getElementById("filtre");
-
-        if (!boite) return;
-
         const bouton = document.getElementById("filtre-bouton");
         const valeur = document.getElementById("filtre-valeur");
         const fleche = document.getElementById("filtre-fleche");
         const liste = document.getElementById("filtre-liste");
-        const options = liste.querySelectorAll("[data-valeur]");
+        const options = document.querySelectorAll("#filtre-liste [data-valeur]");
+
+        const onglets = document.getElementById("onglets-jours");
+        const boutons = document.querySelectorAll("[data-jour-bouton]");
         const panneaux = document.querySelectorAll("[data-jour-panneau]");
+
+        // ---------- Menu déroulant ----------
 
         function ouvrir() {
             liste.hidden = false;
@@ -428,11 +430,7 @@ foreach ($programme as $jour => $liste) {
         }
 
         bouton.addEventListener("click", function() {
-            if (liste.hidden) {
-                ouvrir();
-            } else {
-                fermer();
-            }
+            liste.hidden ? ouvrir() : fermer();
         });
 
         document.addEventListener("click", function(e) {
@@ -448,24 +446,64 @@ foreach ($programme as $jour => $liste) {
             }
         });
 
-        function afficherJour(nom) {
-            panneaux.forEach(function(panneau) {
-                panneau.hidden = panneau.dataset.jourPanneau !== nom;
+        // ---------- Onglets ----------
+
+        function centrerOnglet(el, animer) {
+            // L'écran peut être trop petit pour afficher les onglets (display: none)
+            if (!el.offsetWidth) return;
+
+            const gauche = el.offsetLeft - (onglets.clientWidth - el.offsetWidth) / 2;
+            onglets.scrollTo({
+                left: gauche,
+                behavior: animer ? "smooth" : "auto"
             });
         }
 
-        options.forEach(function(option) {
-            option.addEventListener("click", function() {
+        // ---------- Affichage commun ----------
 
-                options.forEach(function(o) {
-                    o.setAttribute("aria-selected", o === option ? "true" : "false");
-                });
+        function afficherJour(nom, animer) {
 
-                valeur.textContent = option.dataset.nom;
-                afficherJour(option.dataset.valeur);
+            boutons.forEach(function(b) {
+                const actif = b.dataset.jourBouton === nom;
+                b.setAttribute("aria-selected", actif ? "true" : "false");
+
+                if (actif) {
+                    centrerOnglet(b, animer);
+                }
+            });
+
+            options.forEach(function(o) {
+                const actif = o.dataset.valeur === nom;
+                o.setAttribute("aria-selected", actif ? "true" : "false");
+
+                if (actif) {
+                    valeur.textContent = o.dataset.nom;
+                }
+            });
+
+            panneaux.forEach(function(p) {
+                p.hidden = p.dataset.jourPanneau !== nom;
+            });
+        }
+
+        boutons.forEach(function(b) {
+            b.addEventListener("click", function() {
+                afficherJour(b.dataset.jourBouton, true);
+            });
+        });
+
+        options.forEach(function(o) {
+            o.addEventListener("click", function() {
+                afficherJour(o.dataset.valeur, false);
                 fermer();
             });
         });
+
+        // État initial (le jour actuel, déjà rendu côté PHP)
+        const initial = document.querySelector("#filtre-liste [aria-selected='true']");
+        if (initial) {
+            afficherJour(initial.dataset.valeur, false);
+        }
 
     })();
 </script>
