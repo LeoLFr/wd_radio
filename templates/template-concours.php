@@ -42,7 +42,7 @@ $img_concours = $concours["img-concours"] ?? "";
 
                     <div class="relative py-6 pr-6 lg:pr-12">
 
-                        <h1 class="text-xl sm:text-3xl lg:text-5xl font-semibold uppercase">
+                        <h1 class="text-4xl lg:text-5xl font-semibold uppercase">
                             <?php the_title(); ?>
                         </h1>
 
@@ -59,33 +59,32 @@ $img_concours = $concours["img-concours"] ?? "";
 
         <div class="container pb-12">
 
-            <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm px-2 py-1 mb-10 text-xl font-semibold text-dark transition-colors duration-300 hover:text-white"><span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>Retour à l'accueil</a>
+            <div class="flex gap-2 pt-2 lg:pt-0 mb-5 font-semibold items-center">
+
+                <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark px-2 py-1 transition-colors duration-300 hover:text-white">
+
+                    <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+                    Accueil
+                </a>
+
+                <span>></span>
+
+                <span class="text-dark font-semibold relative">Radio Bingo</span>
+
+            </div>
 
         </div>
 
-        <div class="container grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <div class="container grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
             <div class="flex flex-col gap-5">
 
-
+                <span class="text-sm font-bold uppercase tracking-[0.2em] text-orange-flash">
+                    Nouveau concours
+                </span>
                 <h2 class="font-semibold text-3xl md:text-4xl lg:text-5xl uppercase">
                     <?php echo esc_html($title_concours); ?>
                 </h2>
-
-                <?php if (!empty($date_concours)) : ?>
-
-                    <div class="flex items-center gap-3 mt-2">
-
-                        <span class="w-1 h-8 bg-orange-flash rounded-full"></span>
-
-                        <p class="font-semibold text-lg">
-                            <span>Le concours prend fin le</span>
-                            <?php echo esc_html($date_concours); ?>
-                        </p>
-
-                    </div>
-
-                <?php endif; ?>
 
                 <?php if (!empty($description_concours)) : ?>
 
@@ -166,14 +165,21 @@ $img_concours = $concours["img-concours"] ?? "";
 
             </div>
 
-            <div>
+            <div class="relative">
 
                 <?php if (!empty($img_concours)) : ?>
 
-                    <img
-                        src="<?php echo esc_url($img_concours["url"] ?? $img_concours); ?>"
-                        alt=""
-                        class="w-full h-[300px] md:h-[400px] lg:h-[450px] rounded-md object-cover">
+                    <div class="absolute -bottom-4 -right-4 w-full h-full bg-orange-flash rounded-md"></div>
+
+                    <img src="<?php echo esc_url($img_concours["url"] ?? $img_concours); ?>" alt="" class="relative w-full h-[300px] md:h-[400px] lg:h-[450px] rounded-md object-cover">
+
+                    <?php if (!empty($date_concours)) : ?>
+
+                        <p class="absolute top-4 left-4 bg-purple-dark text-orange-light font-semibold px-4 py-2 rounded-full text-xl"><span>Le concours prend fin le</span>
+                            <?php echo esc_html($date_concours); ?>
+                        </p>
+
+                    <?php endif; ?>
 
                 <?php endif; ?>
 
