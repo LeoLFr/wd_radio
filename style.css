@@ -2281,7 +2281,7 @@ html {
   max-height: 100dvh;
   overscroll-behavior: contain;
 }
-.actu-card {
+.card-reveal {
   opacity: 0;
   transform: translateY(20px);
 }
