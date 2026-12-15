@@ -15,12 +15,12 @@ $images = [
 
 <section class="relative w-full h-[92vh] overflow-hidden">
 
-    <div class="absolute inset-0 overflow-hidden h-screen w-full z-0">
+    <div class="absolute overflow-hidden h-screen w-full z-0">
 
         <?php foreach ($images as $image): ?>
             <?php if ($image): ?>
 
-                <div class="slide-JS absolute inset-0">
+                <div class="slide-JS absolute">
                     <img src="<?php echo esc_url($image['url']); ?>" alt="<?php echo esc_attr($image['alt']); ?>" class="w-full h-screen object-cover">
                 </div>
 
@@ -29,8 +29,8 @@ $images = [
 
     </div>
 
-    <div class="absolute inset-0 z-20 bg-gradient-to-t from-(--color-purple-dark)/20 to-white/0 pointer-events-none"></div>
-    <div class="absolute inset-0 z-10 bg-black/50 pointer-events-none"></div>
+    <div class="absolute z-20 bg-gradient-to-t from-(--color-purple-dark)/20 to-white/0 pointer-events-none"></div>
+    <div class="absolute z-10 bg-black/50 pointer-events-none"></div>
 
     <div class="relative z-20 h-[92vh] flex flex-col justify-between container  text-shadow-lg">
 
@@ -114,17 +114,25 @@ $title_utilitaires = $utilitaires["title-utilitaires"] ?? "";
 
 </article>
 
-<section class="bg-(--color-purple) text-white">
+<section class="bg-(--color-purple) text-white overflow-hidden">
     <div class="container py-20 relative">
-        <h3 class="text-3xl font-semibold"><?php echo esc_html($title_frequences); ?></h3>
-        <p class="text-center text-3xl font-bold py-40 mb-5"><?php echo esc_html($num_frequences); ?></p>
 
-        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 0 border-5 border-orange-light rounded-full w-100 h-100 border-wiggle"></div>
-        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 0 border-5 border-orange-flash rounded-full w-105 h-105 border-wiggle""></div>
-        <div class=" absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 0 border-5 border-purple-dark/70 rounded-full w-110 h-110 border-wiggle""></div>
-        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 0 border-5 border-purple-dark rounded-full w-115 h-115 border-wiggle""></div>
+        <h3 class="text-3xl font-semibold">
+            <?php echo esc_html($title_frequences); ?>
+        </h3>
 
-        </div>
+        <p class="text-center text-3xl font-bold py-40 mb-5">
+            <?php echo esc_html($num_frequences); ?>
+        </p>
+
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 border-5 border-orange-light rounded-full w-100 h-100 border-wiggle"></div>
+
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 border-5 border-orange-flash rounded-full w-105 h-105 border-wiggle"></div>
+
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 border-5 border-purple-dark/70 rounded-full w-110 h-110 border-wiggle"></div>
+
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 border-5 border-purple-dark rounded-full w-115 h-115 border-wiggle"></div>
+
     </div>
 </section>
 
