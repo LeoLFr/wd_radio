@@ -60,7 +60,7 @@ foreach ($categories_menu as $categorie) {
 
     <header class="fixed z-99 top-0 w-full">
 
-        <div class="header-barre-JS relative z-10 flex sm:justify-between justify-end-safe md:py-0 py-2 container bg-beige items-center overflow-hidden">
+        <div class="header-barre-JS relative z-10 flex justify-between md:py-0 py-2 container bg-beige items-center overflow-hidden">
 
             <div class="flex items-center">
                 <div class="md:h-18 md:w-26 h-12 w-18 object-cover flex items-center rounded-lg px-1 py-3 cursor-pointer">
@@ -76,14 +76,28 @@ foreach ($categories_menu as $categorie) {
                     <?php get_search_form(); ?>
                 </div>
 
-                <div class="bg-dark px-1 py-3 flex rounded-lg h-12 items-center gap-5 cursor-pointer menu-JS hover:outline-purple hover:outline-1">
+                <div class="bg-dark px-1 py-3 md:flex rounded-lg h-12 items-center gap-5 cursor-pointer menu-JS hover:outline-purple hover:outline-1 hidden">
 
                     <div class="ml-3 font-semibold menu-label text-beige">Menu</div>
+
                     <div class="flex gap-0.5 bg-beige rounded-md h-10 w-10 items-center justify-center">
                         <span class="bg-dark h-4 w-0.5 menu-icone-1-JS"></span>
                         <span class="bg-dark h-5 w-0.5 menu-icone-2-JS"></span>
                         <span class="bg-dark h-2 w-0.5 menu-icone-3-JS"></span>
                     </div>
+
+                </div>
+
+                <div class="md:hidden flex h-12 w-12 items-center justify-center rounded-lg bg-dark hover:outline-purple hover:outline-1 cursor-pointer menu-JS">
+
+                    <div class="flex flex-col items-center justify-center gap-[6px]">
+
+                        <span class="menu-mobile-ligne-1 block h-0.5 w-6 bg-beige transition-transform duration-400 ease-in-out"></span>
+
+                        <span class="menu-mobile-ligne-2 block h-0.5 w-6 bg-beige transition-transform duration-400 ease-in-out"></span>
+
+                    </div>
+
                 </div>
             </div>
 
