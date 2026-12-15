@@ -1851,6 +1851,9 @@
     .sm\:gap-14 {
       gap: calc(var(--spacing) * 14);
     }
+    .sm\:bg-beige {
+      background-color: var(--Beige);
+    }
     .sm\:bg-transparent {
       background-color: transparent;
     }
@@ -1865,11 +1868,20 @@
       color: var(--Dark);
     }
     @media (hover: hover) {
+      :is(:where(.group):hover .sm\:group-hover\:bg-\(--cat-color\)) {
+        background-color: var(--cat-color);
+      }
+      .sm\:hover\:bg-\(--cat-color\):hover {
+        background-color: var(--cat-color);
+      }
       .sm\:hover\:bg-\(--slot-color\):hover {
         background-color: var(--slot-color);
       }
       .sm\:hover\:text-beige:hover {
         color: var(--Beige);
+      }
+      .sm\:hover\:text-white:hover {
+        color: var(--color-white);
       }
     }
   }
