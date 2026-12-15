@@ -1,6 +1,7 @@
 <?php get_header(); ?>
 
-<div class="container " id="search-results">
+
+<div class="search-results" id="search-results">
 
     <h2>Résultats de la recherche</h2>
 
@@ -32,4 +33,6 @@
 
 </div>
 
-<?php get_footer(); ?>
+<?php
+get_footer();
+?>

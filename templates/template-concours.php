@@ -122,8 +122,8 @@ $img_concours = $concours["img-concours"] ?? "";
 
                                 <?php if (!empty($recompense["premiere-recompense-concours"])) : ?>
 
-                                    <div class="flex items-center gap-3">
-                                        <span class="w-2 h-2 bg-orange-flash rounded-full shrink-0"></span>
+                                    <div class="flex items-center gap-4">
+                                        <span class="w-9 h-9 rounded-full bg-orange-flash text-white font-bold flex items-center justify-center shrink-0">1</span>
 
                                         <p>
                                             <?php echo esc_html($recompense["premiere-recompense-concours"]); ?>
@@ -134,8 +134,8 @@ $img_concours = $concours["img-concours"] ?? "";
 
                                 <?php if (!empty($recompense["deuxieme-recompense-concours"])) : ?>
 
-                                    <div class="flex items-center gap-3">
-                                        <span class="w-2 h-2 bg-orange-flash rounded-full shrink-0"></span>
+                                    <div class="flex items-center gap-4">
+                                        <span class="w-9 h-9 rounded-full bg-orange-flash text-white font-bold flex items-center justify-center shrink-0">2</span>
 
                                         <p>
                                             <?php echo esc_html($recompense["deuxieme-recompense-concours"]); ?>
@@ -146,8 +146,8 @@ $img_concours = $concours["img-concours"] ?? "";
 
                                 <?php if (!empty($recompense["troisieme-recompense-concours"])) : ?>
 
-                                    <div class="flex items-center gap-3">
-                                        <span class="w-2 h-2 bg-orange-flash rounded-full shrink-0"></span>
+                                    <div class="flex items-center gap-4">
+                                        <span class="w-9 h-9 rounded-full bg-orange-flash text-white font-bold flex items-center justify-center shrink-0">3</span>
 
                                         <p>
                                             <?php echo esc_html($recompense["troisieme-recompense-concours"]); ?>
