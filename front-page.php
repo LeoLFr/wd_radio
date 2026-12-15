@@ -13,14 +13,14 @@ $images = [
 
 ?>
 
-<section class="relative w-full h-[92vh] overflow-hidden">
+<section class="relative w-full h-[92vh]">
 
-    <div class="absolute overflow-hidden h-screen w-full z-0">
+    <div class="absolute inset-0 h-screen w-full z-0 overflow-hidden">
 
         <?php foreach ($images as $image): ?>
             <?php if ($image): ?>
 
-                <div class="slide-JS absolute">
+                <div class="slide-JS absolute inset-0">
                     <img src="<?php echo esc_url($image['url']); ?>" alt="<?php echo esc_attr($image['alt']); ?>" class="w-full h-screen object-cover">
                 </div>
 
@@ -29,10 +29,10 @@ $images = [
 
     </div>
 
-    <div class="absolute z-20 bg-gradient-to-t from-(--color-purple-dark)/20 to-white/0 pointer-events-none"></div>
-    <div class="absolute z-10 bg-black/50 pointer-events-none"></div>
+    <div class="absolute inset-0 z-20 bg-gradient-to-t from-(--color-purple-dark)/20 to-white/0 pointer-events-none"></div>
+    <div class="absolute inset-0 z-10 bg-black/50 pointer-events-none"></div>
 
-    <div class="relative z-20 h-[92vh] flex flex-col justify-between container  text-shadow-lg">
+    <div class="relative z-20 h-[92vh] flex flex-col justify-between">
 
         <!-- <div class="lg:grid lg:grid-cols-4 mt-[15vh] gap-10">
             <div class="col-start-3">
@@ -52,7 +52,7 @@ $images = [
 
         <div></div>
 
-        <div class="text-white uppercase flex-col w-full pt-10">
+        <div class="text-white uppercase flex-col w-full pt-10 lg:overflow-hidden overflow-clip container">
             <div class="grid grid-cols-4 gap-10">
                 <h1 class="text-white text-5xl uppercase font-semibold col-start-1 lg:-mb-8  lg:block hidden col-span-4">de la Matanie</h1>
             </div>
@@ -94,11 +94,15 @@ $utilitaires = get_field("utilitaires");
 $title_utilitaires = $utilitaires["title-utilitaires"] ?? "";
 ?>
 
-<section class="bg-dark h-[8vh] text-beige items-center uppercase flex">
-    <div class="flex container justify-between">
+<section class="relative z-10 bg-dark min-h-[8vh] text-beige items-center uppercase flex">
+    <div class="flex flex-col md:flex-row container justify-between items-center gap-3 py-4 w-full">
+
         <span>Défile vers le bas ▼</span>
+
         <span>581-232-7434</span>
+
         <span>radiolamatanie@gmail.com</span>
+
     </div>
 </section>
 
@@ -114,8 +118,8 @@ $title_utilitaires = $utilitaires["title-utilitaires"] ?? "";
 
 </article>
 
-<section class="bg-(--color-purple) text-white overflow-hidden">
-    <div class="container py-20 relative">
+<section class="bg-(--color-purple) text-white overflow-x-clip">
+    <div class="container py-20 relative ">
 
         <h3 class="text-3xl font-semibold">
             <?php echo esc_html($title_frequences); ?>
@@ -151,156 +155,204 @@ $query = new WP_Query($args);
 ?>
 
 
-<section class=" py-20 bg-beige">
-            <div class="container">
+<section class="py-20 bg-beige">
+    <div class="container">
 
-                <h3 class="text-3xl font-semibold mb-20">
-                    <?php echo esc_html($title_utilitaires); ?>
-                </h3>
+        <h3 class="text-3xl font-semibold mb-20">
+            <?php echo esc_html($title_utilitaires); ?>
+        </h3>
 
-                <div class="grid grid-cols-3 gap-10">
+        <div class="flex flex-col lg:flex-row gap-10">
 
-                    <?php if ($query->have_posts()) : ?>
+            <div class="flex flex-col lg:flex-row gap-10 w-full lg:w-2/3 min-w-0">
 
+                <?php if ($query->have_posts()) : ?>
 
+                    <?php while ($query->have_posts()) : $query->the_post(); ?>
 
-                        <?php while ($query->have_posts()) : $query->the_post(); ?>
+                        <?php
+                        $lieux = get_field("lieux");
+                        $categories = get_field("categories");
+                        ?>
 
-                            <?php $lieux = get_field("lieux"); ?>
-                            <?php $categories = get_field("categories"); ?>
+                        <div class="w-full lg:w-1/2 min-w-0">
 
                             <a href="<?php the_permalink(); ?>"
-                                class="w-full bg-dark rounded-md hover:bg-(--color-orange-flash) transition-all duration-300 group">
+                                class="block w-full h-full bg-dark rounded-md hover:bg-orange-flash transition-all duration-300 group">
 
                                 <?php if (has_post_thumbnail()) : ?>
-                                    <div class="w-full overflow-hidden ">
-                                        <div class="w-full relative overflow-hidden ">
+
+                                    <div class="w-full overflow-hidden">
+
+                                        <div class="w-full relative overflow-hidden">
+
                                             <?php the_post_thumbnail('large', [
-                                                'class' => 'w-full h-90 object-cover rounded-t-md'
+                                                'class' => 'block w-full h-90 object-cover rounded-t-md'
                                             ]); ?>
+
                                             <div class="absolute bg-dark text-beige bottom-0 left-0 px-4 py-1 rounded-tr-md group-hover:bg-orange-flash duration-300 transition-all
 
-                                after:content-['']
-                                after:absolute
-                                after:bottom-0
-                                after:-right-3
-                                after:w-3
-                                after:h-3
-                                after:rounded-bl-md
-                                after:shadow-[-3px_3px_0_0_var(--color-dark)]
+                                                after:content-['']
+                                                after:absolute
+                                                after:bottom-0
+                                                after:-right-3
+                                                after:w-3
+                                                after:h-3
+                                                after:rounded-bl-md
+                                                after:shadow-[-3px_3px_0_0_var(--color-dark)]
+                                                group-hover:after:shadow-[-3px_3px_0_0_var(--OrangeFlash)]
+                                                after:transition-all after:duration-300
 
-                                group-hover:after:shadow-[-3px_3px_0_0_var(--OrangeFlash)]
-                                after:transition-all after:duration-300
+                                                before:content-['']
+                                                before:absolute
+                                                before:-top-3
+                                                before:left-0
+                                                before:w-3
+                                                before:h-3
+                                                before:rounded-bl-md
+                                                before:shadow-[-3px_3px_0_0_var(--color-dark)]
+                                                group-hover:before:shadow-[-3px_3px_0_0_var(--OrangeFlash)]
+                                                before:transition-all before:duration-300
+                                            ">
 
-                                before:content-['']
-                                before:absolute
-                                before:-top-3
-                                before:left-0
-                                before:w-3
-                                before:h-3
-                                before:rounded-bl-md
-                                before:shadow-[-3px_3px_0_0_var(--color-dark)]
-
-                                group-hover:before:shadow-[-3px_3px_0_0_var(--OrangeFlash)]
-                                before:transition-all before:duration-300
-                            ">
-                                                <span class="text-sm uppercase font-semibold text-beige transition-all duration-300"><?php echo esc_html(implode(', ', $categories)); ?></span>
+                                                <span class="text-sm uppercase font-semibold text-beige transition-all duration-300">
+                                                    <?php echo esc_html(implode(', ', (array) $categories)); ?>
+                                                </span>
 
                                             </div>
 
                                         </div>
 
                                     </div>
+
                                 <?php endif; ?>
+
                                 <div class="p-4 text-beige">
-                                    <p class="text-sm opacity-60 font-semibold mt-1 mb-2"><?php echo esc_html(implode(', ', $lieux)); ?></p>
-                                    <p class="text-2xl font-semibold md:whitespace-normal whitespace-nowrap mb-5 mt-5 leading-tight">
 
+                                    <p class="text-sm opacity-60 font-semibold mt-1 mb-2">
+                                        <?php echo esc_html(implode(', ', (array) $lieux)); ?>
+                                    </p>
+
+                                    <p class="text-2xl font-semibold mb-5 mt-5 leading-tight">
                                         <?php the_title(); ?>
-
                                     </p>
 
                                     <p class="mb-5 opacity-80">
-
                                         <?php echo esc_html(wp_trim_words(get_the_excerpt(), 35, " [...]")); ?>
-
                                     </p>
-                                </div>
 
+                                </div>
 
                             </a>
 
-                        <?php endwhile; ?>
-
-                        <?php wp_reset_postdata(); ?>
-
-                    <?php endif; ?>
-                    <div class="grid grid-cols-1 justify-items-end w-full">
-                        <div class="w-full h-full">
-
-                            <div class="h-55 flex flex-col gap-10 items-center justify-center text-beige bg-dark rounded-md">
-                                <div class="flex">
-                                    <div>
-                                        <p id="meteo-emoji" class="text-6xl"></p>
-                                    </div>
-                                    <div class="flex flex-col gap-2 items-center justify-center text-center w-30">
-                                        <p id="meteo-temp" class="text-3xl font-semibold">Chargement...</p>
-                                        <p id="meteo-texte" class=""></p>
-                                    </div>
-                                </div>
-
-                            </div>
                         </div>
 
-                        <div class="w-full h-full mt-6">
-                            <div class="h-55 flex flex-col gap-10 items-center justify-center text-beige bg-dark rounded-md">
-                                <div class="flex">
-                                    <div>
-                                        <p class="text-6xl">💨</p>
-                                    </div>
-                                    <div class="flex flex-col gap-2 items-center justify-center  text-center w-30">
-                                        <p class="text-3xl font-semibold" id="meteo-vent"></p>
-                                        <h4>Vent</h4>
-                                    </div>
-                                </div>
-                            </div>
+                    <?php endwhile; ?>
+
+                    <?php wp_reset_postdata(); ?>
+
+                <?php endif; ?>
+
+            </div>
+
+            <div class="w-full lg:w-1/3 min-w-0 flex flex-col gap-6">
+
+                <div class="h-55 flex flex-col gap-10 items-center justify-center text-beige bg-dark rounded-md">
+
+                    <div class="flex">
+
+                        <div>
+                            <p id="meteo-emoji" class="text-6xl"></p>
                         </div>
-                        <div class="w-full h-full mt-6">
-                            <div class="h-55 flex flex-col items-center justify-center text-beige bg-dark rounded-md">
-                                <div class="flex">
-                                    <p class="text-6xl">🌊</p>
-                                    <div class="flex flex-col gap-2 items-center justify-center  text-center w-30">
-                                        <p class=" text-3xl font-semibold" id="maree-hauteur">Chargement...</p>
-                                        <h4>Hauteur prévue</h4>
-                                    </div>
-                                </div>
-                            </div>
+
+                        <div class="flex flex-col gap-2 items-center justify-center text-center w-30">
+
+                            <p id="meteo-temp" class="text-3xl font-semibold">
+                                Chargement...
+                            </p>
+
+                            <p id="meteo-texte"></p>
+
                         </div>
+
                     </div>
+
                 </div>
-                <div class="whitespace-nowrap mt-10">
-                    <a class="ml-[26.6%] text-lg border-3 p-3 font-semibold shadow-[8px_8px_0px_#000] hover:shadow-[6px_6px_0px_#000] hover:bg-orange-flash hover:border-black hover:text-beige transition-all duration-150" href="./etatsdesroutes">VOIR PLUS D'ALERTES</a>
+
+                <div class="h-55 flex flex-col gap-10 items-center justify-center text-beige bg-dark rounded-md">
+
+                    <div class="flex">
+
+                        <div>
+                            <p class="text-6xl">💨</p>
+                        </div>
+
+                        <div class="flex flex-col gap-2 items-center justify-center text-center w-30">
+
+                            <p class="text-3xl font-semibold" id="meteo-vent"></p>
+
+                            <h4>Vent</h4>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="h-55 flex flex-col items-center justify-center text-beige bg-dark rounded-md">
+
+                    <div class="flex">
+
+                        <p class="text-6xl">🌊</p>
+
+                        <div class="flex flex-col gap-2 items-center justify-center text-center w-30">
+
+                            <p class="text-3xl font-semibold" id="maree-hauteur">
+                                Chargement...
+                            </p>
+
+                            <h4>Hauteur prévue</h4>
+
+                        </div>
+
+                    </div>
 
                 </div>
 
             </div>
+
+        </div>
+
+        <div class="mt-10">
+
+            <a class="inline-block text-lg border-3 p-3 font-semibold shadow-[8px_8px_0px_#000] hover:shadow-[6px_6px_0px_#000] hover:bg-orange-flash hover:border-black hover:text-beige transition-all duration-150"
+                href="./etatsdesroutes">
+
+                VOIR PLUS D'ALERTES
+
+            </a>
+
+        </div>
+
+    </div>
 </section>
 
+
 <article>
-    <div class="flex p-2 gap-2">
-        <div class="w-1/3">
+    <div class="flex p-2 gap-2 md:flex-row flex-col">
+        <div class="md:w-1/3">
             <?php if (!empty($accueilpub3)) : ?>
                 <img src="<?php echo esc_url($accueilpub3["url"] ?? $accueilpub3); ?>" alt="" class="w-full object-cover fade-in">
             <?php endif; ?>
         </div>
 
-        <div class="w-1/3">
+        <div class="md:w-1/3">
             <?php if (!empty($accueilpub4)) : ?>
                 <img src="<?php echo esc_url($accueilpub4["url"] ?? $accueilpub4); ?>" alt="" class="w-full object-cover fade-in">
             <?php endif; ?>
         </div>
 
-        <div class="w-1/3">
+        <div class="md:w-1/3">
             <?php if (!empty($accueilpub5)) : ?>
                 <img src="<?php echo esc_url($accueilpub5["url"] ?? $accueilpub5); ?>" alt="" class="w-full object-cover fade-in">
             <?php endif; ?>

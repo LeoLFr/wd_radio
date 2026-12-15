@@ -59,7 +59,7 @@ $img_concours = $concours["img-concours"] ?? "";
 
         <div class="container pb-12">
 
-            <div class="flex gap-2 pt-6 lg:pt-0 mb-5 font-semibold items-center">
+            <div class="flex gap-2 pt-2 lg:pt-0 mb-5 font-semibold items-center">
 
                 <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark px-2 py-1 transition-colors duration-300 hover:text-white">
 
@@ -85,10 +85,6 @@ $img_concours = $concours["img-concours"] ?? "";
                 <h2 class="font-semibold text-3xl md:text-4xl lg:text-5xl uppercase">
                     <?php echo esc_html($title_concours); ?>
                 </h2>
-
-                <?php if (!empty($date_concours)) : ?>
-
-                <?php endif; ?>
 
                 <?php if (!empty($description_concours)) : ?>
 
