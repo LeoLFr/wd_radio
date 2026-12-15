@@ -51,7 +51,7 @@ get_header();
 
                     <?php endif; ?>
 
-                    <div class="w-full text-neutral-600">
+                    <div class="w-full text-neutral-600 space-y-4 sm:text-xl leading-relaxed">
                         <?php the_content(); ?>
                     </div>
 
