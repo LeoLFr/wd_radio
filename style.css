@@ -557,6 +557,9 @@
   .min-h-40 {
     min-height: calc(var(--spacing) * 40);
   }
+  .min-h-\[8vh\] {
+    min-height: 8vh;
+  }
   .min-h-screen {
     min-height: 100vh;
   }
@@ -788,6 +791,9 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .overflow-clip {
+    overflow: clip;
   }
   .overflow-hidden {
     overflow: hidden;
@@ -1074,6 +1080,9 @@
   }
   .py-3 {
     padding-block: calc(var(--spacing) * 3);
+  }
+  .py-4 {
+    padding-block: calc(var(--spacing) * 4);
   }
   .py-5 {
     padding-block: calc(var(--spacing) * 5);
@@ -2100,8 +2109,17 @@
     .lg\:gap-25 {
       gap: calc(var(--spacing) * 25);
     }
+    .lg\:overflow-auto {
+      overflow: auto;
+    }
+    .lg\:overflow-clip {
+      overflow: clip;
+    }
     .lg\:overflow-hidden {
       overflow: hidden;
+    }
+    .lg\:overflow-visible {
+      overflow: visible;
     }
     .lg\:bg-dark\/3 {
       background-color: var(--Dark);

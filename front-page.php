@@ -15,7 +15,7 @@ $images = [
 
 <section class="relative w-full h-[92vh]">
 
-    <div class="absolute inset-0 h-screen w-full z-0">
+    <div class="absolute inset-0 h-screen w-full z-0 overflow-hidden">
 
         <?php foreach ($images as $image): ?>
             <?php if ($image): ?>
@@ -32,7 +32,7 @@ $images = [
     <div class="absolute inset-0 z-20 bg-gradient-to-t from-(--color-purple-dark)/20 to-white/0 pointer-events-none"></div>
     <div class="absolute inset-0 z-10 bg-black/50 pointer-events-none"></div>
 
-    <div class="relative z-20 h-[92vh] flex flex-col justify-between container  text-shadow-lg">
+    <div class="relative z-20 h-[92vh] flex flex-col justify-between">
 
         <!-- <div class="lg:grid lg:grid-cols-4 mt-[15vh] gap-10">
             <div class="col-start-3">
@@ -52,7 +52,7 @@ $images = [
 
         <div></div>
 
-        <div class="text-white uppercase flex-col w-full pt-10">
+        <div class="text-white uppercase flex-col w-full pt-10 lg:overflow-hidden overflow-clip container">
             <div class="grid grid-cols-4 gap-10">
                 <h1 class="text-white text-5xl uppercase font-semibold col-start-1 lg:-mb-8  lg:block hidden col-span-4">de la Matanie</h1>
             </div>
@@ -94,11 +94,15 @@ $utilitaires = get_field("utilitaires");
 $title_utilitaires = $utilitaires["title-utilitaires"] ?? "";
 ?>
 
-<section class="bg-dark h-[8vh] text-beige items-center uppercase flex">
-    <div class="flex container justify-between">
+<section class="relative z-10 bg-dark min-h-[8vh] text-beige items-center uppercase flex">
+    <div class="flex flex-col md:flex-row container justify-between items-center gap-3 py-4 w-full">
+
         <span>Défile vers le bas ▼</span>
+
         <span>581-232-7434</span>
+
         <span>radiolamatanie@gmail.com</span>
+
     </div>
 </section>
 
