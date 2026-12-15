@@ -191,7 +191,7 @@ $position = 0;
 
             ?>
 
-            <div style="--slot-color: <?php echo esc_attr($couleur["couleur"]); ?>; --slot-text: <?php echo esc_attr($couleur["texte"]); ?>" class="relative flex flex-col gap-6 border-(--slot-color) border-2 rounded-xl rounded-tl-none border-b-4 border-r-4 p-6 hover:bg-(--slot-color) hover:text-(--slot-text) transition-all duration-300">
+                <div style="--slot-color: <?php echo esc_attr($couleur["couleur"]); ?>; --slot-text: <?php echo esc_attr($couleur["texte"]); ?>" class="relative flex flex-col gap-6 border-(--slot-color) border-2 rounded-xl rounded-tl-none border-b-4 border-r-4 p-6 bg-(--slot-color) text-beige sm:bg-transparent sm:text-dark sm:hover:bg-(--slot-color) sm:hover:text-beige transition-all duration-300">
 
                 <button type="button" class="voir-plus absolute inset-0 z-10 cursor-pointer rounded-xl rounded-tl-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark" data-member="<?php echo $index; ?>" aria-haspopup="dialog" aria-label="Voir le profil de <?php echo esc_attr($membre['nom']); ?>"></button>
 
@@ -244,7 +244,7 @@ $position = 0;
 
         <?php if (!empty($mail_contact)) : ?>
 
-            <a href="mailto:<?php echo esc_attr($mail_contact); ?>" style="--slot-color: var(--OrangeFlash); --slot-text: var(--Beige)" class="border-(--slot-color) border-2 rounded-xl rounded-tl-none border-b-4 border-r-4 p-8 hover:bg-(--slot-color) hover:text-(--slot-text) transition-all duration-300">
+            <a href="mailto:<?php echo esc_attr($mail_contact); ?>" style="--slot-color: var(--OrangeFlash); --slot-text: var(--Beige)" class="border-(--slot-color) border-2 rounded-xl rounded-tl-none border-b-4 border-r-4 p-8 bg-(--slot-color) text-beige sm:bg-transparent sm:text-dark sm:hover:bg-(--slot-color) sm:hover:text-beige transition-all duration-300">
 
                 <p class="text-sm uppercase font-semibold opacity-80 mb-4">Courriel</p>
 
@@ -260,7 +260,7 @@ $position = 0;
 
             <?php $tel_link = preg_replace('/[^0-9+]/', '', $number_contact); ?>
 
-            <a href="tel:<?php echo esc_attr($tel_link); ?>" style="--slot-color: var(--Purple); --slot-text: var(--Beige)" class="border-(--slot-color) border-2 rounded-xl rounded-tl-none border-b-4 border-r-4 p-8 hover:bg-(--slot-color) hover:text-(--slot-text) transition-all duration-300">
+            <a href="tel:<?php echo esc_attr($tel_link); ?>" style="--slot-color: var(--Purple); --slot-text: var(--Beige)" class="border-(--slot-color) border-2 rounded-xl rounded-tl-none border-b-4 border-r-4 p-8 bg-(--slot-color) text-beige sm:bg-transparent sm:text-dark sm:hover:bg-(--slot-color) sm:hover:text-beige transition-all duration-300">
 
                 <p class="text-sm uppercase font-semibold opacity-80 mb-4">Téléphone</p>
 

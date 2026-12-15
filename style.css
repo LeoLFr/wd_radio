@@ -991,6 +991,9 @@
   .bg-purple-dark {
     background-color: var(--PurpleDark);
   }
+  .bg-transparent {
+    background-color: transparent;
+  }
   .bg-gradient-to-t {
     --tw-gradient-position: to top in oklab;
     background-image: linear-gradient(var(--tw-gradient-stops));
@@ -1261,6 +1264,9 @@
   }
   .text-orange-light {
     color: var(--OrangeLight);
+  }
+  .text-purple-dark {
+    color: var(--PurpleDark);
   }
   .text-white {
     color: var(--color-white);
@@ -1851,12 +1857,44 @@
     .sm\:gap-14 {
       gap: calc(var(--spacing) * 14);
     }
+    .sm\:bg-\(--slot-color\) {
+      background-color: var(--slot-color);
+    }
+    .sm\:bg-transparent {
+      background-color: transparent;
+    }
     .sm\:px-5 {
       padding-inline: calc(var(--spacing) * 5);
     }
     .sm\:text-3xl {
       font-size: var(--text-3xl);
       line-height: var(--tw-leading, var(--text-3xl--line-height));
+    }
+    .sm\:text-\(--slot-text\) {
+      color: var(--slot-text);
+    }
+    .sm\:text-dark {
+      color: var(--Dark);
+    }
+    .sm\:text-purple-dark {
+      color: var(--PurpleDark);
+    }
+    @media (hover: hover) {
+      .sm\:hover\:bg-\(--slot-color\):hover {
+        background-color: var(--slot-color);
+      }
+      .sm\:hover\:text-\(--slot-text\):hover {
+        color: var(--slot-text);
+      }
+      .sm\:hover\:text-beige:hover {
+        color: var(--Beige);
+      }
+      .sm\:hover\:text-purple-dark:hover {
+        color: var(--PurpleDark);
+      }
+      .sm\:hover\:text-white:hover {
+        color: var(--color-white);
+      }
     }
   }
   @media (width >= 48rem) {
@@ -1941,6 +1979,12 @@
     .md\:gap-10 {
       gap: calc(var(--spacing) * 10);
     }
+    .md\:bg-\(--slot-color\) {
+      background-color: var(--slot-color);
+    }
+    .md\:bg-transparent {
+      background-color: transparent;
+    }
     .md\:p-10 {
       padding: calc(var(--spacing) * 10);
     }
@@ -1999,6 +2043,14 @@
     }
     .md\:whitespace-normal {
       white-space: normal;
+    }
+    @media (hover: hover) {
+      .md\:hover\:bg-\(--slot-color\):hover {
+        background-color: var(--slot-color);
+      }
+      .md\:hover\:text-\(--slot-text\):hover {
+        color: var(--slot-text);
+      }
     }
   }
   @media (width >= 64rem) {
