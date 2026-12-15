@@ -572,9 +572,6 @@
   .w-1\/3 {
     width: calc(1 / 3 * 100%);
   }
-  .w-2 {
-    width: calc(var(--spacing) * 2);
-  }
   .w-3 {
     width: calc(var(--spacing) * 3);
   }
@@ -2127,9 +2124,6 @@
     }
   }
   @media (width >= 80rem) {
-    .xl\:w-80 {
-      width: calc(var(--spacing) * 80);
-    }
     .xl\:w-auto {
       width: auto;
     }
@@ -2283,6 +2277,10 @@ html {
   max-height: 100vh;
   max-height: 100dvh;
   overscroll-behavior: contain;
+}
+.actu-card {
+  opacity: 0;
+  transform: translateY(20px);
 }
 @property --tw-translate-x {
   syntax: "*";
