@@ -4,15 +4,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
     CustomEase.create("menuEase", "0.8, 0, 0.1, 1");
 
-    const bouton = document.querySelector(".menu-JS");
+    const boutons = document.querySelectorAll(".menu-JS");
+
     const label = document.querySelector(".menu-label");
     const menu = document.querySelector(".menu-overlay");
     const barre = document.querySelector(".header-barre-JS");
+
+    const ligneMobile1 = document.querySelector(".menu-mobile-ligne-1");
+    const ligneMobile2 = document.querySelector(".menu-mobile-ligne-2");
+
     const liens = menu.querySelectorAll("a");
 
     let estOuvert = false;
 
     gsap.set(menu, { xPercent: 100, visibility: "visible" });
+
+
+    boutons.forEach((bouton) => {
+
+        bouton.addEventListener("click", (e) => {
+
+            e.preventDefault();
+
+            if (estOuvert) {
+                fermerMenu();
+            } else {
+                ouvrirMenu();
+            }
+
+        });
+
+    });
 
     const split = SplitText.create(liens, {
         type: "lines",
@@ -70,6 +92,26 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { passive: true });
 
 
+    function animerIconeMobile(ouvert) {
+
+        if (!ligneMobile1 || !ligneMobile2) return;
+
+        gsap.to(ligneMobile1, {
+            y: ouvert ? 4 : 0,
+            rotation: ouvert ? 45 : 0,
+            duration: 0.4,
+            ease: "power2.inOut"
+        });
+
+        gsap.to(ligneMobile2, {
+            y: ouvert ? -4 : 0,
+            rotation: ouvert ? -45 : 0,
+            duration: 0.4,
+            ease: "power2.inOut"
+        });
+
+    }
+
     function ouvrirMenu() {
 
         document.body.style.overflow = "hidden";
@@ -97,6 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
         changerLabel("Fermer");
 
         estOuvert = true;
+        animerIconeMobile(true);
     }
 
     function fermerMenu() {
@@ -118,6 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
         changerLabel("Menu");
 
         estOuvert = false;
+        animerIconeMobile(false);
     }
 
     function changerLabel(nouveauTexte) {

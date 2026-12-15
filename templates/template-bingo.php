@@ -1,4 +1,3 @@
-
 <?php
 
 /*
@@ -48,7 +47,7 @@ $site_commerce = $commercebingo["site-commerce"] ?? "";
 
                     <div class="relative py-6 pr-6 lg:pr-12">
 
-                        <h1 class="text-xl sm:text-3xl lg:text-5xl font-semibold uppercase">
+                        <h1 class="text-4xl lg:text-5xl font-semibold uppercase">
                             <?php the_title(); ?>
                         </h1>
 
@@ -65,7 +64,7 @@ $site_commerce = $commercebingo["site-commerce"] ?? "";
 
         <div class="container pb-12">
 
-            <div class="flex gap-2 mb-5 font-semibold items-center">
+            <div class="flex gap-2 mb-5 pt-2 lg:pt-0 font-semibold items-center">
 
                 <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark px-2 py-1 transition-colors duration-300 hover:text-white">
 
@@ -226,20 +225,22 @@ $position = 0;
 
                     <a href="<?php echo esc_url($site); ?>" target="_blank" rel="noopener noreferrer" style="--slot-color: <?php echo esc_attr($couleur["couleur"]); ?>; --slot-text: <?php echo esc_attr($couleur["texte"]); ?>;" class="group relative flex flex-col gap-6 border-2 border-(--slot-color) rounded-xl rounded-tl-none border-b-4 border-r-4 p-6 transition-all duration-300 bg-(--slot-color) text-(--slot-text) sm:bg-transparent sm:text-dark sm:hover:bg-(--slot-color) sm:hover:text-beige">
 
-                        <div class="flex-1">
+                <a href="<?php echo esc_url($site); ?>" target="_blank" rel="noopener noreferrer" style="--slot-color: <?php echo esc_attr($couleur["couleur"]); ?>; --slot-text: <?php echo esc_attr($couleur["texte"]); ?>;" class="group relative flex flex-col gap-6 border-2 border-(--slot-color) rounded-xl rounded-tl-none border-b-4 border-r-4 p-6 transition-all duration-300 bg-(--slot-color) text-(--slot-text) sm:bg-transparent sm:text-dark sm:hover:bg-(--slot-color) sm:hover:text-(--slot-text)">
 
-                            <h3 class="text-2xl font-semibold">
-                                <?php echo esc_html($nom); ?>
-                            </h3>
+                    <div class="flex-1">
 
-                            <p class="text-sm mt-2 opacity-80">
-                                Visiter le site Web
-                                <span aria-hidden="true">↗</span>
-                            </p>
+                        <h3 class="text-2xl font-semibold">
+                            <?php echo esc_html($nom); ?>
+                        </h3>
 
-                        </div>
+                        <p class="text-sm mt-2 opacity-80">
+                            Visiter le site Web
+                            <span aria-hidden="true">↗</span>
+                        </p>
 
-                    </a>
+                    </div>
+
+                </a>
 
                 </a>
 
