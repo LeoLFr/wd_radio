@@ -84,7 +84,7 @@ html {
     overscroll-behavior: contain;
 }
 
-.actu-card {
+.card-reveal {
     opacity: 0;
     transform: translateY(20px);
 }
