@@ -224,7 +224,7 @@ $position = 0;
 
                 ?>
 
-                    <a href="<?php echo esc_url($site); ?>" target="_blank" rel="noopener noreferrer" style="--slot-color: <?php echo esc_attr($couleur["couleur"]); ?>; --slot-text: <?php echo esc_attr($couleur["texte"]); ?>;" class="group relative flex flex-col gap-6 border-2 border-(--slot-color) rounded-xl rounded-tl-none border-b-4 border-r-4 p-6 transition-all duration-300 hover:bg-(--slot-color) hover:text-(--slot-text)">
+                    <a href="<?php echo esc_url($site); ?>" target="_blank" rel="noopener noreferrer" style="--slot-color: <?php echo esc_attr($couleur["couleur"]); ?>; --slot-text: <?php echo esc_attr($couleur["texte"]); ?>;" class="group relative flex flex-col gap-6 border-2 border-(--slot-color) rounded-xl rounded-tl-none border-b-4 border-r-4 p-6 transition-all duration-300 bg-(--slot-color) text-(--slot-text) sm:bg-transparent sm:text-dark sm:hover:bg-(--slot-color) sm:hover:text-(--slot-text)">
 
                         <div class="flex-1">
 
