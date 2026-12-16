@@ -1,4 +1,3 @@
-
 <?php
 
 /*
@@ -55,13 +54,22 @@ foreach ($query->posts as $actu) {
 
         <div class="container">
 
-            <div class="flex gap-2 mb-5 font-semibold items-center">
-                <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark px-2 py-1 transition-colors duration-300 hover:text-white">
-                    <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
-                    Accueil
-                </a>
-                <span>></span>
-                <span class="text-dark font-semibold relative">Actualités</span>
+
+            <div class="flex mb-5 font-semibold md:items-center md:flex-row flex-col">
+                <div>
+                    <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark md:px-2 py-1 transition-colors duration-300 hover:text-white">
+                        <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+                        Accueil
+                    </a>
+                    <span class="md:ml-1">></span>
+                </div>
+
+                <div>
+                    <a href="<?php echo esc_url(home_url('/actualites/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark md:px-2 py-1 transition-colors duration-300 hover:text-white">
+                        <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+                        Actualités
+                    </a>
+                </div>
             </div>
 
             <h2 class="text-3xl md:text-4xl mb-6 md:mb-10 font-semibold">
@@ -165,9 +173,7 @@ foreach ($query->posts as $actu) {
 
                         $actu_categories[] = $terme->name;
                         $actu_slugs[] = $terme->slug;
-
                     }
-
                 }
 
                 $actu_slugs = implode(" ", $actu_slugs);
@@ -238,12 +244,8 @@ foreach ($query->posts as $actu) {
                                 if ($image_url) {
 
                                     echo '<img src="' . esc_url($image_url) . '" alt="' . esc_attr($image_alt) . '" class="h-full w-full object-cover rounded-t-md rounded-br-md">';
-
                                 }
-
-                            }
-
-                            elseif (is_numeric($premiere_image)) {
+                            } elseif (is_numeric($premiere_image)) {
 
                                 echo wp_get_attachment_image(
                                     $premiere_image,
@@ -253,13 +255,9 @@ foreach ($query->posts as $actu) {
                                         "class" => "h-full w-full object-cover rounded-t-md rounded-br-md"
                                     ]
                                 );
-
-                            }
-
-                            elseif (is_string($premiere_image)) {
+                            } elseif (is_string($premiere_image)) {
 
                                 echo '<img src="' . esc_url($premiere_image) . '" alt="' . esc_attr(get_the_title()) . '" class="h-full w-full object-cover rounded-t-md rounded-br-md">';
-
                             }
 
                             ?>
