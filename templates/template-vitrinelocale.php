@@ -9,32 +9,31 @@ get_header();
 ?>
 
 
-    <section class="relative rounded-t-xl overflow-hidden">
+<div class="h-[15vh] bg-beige"></div>
+<section class="bg-beige container relative z-10">
 
-        <div class="absolute inset-0 bg-black/30 pointer-events-none z-1 h-[30vh]"></div>
+    <div class="flex gap-2 mb-5 font-semibold items-center">
 
-        <div class="relative h-[30vh] z-2">
+        <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark px-2 py-1 transition-colors duration-300 hover:text-white">
+            <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+            Accueil
+        </a>
+        <span>></span>
+        <span class="text-dark font-semibold relative">Vitrine locale</span>
+    </div>
 
-            <div class="absolute bottom-0 container">
+    <h2 class="text-3xl md:text-4xl mb-6 md:mb-10 font-semibold">
+        <?php the_title(); ?>
+    </h2>
 
-                <div class="relative w-fit">
+    </div>
+    </div>
+    </div>
+    </div>
 
-                    <div class="absolute top-0 bottom-0 left-[-100vw] right-0 bg-beige rounded-tr-xl after:content-[''] after:absolute after:bottom-0 after:-right-4 after:w-4 after:h-4 after:rounded-bl-xl after:shadow-[-4px_4px_0_0_#FFFBEF]"></div>
+</section>
 
-                    <div class="relative py-6 pr-6 lg:pr-12">
 
-                        <h1 class="text-xl sm:text-3xl lg:text-5xl font-semibold uppercase">
-                            <?php the_title(); ?>
-                        </h1>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </section>
-
-<?php endif; ?>
 
 <section class="bg-beige relative z-10">
 
@@ -78,21 +77,6 @@ get_header();
         <div class="h-8 bg-beige"></div>
 
         <div class="container pb-12">
-
-            <div class="flex gap-2 mb-5 font-semibold items-center">
-
-                <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark px-2 py-1 transition-colors duration-300 hover:text-white">
-                    <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
-                    Accueil
-                </a>
-
-                <span>></span>
-
-                <span class="text-dark font-semibold relative">
-                    Vitrine locale
-                </span>
-
-            </div>
 
             <div id="filtre-mobile" class="relative w-full mb-5 md:hidden">
 
@@ -288,103 +272,103 @@ get_header();
 </section>
 
 <script>
-(function() {
+    (function() {
 
-    const boite = document.getElementById("filtre-mobile");
+        const boite = document.getElementById("filtre-mobile");
 
-    const boutonMobile = document.getElementById("filtre-mobile-bouton");
-    const valeurMobile = document.getElementById("filtre-mobile-valeur");
-    const flecheMobile = document.getElementById("filtre-mobile-fleche");
-    const listeMobile = document.getElementById("filtre-mobile-liste");
-    const optionsMobile = document.querySelectorAll("[data-mobile-categorie]");
-    const boutons = document.querySelectorAll("[data-categorie-bouton]");
-    const cartes = document.querySelectorAll("[data-categorie]");
+        const boutonMobile = document.getElementById("filtre-mobile-bouton");
+        const valeurMobile = document.getElementById("filtre-mobile-valeur");
+        const flecheMobile = document.getElementById("filtre-mobile-fleche");
+        const listeMobile = document.getElementById("filtre-mobile-liste");
+        const optionsMobile = document.querySelectorAll("[data-mobile-categorie]");
+        const boutons = document.querySelectorAll("[data-categorie-bouton]");
+        const cartes = document.querySelectorAll("[data-categorie]");
 
-    function ouvrirFiltre() {
-        listeMobile.hidden = false;
-        boutonMobile.setAttribute("aria-expanded", "true");
-        flecheMobile.classList.add("rotate-180")
-    }
-
-    function fermerFiltre() {
-        listeMobile.hidden = true;
-        boutonMobile.setAttribute("aria-expanded", "false");
-        flecheMobile.classList.remove("rotate-180");
-    }
-
-    boutonMobile.addEventListener("click", function() {
-        if (listeMobile.hidden) {
-            ouvrirFiltre();
-        } else {
-            fermerFiltre();
+        function ouvrirFiltre() {
+            listeMobile.hidden = false;
+            boutonMobile.setAttribute("aria-expanded", "true");
+            flecheMobile.classList.add("rotate-180")
         }
-    });
 
-    document.addEventListener("click", function(e) {
-        if (!boite.contains(e.target)) {
-            fermerFiltre();
+        function fermerFiltre() {
+            listeMobile.hidden = true;
+            boutonMobile.setAttribute("aria-expanded", "false");
+            flecheMobile.classList.remove("rotate-180");
         }
-    });
 
-    document.addEventListener("keydown", function(e) {
-        if (e.key === "Escape") {
-            fermerFiltre();
-            boutonMobile.focus();
-        }
-    });
-
-    function afficherCategorie(nom, label) {
-        boutons.forEach(function(bouton) {
-            bouton.setAttribute(
-                "aria-selected",
-                bouton.dataset.categorieBouton === nom ? "true" : "false"
-            );
-        });
-
-        optionsMobile.forEach(function(option) {
-            option.setAttribute(
-                "aria-selected",
-                option.dataset.mobileCategorie === nom ? "true" : "false"
-            );
-        });
-
-        valeurMobile.textContent = label;
-
-        cartes.forEach(function(carte) {
-            const categories = carte.dataset.categorie.split(",");
-            if (nom === "toutes" || categories.includes(nom)) {
-                carte.hidden = false;
+        boutonMobile.addEventListener("click", function() {
+            if (listeMobile.hidden) {
+                ouvrirFiltre();
             } else {
-                carte.hidden = true;
+                fermerFiltre();
             }
         });
 
-    }
-
-    boutons.forEach(function(bouton) {
-        bouton.addEventListener("click", function() {
-            afficherCategorie(
-                bouton.dataset.categorieBouton,
-                bouton.textContent.trim()
-            );
+        document.addEventListener("click", function(e) {
+            if (!boite.contains(e.target)) {
+                fermerFiltre();
+            }
         });
 
-    });
-
-    optionsMobile.forEach(function(option) {
-        option.addEventListener("click", function() {
-            afficherCategorie(
-                option.dataset.mobileCategorie,
-                option.dataset.nom
-            );
-            fermerFiltre();
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape") {
+                fermerFiltre();
+                boutonMobile.focus();
+            }
         });
 
-    });
+        function afficherCategorie(nom, label) {
+            boutons.forEach(function(bouton) {
+                bouton.setAttribute(
+                    "aria-selected",
+                    bouton.dataset.categorieBouton === nom ? "true" : "false"
+                );
+            });
 
-    afficherCategorie("toutes", "Toutes");
+            optionsMobile.forEach(function(option) {
+                option.setAttribute(
+                    "aria-selected",
+                    option.dataset.mobileCategorie === nom ? "true" : "false"
+                );
+            });
 
-})();
+            valeurMobile.textContent = label;
+
+            cartes.forEach(function(carte) {
+                const categories = carte.dataset.categorie.split(",");
+                if (nom === "toutes" || categories.includes(nom)) {
+                    carte.hidden = false;
+                } else {
+                    carte.hidden = true;
+                }
+            });
+
+        }
+
+        boutons.forEach(function(bouton) {
+            bouton.addEventListener("click", function() {
+                afficherCategorie(
+                    bouton.dataset.categorieBouton,
+                    bouton.textContent.trim()
+                );
+            });
+
+        });
+
+        optionsMobile.forEach(function(option) {
+            option.addEventListener("click", function() {
+                afficherCategorie(
+                    option.dataset.mobileCategorie,
+                    option.dataset.nom
+                );
+                fermerFiltre();
+            });
+
+        });
+
+        afficherCategorie("toutes", "Toutes");
+
+    })();
 </script>
 
 
