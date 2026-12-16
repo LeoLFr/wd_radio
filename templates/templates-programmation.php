@@ -246,7 +246,7 @@ foreach ($programme as $jour => $liste) {
 
                     ?>
 
-                    <div class="flex lg:gap-5 py-2 lg:first:*:mt-10 lg:last:mb-10 lg:overflow-hidden lg:flex-row flex-col first:*:mt-2 last:mb-2 gap-0">
+                    <div class="flex lg:gap-5 py-2 lg:first:*:mt-10 lg:last:mb-10 lg:overflow-hidden lg:flex-row flex-col first:*:mt-2 last:mb-2 gap-0 card-reveal">
 
                         <div class="lg:ml-2">
                             <p class="px-2 lg:py-20 whitespace-nowrap font-semibold gap-2 w-15 py-5">
