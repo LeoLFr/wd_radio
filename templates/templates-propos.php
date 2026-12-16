@@ -48,14 +48,21 @@ $number_contact = $contact["number-contact"] ?? "";
 <div class="h-[15vh] bg-beige"></div>
 <section class="bg-beige container relative z-10">
 
-    <div class="flex gap-2 mb-5 font-semibold items-center">
+    <div class="flex mb-5 font-semibold md:items-center md:flex-row flex-col">
+        <div>
+            <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark md:px-2 py-1 transition-colors duration-300 hover:text-white">
+                <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+                Accueil
+            </a>
+            <span class="md:ml-1">></span>
+        </div>
 
-        <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark px-2 py-1 transition-colors duration-300 hover:text-white">
-            <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
-            Accueil
-        </a>
-        <span>></span>
-        <span class="text-dark font-semibold relative">À propos</span>
+        <div>
+            <a href="<?php echo esc_url(home_url('/actualite/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark md:px-2 py-1 transition-colors duration-300 hover:text-white">
+                <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+                À propos
+            </a>
+        </div>
     </div>
 
     <h2 class="text-3xl md:text-4xl mb-6 md:mb-10 font-semibold">

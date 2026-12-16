@@ -10,20 +10,28 @@ get_header();
 
     <div class="container">
 
-    <div class="flex gap-2 mb-5 font-semibold items-center">
-        <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark px-2 py-1  transition-colors duration-300 hover:text-white">
-            <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
-            Accueil
-        </a>
-        <span>></span>
-            <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
-            <a href="<?php echo esc_url(home_url('/vitrinelocale')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark px-2 py-1  transition-colors duration-300 hover:text-white">
-            <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
-                Vitrine locale
-            </a>
-        <span>></span>
-        <span class="text-dark font-semibold relative">L'article</span>
-    </div>
+        <div class="flex mb-5 font-semibold md:items-center md:flex-row flex-col">
+            <div>
+                <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark md:px-2 py-1 transition-colors duration-300 hover:text-white">
+                    <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+                    Accueil
+                </a>
+                <span class="md:ml-1">></span>
+            </div>
+
+            <div>
+                <a href="<?php echo esc_url(home_url('/actualite/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark md:px-2 py-1 transition-colors duration-300 hover:text-white">
+                    <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+                    Actualités
+                </a>
+                <span class="md:ml-1">></span>
+            </div>
+
+            <span class="text-dark font-semibold relative ">
+                <span class="md:px-2 py-1"><?php echo esc_html(wp_trim_words(get_the_title(), 3, '...')); ?></span>
+
+            </span>
+        </div>
 
         <?php while (have_posts()) : the_post(); ?>
             <?php
