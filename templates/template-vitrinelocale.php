@@ -34,11 +34,6 @@ get_header();
         <?php the_title(); ?>
     </h2>
 
-    </div>
-    </div>
-    </div>
-    </div>
-
 </section>
 
 
@@ -194,7 +189,7 @@ get_header();
 
                 ?>
 
-                <article data-categorie="<?php echo esc_attr($categories_attribut); ?>" style="--cat-color: <?php echo esc_attr($cat_color); ?>" class="relative text-beige bg-(--cat-color) sm:bg-transparent sm:text-dark sm:hover:bg-purple sm:hover:text-beige transition-all duration-300 hover:cursor-pointer group rounded-md overflow-hidden">
+                <article data-categorie="<?php echo esc_attr($categories_attribut); ?>" style="--cat-color: <?php echo esc_attr($cat_color); ?>" class="relative text-beige bg-(--cat-color) sm:bg-transparent sm:text-dark sm:hover:bg-purple sm:hover:text-beige transition-all duration-300 hover:cursor-pointer group rounded-md overflow-hidden card-reveal">
 
                     <a href="<?php the_permalink(); ?>" class="absolute inset-0 z-10" aria-label="<?php echo esc_attr(get_the_title()); ?>">
                     </a>
@@ -210,28 +205,25 @@ get_header();
                             ?>
 
                         <?php endif; ?>
+                            <div class="absolute bottom-0 left-0 z-20 pointer-events-none px-4 py-1 rounded-tr-md
+                                bg-purple sm:bg-beige sm:group-hover:bg-purple
+                                transition-colors duration-300
 
-                        <div class="absolute bottom-0 left-0 z-20 pointer-events-none px-4 py-1 rounded-tr-md
+                                after:content-['']
+                                after:absolute after:bottom-0 after:-right-3
+                                after:w-3 after:h-3 after:rounded-bl-md
+                                after:shadow-[-3px_3px_0_0_var(--cat-color)]
+                                sm:after:shadow-[-3px_3px_0_0_#FFFBEF]
+                                sm:group-hover:after:shadow-[-3px_3px_0_0_#A768F4]
+                                after:transition-shadow after:duration-300
 
-                            bg-(--cat-color)
-                            sm:bg-beige
-                            sm:group-hover:bg-purple
-
-                            transition-all duration-300
-
-                            after:content-['']
-                            after:absolute after:bottom-0 after:-right-3
-                            after:w-3 after:h-3 after:rounded-bl-md
-                            after:shadow-[-3px_3px_0_0_var(--cat-color)]
-                            sm:after:shadow-[-3px_3px_0_0_#FFFBEF]
-                            sm:group-hover:after:shadow-[-3px_3px_0_0_#A768F4]
-
-                            before:content-['']
-                            before:absolute before:-top-3 before:left-0
-                            before:w-3 before:h-3 before:rounded-bl-md
-                            before:shadow-[-3px_3px_0_0_var(--cat-color)]
-                            sm:before:shadow-[-3px_3px_0_0_#FFFBEF]
-                            sm:group-hover:before:shadow-[-3px_3px_0_0_#A768F4]">
+                                before:content-['']
+                                before:absolute before:-top-3 before:left-0
+                                before:w-3 before:h-3 before:rounded-bl-md
+                                before:shadow-[-3px_3px_0_0_var(--cat-color)]
+                                sm:before:shadow-[-3px_3px_0_0_#FFFBEF]
+                                sm:group-hover:before:shadow-[-3px_3px_0_0_#A768F4]
+                                before:transition-shadow before:duration-300">
 
                             <span class="text-sm uppercase font-semibold text-beige sm:text-dark sm:group-hover:text-beige transition-all duration-300">
 
