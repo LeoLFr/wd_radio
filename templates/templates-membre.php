@@ -16,48 +16,31 @@ $link_form_membre = $form_membre["link-form-membre"] ?? "";
 ?>
 
 
-<?php if (has_post_thumbnail()) : ?>
+<div class="h-[15vh] bg-beige"></div>
+<section class="bg-beige container relative z-10">
 
-    <section class="relative rounded-t-xl overflow-hidden">
-
-        <?php
-        the_post_thumbnail('full', [
-            'class' => 'absolute top-0 left-0 w-full h-[30vh] object-cover object-[35%_65%] z-0',
-            'alt'   => get_the_title()
-        ]);
-        ?>
-
-        <div class="absolute inset-0 bg-black/30 pointer-events-none z-1 h-[30vh]"></div>
-
-        <div class="relative h-[30vh] z-2">
-
-            <div class="absolute bottom-0 container">
-
-                <div class="relative w-fit">
-
-                    <div class="absolute top-0 bottom-0 left-[-100vw] right-0 bg-beige
-                        rounded-tr-xl
-                        after:content-[''] after:absolute
-                        after:bottom-0 after:-right-4
-                        after:w-4 after:h-4
-                        after:rounded-bl-xl
-                        after:shadow-[-4px_4px_0_0_#FFFBEF]">
-                    </div>
-
-                    <div class="relative py-6 pr-6 lg:pr-12">
-
-                        <h1 class="text-xl sm:text-3xl lg:text-5xl font-semibold uppercase">
-                            <?php the_title(); ?>
-                        </h1>
-
-                    </div>
-                </div>
-            </div>
+    <div class="flex mb-5 font-semibold md:items-center md:flex-row flex-col">
+        <div>
+            <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark md:px-2 py-1 transition-colors duration-300 hover:text-white">
+                <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+                Accueil
+            </a>
+            <span class="md:ml-1">></span>
         </div>
 
-    </section>
+        <div>
+            <a href="<?php echo esc_url(home_url('/devenir-membre/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark md:px-2 py-1 transition-colors duration-300 hover:text-white">
+                <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+                Devenir membre
+            </a>
+        </div>
+    </div>
 
-<?php endif; ?>
+    <h2 class="text-3xl md:text-4xl mb-6 md:mb-10 font-semibold">
+        <?php the_title(); ?>
+    </h2>
+
+</section>
 
 <section class="bg-beige container z-10 relative">
 
