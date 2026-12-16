@@ -1902,6 +1902,9 @@
       .sm\:hover\:bg-purple:hover {
         background-color: var(--Purple);
       }
+      .sm\:hover\:text-\(--slot-text\):hover {
+        color: var(--slot-text);
+      }
       .sm\:hover\:text-beige:hover {
         color: var(--Beige);
       }

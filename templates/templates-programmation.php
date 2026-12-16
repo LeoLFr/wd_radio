@@ -246,7 +246,7 @@ foreach ($programme as $jour => $liste) {
 
                     ?>
 
-                    <div class="flex lg:gap-5 py-2 lg:first:*:mt-10 lg:last:mb-10 lg:overflow-hidden lg:flex-row flex-col first:*:mt-2 last:mb-2 gap-0 card-reveal">
+                    <div class="flex lg:gap-5 py-2 lg:first:*:mt-10 lg:last:mb-10 lg:overflow-hidden lg:flex-row flex-col first:*:mt-2 last:mb-2 gap-0">
 
                         <div class="lg:ml-2">
                             <p class="px-2 lg:py-20 whitespace-nowrap font-semibold gap-2 w-15 py-5">
@@ -255,7 +255,7 @@ foreach ($programme as $jour => $liste) {
                         </div>
 
                         <div style="--slot-color: <?php echo esc_attr($periode["couleur"]); ?>; --slot-text: <?php echo esc_attr($periode["texte"]); ?>"
-                            class="flex flex-col w-full group">
+                            class="flex flex-col w-full group card-reveal">
 
                             <div
                                 class="bg-dark/3 py-5 px-6 rounded-t-md mb-0.5 relative">
@@ -341,8 +341,8 @@ foreach ($programme as $jour => $liste) {
 
             <?php foreach ($toutes_emissions as $emission) : ?>
 
-                <a href="<?php echo esc_url($emission["lien"]); ?>"
-                    class="bg-dark/5 rounded-md overflow-hidden hover:bg-dark hover:text-beige hover:shadow-sm duration-300 transition-all">
+                <a href="<?php echo esc_url($emission["lien"]); ?>
+                    "class="card-reveal bg-dark/5 rounded-md overflow-hidden hover:bg-dark hover:text-beige hover:shadow-sm duration-300 transition-all">
 
                     <?php if ($emission["image"]) : ?>
 
@@ -461,6 +461,42 @@ foreach ($programme as $jour => $liste) {
 
 
         function afficherJour(nom, animer) {
+
+        // Réinitialiser les animations des cartes du jour affiché
+        const cartesVisibles = gsap.utils.toArray(
+            `[data-jour-panneau="${nom}"] .card-reveal`
+        );
+
+        gsap.killTweensOf(cartesVisibles);
+
+        gsap.set(cartesVisibles, {
+            opacity: 0,
+            y: 20
+        });
+
+        // Recalculer les positions après affichage du panneau
+        requestAnimationFrame(() => {
+
+            ScrollTrigger.refresh();
+
+            ScrollTrigger.batch(cartesVisibles, {
+                start: 'top 88%',
+
+                onEnter: (elements) => {
+                    gsap.to(elements, {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.4,
+                        stagger: 0.10,
+                        ease: 'back.out(0.8)',
+                        overwrite: true
+                    });
+                },
+
+                once: true
+            });
+
+        });
 
             boutons.forEach(function(b) {
                 const actif = b.dataset.jourBouton === nom;

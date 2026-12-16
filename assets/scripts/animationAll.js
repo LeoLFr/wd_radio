@@ -58,6 +58,7 @@ gsap.registerPlugin(ScrollTrigger);
 });
 
 
+
 function initCardReveal() {
 
     gsap.registerPlugin(ScrollTrigger);
@@ -65,6 +66,11 @@ function initCardReveal() {
     const cards = gsap.utils.toArray('.card-reveal');
 
     if (!cards.length) return;
+
+    gsap.set(cards, {
+        opacity: 0,
+        y: 20
+    });
 
     ScrollTrigger.batch(cards, {
         start: 'top 88%',

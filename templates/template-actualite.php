@@ -220,8 +220,7 @@ foreach ($query->posts as $actu) {
 
                                 group-hover:before:shadow-[-3px_3px_0_0_#FFFBEF]
                                 before:shadow-[-3px_3px_0_0_var(--cat-color)]
-                                before:transition-all before:duration-300
-                            ">
+                                before:transition-all before:duration-300">
 
                                 <span class="text-sm uppercase font-semibold text-beige group-hover:text-dark transition-all duration-300">
                                     <?php echo esc_html(implode(", ", $actu_categories)); ?>
