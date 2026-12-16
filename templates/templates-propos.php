@@ -44,56 +44,23 @@ $number_contact = $contact["number-contact"] ?? "";
 // var_dump($conseiladmin);
 ?>
 
-<!-- header -->
-
-<?php if (has_post_thumbnail()) : ?>
-
-    <section class="relative rounded-t-xl overflow-hidden">
-
-        <?php
-        the_post_thumbnail('full', [
-            'class' => 'absolute top-0 left-0 w-full h-[30vh] object-cover object-[35%_65%] z-0',
-            'alt'   => get_the_title()
-        ]);
-        ?>
-
-        <div class="absolute inset-0 bg-black/30 pointer-events-none z-1 h-[30vh]"></div>
-
-        <div class="relative h-[30vh] z-2">
-
-            <div class="absolute bottom-0 container">
-
-                <div class="relative w-fit">
-
-                    <div class="absolute top-0 bottom-0 left-[-100vw] right-0 bg-beige rounded-tr-xl after:content-[''] after:absolute after:bottom-0 after:-right-4 after:w-4 after:h-4 after:rounded-bl-xl after:shadow-[-4px_4px_0_0_#FFFBEF]"></div>
-
-                    <div class="relative py-6 pr-6 lg:pr-12">
-
-                        <h1 class="text-xl sm:text-3xl lg:text-5xl font-semibold uppercase">
-                            <?php the_title(); ?>
-                        </h1>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </section>
-
-<?php endif; ?>
-
 <!-- section : notre mission -->
+<div class="h-[15vh] bg-beige"></div>
+<section class="bg-beige container relative z-10">
 
-<section class="bg-beige container py-[3vw] relative z-10">
+    <div class="flex gap-2 mb-5 font-semibold items-center">
 
-            <div class="flex gap-2 mb-5 font-semibold items-center">
-                <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark px-2 py-1 transition-colors duration-300 hover:text-white">
-                    <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
-                    Accueil
-                </a>
-                <span>></span>
-                <span class="text-dark font-semibold relative">À propos</span>
-            </div>
+        <a href="<?php echo esc_url(home_url('/')); ?>" class="group relative isolate inline-block rounded-sm font-semibold text-dark px-2 py-1 transition-colors duration-300 hover:text-white">
+            <span class="absolute inset-0 z-[-1] origin-left scale-x-0 rounded-sm bg-orange-flash transition-transform duration-300 ease-out group-hover:scale-x-100"></span>
+            Accueil
+        </a>
+        <span>></span>
+        <span class="text-dark font-semibold relative">À propos</span>
+    </div>
+
+    <h2 class="text-3xl md:text-4xl mb-6 md:mb-10 font-semibold">
+        <?php the_title(); ?>
+    </h2>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
 
@@ -191,7 +158,7 @@ $position = 0;
 
             ?>
 
-                <div style="--slot-color: <?php echo esc_attr($couleur["couleur"]); ?>; --slot-text: <?php echo esc_attr($couleur["texte"]); ?>" class="relative flex flex-col gap-6 border-(--slot-color) border-2 rounded-xl rounded-tl-none border-b-4 border-r-4 p-6 bg-(--slot-color) text-beige sm:bg-transparent sm:text-dark sm:hover:bg-(--slot-color) sm:hover:text-beige transition-all duration-300">
+            <div style="--slot-color: <?php echo esc_attr($couleur["couleur"]); ?>; --slot-text: <?php echo esc_attr($couleur["texte"]); ?>" class="relative flex flex-col gap-6 border-(--slot-color) border-2 rounded-xl rounded-tl-none border-b-4 border-r-4 p-6 bg-(--slot-color) text-beige sm:bg-transparent sm:text-dark sm:hover:bg-(--slot-color) sm:hover:text-beige transition-all duration-300">
 
                 <button type="button" class="voir-plus absolute inset-0 z-10 cursor-pointer rounded-xl rounded-tl-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark" data-member="<?php echo $index; ?>" aria-haspopup="dialog" aria-label="Voir le profil de <?php echo esc_attr($membre['nom']); ?>"></button>
 
