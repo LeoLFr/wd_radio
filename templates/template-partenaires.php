@@ -68,14 +68,14 @@ $prix4 = $plan_de_visibilite["prix4"] ?? "";
                 <?php endif; ?>
 
                 <div class="justify-center items-center mt-10 hidden xl:block">
-                    <table class="table-fixed w-4/5 mx-auto bg-orange-flash">
+                    <table class="table-fixed w-4/5 mx-auto">
                         <thead class="mb-5">
-                            <tr class="bg-purple-dark text-white">
-                                <th class="p-5 text-xl">Avantages</th>
-                                <th class="p-3 text-xl"><?php echo esc_html($prix1); ?></th>
-                                <th class="p-3 text-xl"><?php echo esc_html($prix2); ?></th>
-                                <th class="p-3 text-xl"><?php echo esc_html($prix3); ?></th>
-                                <th class="p-3 text-xl"><?php echo esc_html($prix4); ?></th>
+                            <tr class="bg-dark/5">
+                                <th class="p-5 text-3xl">Avantages</th>
+                                <th class="p-3 text-3xl"><?php echo esc_html($prix1); ?></th>
+                                <th class="p-3 text-3xl"><?php echo esc_html($prix2); ?></th>
+                                <th class="p-3 text-3xl"><?php echo esc_html($prix3); ?></th>
+                                <th class="p-3 text-3xl"><?php echo esc_html($prix4); ?></th>
                             </tr>
                         </thead>
                         <tbody>
