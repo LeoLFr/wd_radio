@@ -3,94 +3,69 @@
 
 <section class="container pt-40 pb-20">
 
-    <!-- TITRE -->
+    <h1 class="text-3xl md:text-4xl mb-5 font-semibold">
+        Résultats de recherche
+    </h1>
 
-    <div class="mb-16">
-
-        <p class="text-sm uppercase opacity-50 mb-4">
-            Recherche
-        </p>
-
-        <h1 class="text-5xl md:text-7xl font-semibold uppercase text-dark">
-            Résultats
-        </h1>
-
-        <p class="mt-6 text-lg text-dark/60">
-            <?php
-            global $wp_query;
-            echo esc_html($wp_query->found_posts);
-            ?>
-            résultat(s) pour
-            <span class="font-semibold text-dark">
-                "<?php echo esc_html(get_search_query()); ?>"
-            </span>
-        </p>
-
-    </div>
-
-
-    <!-- RÉSULTATS -->
+    <p class="text-dark/50 mb-12">
+        <?php echo esc_html($wp_query->found_posts); ?> résultat(s) pour
+        "<?php echo esc_html(get_search_query()); ?>"
+    </p>
 
     <?php if (have_posts()) : ?>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
             <?php while (have_posts()) : the_post(); ?>
 
-                <article class="group bg-dark rounded-lg overflow-hidden flex flex-col">
+                <article class="bg-purple rounded-md text-beige overflow-hidden">
 
-                    <!-- IMAGE -->
-
-                    <a href="<?php the_permalink(); ?>" class="block overflow-hidden aspect-[4/3]">
+                    <a href="<?php the_permalink(); ?>">
 
                         <?php if (has_post_thumbnail()) : ?>
 
                             <?php the_post_thumbnail('large', [
-                                'class' => 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-105'
+                                'class' => 'w-full h-25 object-cover mb-5'
                             ]); ?>
 
                         <?php else : ?>
 
-                            <div class="w-full h-full bg-purple flex items-center justify-center">
-                                <span class="text-beige text-sm uppercase opacity-60">
-                                    Aucune image
-                                </span>
-                            </div>
+                            <div class="w-full h-30 bg-beige border-2 border-purple rounded-t-md mb-5"></div>
 
                         <?php endif; ?>
 
-                    </a>
+                        <div class="px-5 pb-5">
 
+                            <p class="text-sm uppercase opacity-50 mb-2">
 
-                    <!-- CONTENU -->
+                                <?php
+                                $type = get_post_type();
 
-                    <div class="p-6 flex flex-col flex-1">
+                                $types = [
+                                    'page'           => 'Page',
+                                    'post'           => 'Article',
+                                    'emission'       => 'Émission',
+                                    'actualite'      => 'Actualité',
+                                    'vitrinelocale'  => 'Vitrine locale',
+                                    'etatsdesroutes' => 'État des routes',
+                                ];
 
-                        <p class="text-xs uppercase text-beige/50 mb-4">
-                            <?php echo esc_html(get_post_type()); ?>
-                        </p>
+                                echo esc_html($types[$type] ?? ucfirst($type));
+                                ?>
 
-                        <h2 class="text-2xl md:text-3xl uppercase font-semibold text-beige mb-4">
-                            <?php the_title(); ?>
-                        </h2>
-
-                        <?php if (has_excerpt()) : ?>
-
-                            <p class="text-sm text-beige/60 mb-8">
-                                <?php echo esc_html(get_the_excerpt()); ?>
                             </p>
 
-                        <?php endif; ?>
+                            <h2 class="text-2xl font-semibold uppercase">
+                                <?php the_title(); ?>
+                            </h2>
 
-                        <a
-                            href="<?php the_permalink(); ?>"
-                            class="mt-auto inline-flex items-center gap-3 text-beige uppercase text-sm font-semibold transition-colors hover:text-purple"
-                        >
-                            En détails
-                            <span>↗</span>
-                        </a>
+                            <p class="mt-2 text-sm">
+                                En détails
+                            </p>
 
-                    </div>
+                        </div>
+
+                    </a>
 
                 </article>
 
@@ -98,50 +73,19 @@
 
         </div>
 
+        <div class="flex justify-between mt-12">
 
-        <!-- PAGINATION -->
+            <?php previous_posts_link('← Précédent'); ?>
 
-        <div class="mt-16 flex justify-between items-center text-dark">
-
-            <div>
-                <?php
-                previous_posts_link('← Précédent');
-                ?>
-            </div>
-
-            <div>
-                <?php
-                next_posts_link('Suivant →');
-                ?>
-            </div>
+            <?php next_posts_link('Suivant →'); ?>
 
         </div>
-
 
     <?php else : ?>
 
-
-        <!-- AUCUN RÉSULTAT -->
-
-        <div class="py-20 border-t border-dark/20">
-
-            <h2 class="text-3xl md:text-5xl uppercase font-semibold text-dark mb-6">
-                Aucun résultat
-            </h2>
-
-            <p class="text-dark/60 text-lg mb-10">
-                Nous n'avons trouvé aucun contenu correspondant à votre recherche.
-            </p>
-
-            <a
-                href="<?php echo esc_url(home_url('/')); ?>"
-                class="inline-flex bg-dark text-beige px-6 py-4 rounded-lg uppercase text-sm font-semibold hover:bg-purple transition-colors"
-            >
-                Retour à l'accueil
-            </a>
-
-        </div>
-
+        <p class="text-xl">
+            Aucun résultat pour "<?php echo esc_html(get_search_query()); ?>"
+        </p>
 
     <?php endif; ?>
 

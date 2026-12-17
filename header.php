@@ -213,4 +213,4 @@ foreach ($categories_menu as $categorie) {
 
     </header>
 
-    <main class="min-h-screen bg-beige">
+    <main class=" bg-beige">

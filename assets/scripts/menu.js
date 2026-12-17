@@ -256,7 +256,13 @@ document.addEventListener("DOMContentLoaded", () => {
             gsap.delayedCall(0.85, () => {
 
                 if (estOuvert && overlayActif === recherche) {
+
                     inputRecherche.focus();
+
+                    const longueur = inputRecherche.value.length;
+
+                    inputRecherche.setSelectionRange(longueur, longueur);
+
                 }
 
             });
