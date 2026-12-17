@@ -1,53 +1,55 @@
 <?php
 
 $categories_menu = get_terms([
-    'taxonomy'   => 'categorie_menu',
-    'hide_empty' => true,
-    'orderby'    => 'term_id',
-    'order'      => 'ASC',
+  'taxonomy'   => 'categorie_menu',
+  'hide_empty' => true,
+  'orderby'    => 'term_id',
+  'order'      => 'ASC',
 ]);
 
 if (is_wp_error($categories_menu)) {
-    $categories_menu = [];
+  $categories_menu = [];
 }
 
 usort($categories_menu, function ($a, $b) {
-    $ordreA = (int) get_term_meta($a->term_id, 'ordre', true);
-    $ordreB = (int) get_term_meta($b->term_id, 'ordre', true);
+  $ordreA = (int) get_term_meta($a->term_id, 'ordre', true);
+  $ordreB = (int) get_term_meta($b->term_id, 'ordre', true);
 
-    if ($ordreA === $ordreB) {
-        return $a->term_id - $b->term_id;
-    }
+  if ($ordreA === $ordreB) {
+    return $a->term_id - $b->term_id;
+  }
 
-    return $ordreA - $ordreB;
+  return $ordreA - $ordreB;
 });
 
 $colonnes = [];
 
 foreach ($categories_menu as $categorie) {
 
-    $pages_categorie = get_posts([
-        'post_type'   => 'page',
-        'post_status' => 'publish',
-        'numberposts' => -1,
-        'orderby'     => ['menu_order' => 'ASC', 'title' => 'ASC'],
-        'tax_query'   => [
-            [
-                'taxonomy' => 'categorie_menu',
-                'field'    => 'term_id',
-                'terms'    => $categorie->term_id,
-            ],
-        ],
-    ]);
+  $pages_categorie = get_posts([
+    'post_type'   => 'page',
+    'post_status' => 'publish',
+    'numberposts' => -1,
+    'orderby'     => ['menu_order' => 'ASC', 'title' => 'ASC'],
+    'tax_query'   => [
+      [
+        'taxonomy' => 'categorie_menu',
+        'field'    => 'term_id',
+        'terms'    => $categorie->term_id,
+      ],
+    ],
+  ]);
 
-    $colonnes[] = [
-        'titre' => $categorie->name,
-        'pages' => $pages_categorie,
-    ];
+  $colonnes[] = [
+    'titre' => $categorie->name,
+    'pages' => $pages_categorie,
+  ];
 }
 
 $page_confidentialite = get_page_by_path('confidentialite');
 $url_confidentialite  = $page_confidentialite ? get_permalink($page_confidentialite) : '#';
+$page_accessibilite = get_page_by_path('accessibilite');
+$url_accessibilite  = $page_accessibilite ? get_permalink($page_accessibilite) : '#';
 ?>
 
 </main>
@@ -140,7 +142,7 @@ $url_confidentialite  = $page_confidentialite ? get_permalink($page_confidential
         <p class="mb-1 text-sm uppercase text-beige opacity-60 md:mb-4">Truc ici</p>
 
         <a href="<?php echo esc_url($url_confidentialite); ?>" class="text-lg uppercase transition-opacity hover:opacity-70 md:text-xl">Confidentialité</a>
-        <a href="#" class="text-lg uppercase transition-opacity hover:opacity-70 md:text-xl">Accessibilité</a>
+        <a href="<?php echo esc_url($url_accessibilite); ?>" class="text-lg uppercase transition-opacity hover:opacity-70 md:text-xl">Accessibilité</a>
       </div>
 
     </div>
