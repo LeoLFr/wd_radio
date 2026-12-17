@@ -67,7 +67,7 @@ $prix4 = $plan_de_visibilite["prix4"] ?? "";
                     <?php endforeach; ?>
                 <?php endif; ?>
 
-                <div class="justify-center items-center mt-10 ">
+                <div class="justify-center items-center mt-10 hidden xl:block">
                     <table class="table-fixed w-4/5 mx-auto bg-orange-flash">
                         <thead class="mb-5">
                             <tr class="bg-purple-dark text-white">
@@ -119,7 +119,59 @@ $prix4 = $plan_de_visibilite["prix4"] ?? "";
                         </tbody>
                     </table>
                 </div>
+                <div class="w-4/5 mt-10 mx-auto xl:hidden">
+
+                    <div>
+                        <div class="border-b-2 border-black p-5 font-bold text-5xl">
+                            <?php echo esc_html($prix1); ?>
+                        </div>
+                        <div class="bg-beige border-b-2 border-t-2 border-black p-5">
+                            <ul class="list-disc pl-4">
+                                <li>Remerciement Facebook</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-10">
+                        <div class="border-b-2 border-black p-5 font-bold text-5xl">
+                            <?php echo esc_html($prix2); ?>
+                        </div>
+                        <div class="bg-beige border-b-2 border-t-2 border-black p-5">
+                            <ul class="list-disc pl-4">
+                                <li>Remerciement Facebook</li>
+                                <li>Petit logo sur affiche lors de réimpressions</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-10">
+                        <div class="border-b-2 border-black p-5 font-bold text-5xl">
+                            <?php echo esc_html($prix3); ?>
+                        </div>
+                        <div class="bg-beige border-b-2 border-t-2 border-black p-5">
+                            <ul class="list-disc pl-4">
+                                <li>Remerciement Facebook</li>
+                                <li>Grand logo sur affiche lors de réimpressions</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-10">
+                        <div class="border-b-2 border-black p-5 font-bold text-5xl">
+                            <?php echo esc_html($prix4); ?>
+                        </div>
+                        <div class="bg-beige border-b-2 border-t-2 border-black p-5">
+                            <ul class="list-disc pl-4">
+                                <li>Remerciement Facebook</li>
+                                <li>Grand logo sur affiche lors de réimpressions</li>
+                                <li>Bannière à l’événement-bénéfice et logo sur le site Internet</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
             </div>
+
             <?php if (!empty($link_form_partenaire)) : ?>
 
                 <div class="flex mx-auto justify-center items-center">
