@@ -7,11 +7,16 @@ Template Name: Devenir partenaire
 get_header();
 
 $form_partenaire = get_field("form-partenaire");
+$plan_de_visibilite = get_field("plan-de-visibilite");
 
 $title_form_partenaire = $form_partenaire["form-title-partenaire"] ?? "";
 $form_description_partenaire_rep = $form_partenaire["form-description-partenaire-rep"] ?? [];
 $link_form_partenaire = $form_partenaire["link-form-partenaire"] ?? "";
 
+$prix1 = $plan_de_visibilite["prix1"] ?? "";
+$prix2 = $plan_de_visibilite["prix2"] ?? "";
+$prix3 = $plan_de_visibilite["prix3"] ?? "";
+$prix4 = $plan_de_visibilite["prix4"] ?? "";
 
 ?>
 
