@@ -189,7 +189,7 @@ get_header();
 
                 ?>
 
-                <article data-categorie="<?php echo esc_attr($categories_attribut); ?>" style="--cat-color: <?php echo esc_attr($cat_color); ?>" class="relative text-beige bg-(--cat-color) sm:bg-transparent sm:text-dark sm:hover:bg-purple sm:hover:text-beige transition-all duration-300 hover:cursor-pointer group rounded-md overflow-hidden card-reveal">
+                <article data-categorie="<?php echo esc_attr($categories_attribut); ?>" style="--cat-color: <?php echo esc_attr($cat_color); ?>" class="relative shadow-sm text-beige bg-(--cat-color) sm:bg-transparent sm:text-dark sm:hover:bg-purple sm:hover:text-beige transition-all duration-300 hover:cursor-pointer group rounded-md overflow-hidden card-reveal">
 
                     <a href="<?php the_permalink(); ?>" class="absolute inset-0 z-10" aria-label="<?php echo esc_attr(get_the_title()); ?>">
                     </a>
