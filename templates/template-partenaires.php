@@ -49,6 +49,9 @@ $prix4 = $plan_de_visibilite["prix4"] ?? "";
 
     <div class="h-[10vh]"></div>
 
+
+
+
     <div>
         <div>
             <div class="mb-10">
@@ -64,12 +67,67 @@ $prix4 = $plan_de_visibilite["prix4"] ?? "";
                     <?php endforeach; ?>
                 <?php endif; ?>
 
-                <?php if (!empty($link_form_partenaire)) : ?>
+                <div class="justify-center items-center mt-10 ">
+                    <table class="table-fixed w-4/5 mx-auto bg-orange-flash">
+                        <thead class="mb-5">
+                            <tr class="bg-purple-dark text-white">
+                                <th class="p-5 text-xl">Avantages</th>
+                                <th class="p-3 text-xl"><?php echo esc_html($prix1); ?></th>
+                                <th class="p-3 text-xl"><?php echo esc_html($prix2); ?></th>
+                                <th class="p-3 text-xl"><?php echo esc_html($prix3); ?></th>
+                                <th class="p-3 text-xl"><?php echo esc_html($prix4); ?></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="border-b-2 border-black bg-beige p-5 font-semibold text-lg">Remerciement Facebook</td>
+                                <td class="text-center border-b-2 border-black p-3 bg-orange-light">X</td>
+                                <td class="text-center border-b-2 border-black p-3 bg-orange-light">X</td>
+                                <td class="text-center border-b-2 border-black p-3 bg-orange-light">X</td>
+                                <td class="text-center border-b-2 border-black p-3 bg-orange-light">X</td>
+                            </tr>
+                            <tr>
+                                <td class="border-b-2 border-black bg-beige p-5 font-semibold text-lg">Petit logo sur affiche lors de
+                                    réimpressions</td>
+                                <td class="text-center border-b-2 border-black p-3 bg-beige">-</td>
+                                <td class="text-center border-b-2 border-black p-3 bg-orange-light">X</td>
+                                <td class="text-center border-b-2 border-black p-3 bg-beige">-</td>
+                                <td class="text-center border-b-2 border-black p-3 bg-beige">-</td>
+                            </tr>
+                            <tr>
+                                <td class="border-b-2 border-black bg-beige p-5 font-semibold text-lg">Grand logo sur afiche lors de
+                                    réimpressions</td>
+                                <td class="text-center border-b-2 border-black p-3 bg-beige">-</td>
+                                <td class="text-center border-b-2 border-black p-3 bg-beige">-</td>
+                                <td class="text-center border-b-2 border-black p-3 bg-orange-light">X</td>
+                                <td class="text-center border-b-2 border-black p-3 bg-orange-light">X</td>
+                            </tr>
+                            <tr>
+                                <td class="border-b-2 border-black bg-beige p-5 font-semibold text-lg">Bannière à l’événement-bénéfice</td>
+                                <td class="text-center border-b-2 border-black p-3 bg-beige">-</td>
+                                <td class="text-center border-b-2 border-black p-3 bg-beige">-</td>
+                                <td class="text-center border-b-2 border-black p-3 bg-beige">-</td>
+                                <td class="text-center border-b-2 border-black p-3 bg-orange-light">X</td>
+                            </tr>
+                            <tr>
+                                <td class="border-b-2 border-black bg-beige p-5 font-semibold text-lg">Logo sur le site Internet</td>
+                                <td class="text-center border-b-2 border-black p-3 bg-beige">-</td>
+                                <td class="text-center border-b-2 border-black p-3 bg-beige">-</td>
+                                <td class="text-center border-b-2 border-black p-3 bg-beige">-</td>
+                                <td class="text-center border-b-2 border-black p-3 bg-orange-light">X</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
-            <a href="<?php echo esc_url($link_form_partenaire["url"]); ?>" target="<?php echo esc_attr($link_form_partenaire["target"] ?: "_self"); ?>"
-                class="whitespace-nowrap text-lg border-3 p-3 font-semibold shadow-[8px_8px_0px_#000] hover:shadow-[6px_6px_0px_#000] hover:bg-orange-flash hover:border-black hover:text-beige transition-all duration-150"><?php echo esc_html($link_form_partenaire["title"]); ?> </a>
+            <?php if (!empty($link_form_partenaire)) : ?>
 
-        <?php endif; ?>
+                <div class="flex mx-auto justify-center items-center">
+                    <a href="<?php echo esc_url($link_form_partenaire["url"]); ?>" target="<?php echo esc_attr($link_form_partenaire["target"] ?: "_self"); ?>"
+                        class="whitespace-nowrap text-lg border-3 p-3 font-semibold shadow-[8px_8px_0px_#000] hover:shadow-[6px_6px_0px_#000] hover:bg-orange-flash hover:border-black hover:text-beige transition-all duration-150"><?php echo esc_html($link_form_partenaire["title"]); ?> </a>
+                </div>
+
+            <?php endif; ?>
         </div>
     </div>
 </section>
