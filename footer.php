@@ -50,6 +50,11 @@ $page_confidentialite = get_page_by_path('confidentialite');
 $url_confidentialite  = $page_confidentialite ? get_permalink($page_confidentialite) : '#';
 $page_accessibilite = get_page_by_path('accessibilite');
 $url_accessibilite  = $page_accessibilite ? get_permalink($page_accessibilite) : '#';
+$page_politique_rotation = get_page_by_path('politique-de-rotation-musicale');
+
+$url_politique_rotation = $page_politique_rotation
+  ? get_permalink($page_politique_rotation)
+  : '';
 ?>
 
 </main>
@@ -143,6 +148,7 @@ $url_accessibilite  = $page_accessibilite ? get_permalink($page_accessibilite) :
 
         <a href="<?php echo esc_url($url_confidentialite); ?>" class="text-lg uppercase transition-opacity hover:opacity-70 md:text-xl">Confidentialité</a>
         <a href="<?php echo esc_url($url_accessibilite); ?>" class="text-lg uppercase transition-opacity hover:opacity-70 md:text-xl">Accessibilité</a>
+        <a href="<?php echo esc_url($url_politique_rotation); ?>" class="text-lg uppercase transition-opacity hover:opacity-70 md:text-xl">Politique de rotation musicale</a>
       </div>
 
     </div>
