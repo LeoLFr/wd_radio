@@ -120,6 +120,13 @@ foreach ($programme as $jour => $liste) {
     });
 }
 
+
+$deposer_un_projet_demission = get_field("deposer-un-projet-demission");
+
+$texte_projet_emission = $deposer_un_projet_demission["texte-projet-emission"] ?? "";
+$lien_vers_le_document = $deposer_un_projet_demission["lien-vers-le-document"] ?? [];
+
+
 ?>
 
 <section class="bg-beige">
@@ -214,11 +221,7 @@ foreach ($programme as $jour => $liste) {
 
             </div>
 
-            <a
-                href="#"
-                class="w-full rounded-md bg-dark px-5 py-3 text-center font-semibold whitespace-nowrap text-beige transition-colors duration-300 hover:bg-orange-flash xl:w-auto">
-                Déposez un projet d’émission
-            </a>
+
         </div>
 
 
@@ -396,6 +399,31 @@ foreach ($programme as $jour => $liste) {
 
         </div>
 
+    </div>
+    <div>
+        <div class="container mx-auto mt-16">
+            <div class="bg-dark/5 p-8 md:p-12 rounded-md flex flex-col items-start md:items-center text-center">
+
+                <div class="text-2xl md:text-3xl font-semibold">
+                    <?php echo esc_html($texte_projet_emission); ?>
+                </div>
+
+                <?php if (!empty($lien_vers_le_document)) : ?>
+
+                    <a
+                        href="<?php echo esc_url($lien_vers_le_document["url"]); ?>"
+                        target="<?php echo esc_attr($lien_vers_le_document["target"] ?: "_self"); ?>"
+                        class="inline-bloc text-lg border-3 p-3 bg-beige font-semibold shadow-[8px_8px_0px_#000] hover:shadow-[6px_6px_0px_#000] hover:bg-orange-flash hover:border-black hover:text-beige transition-all duration-150">
+
+                        <?php echo esc_html($lien_vers_le_document["title"]); ?>
+
+                    </a>
+
+                <?php endif; ?>
+
+            </div>
+        </div>
+    </div>
     </div>
 
 </section>
