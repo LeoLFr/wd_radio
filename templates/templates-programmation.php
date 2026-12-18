@@ -329,7 +329,16 @@ $lien_vers_le_document = $deposer_un_projet_demission["lien-vers-le-document"] ?
 
 </section>
 
+<?php
+$programmationpub1 = get_field("programmation-pub1-728x90");
+?>
 
+<article>
+    <?php if (!empty($programmationpub1)) : ?>
+        <img src="<?php echo esc_url($programmationpub1["url"] ?? $programmationpub1); ?>" alt="" class="w-full object-cover fade-in">
+    <?php endif; ?>
+
+</article>
 
 <!-- Toutes les émissions -->
 <section class="bg-beige py-12 md:py-20">

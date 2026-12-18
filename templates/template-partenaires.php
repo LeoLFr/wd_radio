@@ -47,10 +47,6 @@ $prix4 = $plan_de_visibilite["prix4"] ?? "";
 
 <section class="bg-beige container z-10 relative">
 
-    <div class="h-[10vh]"></div>
-
-
-
 
     <div>
         <div>
@@ -174,7 +170,7 @@ $prix4 = $plan_de_visibilite["prix4"] ?? "";
 
             <?php if (!empty($link_form_partenaire)) : ?>
 
-                <div class="flex mx-auto justify-center items-center">
+                <div class="flex mx-auto justify-center items-center pb-10">
                     <a href="<?php echo esc_url($link_form_partenaire["url"]); ?>" target="<?php echo esc_attr($link_form_partenaire["target"] ?: "_self"); ?>"
                         class="whitespace-nowrap text-lg border-3 p-3 font-semibold shadow-[8px_8px_0px_#000] hover:shadow-[6px_6px_0px_#000] hover:bg-orange-flash hover:border-black hover:text-beige transition-all duration-150"><?php echo esc_html($link_form_partenaire["title"]); ?> </a>
                 </div>

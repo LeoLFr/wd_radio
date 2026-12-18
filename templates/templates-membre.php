@@ -43,10 +43,10 @@ $link_form_membre = $form_membre["link-form-membre"] ?? "";
 
 <section class="bg-beige container z-10 relative">
 
-    <div class="h-[10vh]"></div>
+
 
     <div>
-        <div>
+        <div class="pb-10">
             <div class="mb-10">
                 <h2 class="mb-4 font-bold text-xl text-dark">
                     <?php echo esc_html($title_form_membre); ?>

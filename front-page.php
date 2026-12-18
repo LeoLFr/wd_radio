@@ -13,6 +13,13 @@ $images = [
 
 ?>
 
+
+<?php
+$logos_partenaires = get_field("logos-partenaires");
+?>
+
+
+
 <section class="relative w-full h-[92vh]">
 
     <div class="absolute inset-0 h-screen w-full z-0 overflow-hidden">
@@ -114,9 +121,96 @@ $title_utilitaires = $utilitaires["title-utilitaires"] ?? "";
     <?php if (!empty($accueilpub2)) : ?>
         <img src="<?php echo esc_url($accueilpub2["url"] ?? $accueilpub2); ?>" alt="" class="w-full object-cover fade-in">
     <?php endif; ?>
-
-
 </article>
+
+<?php if (!empty($logos_partenaires)) : ?>
+
+
+    <!-- Carrousel de logos partenaires -->
+
+    <section class="bg-beige py-16 overflow-hidden">
+
+
+        <div class="overflow-hidden w-full">
+
+            <div id="logos-carousel" class="flex w-max">
+
+                <!-- groupe de logos 1 -->
+                <div class="logos-group flex items-center shrink-0 gap-16 pr-16">
+
+                    <?php foreach ($logos_partenaires as $partenaire) : ?>
+
+                        <?php $logo = $partenaire["logo-partenaire"] ?? null; ?>
+
+                        <?php if ($logo) : ?>
+
+                            <div class="flex items-center justify-center shrink-0 w-40 h-24">
+
+                                <img
+                                    src="<?php echo esc_url($logo["url"]); ?>"
+                                    alt="<?php echo esc_attr($logo["alt"]); ?>"
+                                    class="max-w-full max-h-full object-contain">
+
+                            </div>
+
+                        <?php endif; ?>
+
+                    <?php endforeach; ?>
+
+                </div>
+
+                <!-- groupe de logo 2 -->
+                <div class="logos-group flex items-center shrink-0 gap-16 pr-16" aria-hidden="true">
+
+                    <?php foreach ($logos_partenaires as $partenaire) : ?>
+
+                        <?php $logo = $partenaire["logo-partenaire"] ?? null; ?>
+
+                        <?php if ($logo) : ?>
+
+                            <div class="flex items-center justify-center shrink-0 w-40 h-24">
+
+                                <img
+                                    src="<?php echo esc_url($logo["url"]); ?>"
+                                    alt=""
+                                    class="max-w-full max-h-full object-contain">
+
+                            </div>
+
+                        <?php endif; ?>
+
+                    <?php endforeach; ?>
+                    <!-- groupe de logo 3 -->
+                    <div class="logos-group flex items-center shrink-0 gap-16 pr-16" aria-hidden="true">
+
+                        <?php foreach ($logos_partenaires as $partenaire) : ?>
+
+                            <?php $logo = $partenaire["logo-partenaire"] ?? null; ?>
+
+                            <?php if ($logo) : ?>
+
+                                <div class="flex items-center justify-center shrink-0 w-40 h-24">
+
+                                    <img
+                                        src="<?php echo esc_url($logo["url"]); ?>"
+                                        alt=""
+                                        class="max-w-full max-h-full object-contain">
+
+                                </div>
+
+                            <?php endif; ?>
+
+                        <?php endforeach; ?>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+    </section>
+
+<?php endif; ?>
 
 <?php
 
@@ -393,7 +487,70 @@ $query = new WP_Query($args);
         });
 </script>
 
+
+
 <script>
+    // Carrousel
+    function initLogosCarousel() {
+
+        const carousel = document.querySelector("#logos-carousel");
+
+        if (!carousel) return;
+
+        const premierGroupe = carousel.querySelector(".logos-group");
+
+        if (!premierGroupe) return;
+
+        // pour attendre le chargement des image
+        const images = carousel.querySelectorAll("img");
+
+        Promise.all(
+            Array.from(images).map(img => {
+                if (img.complete) return Promise.resolve();
+
+                return new Promise(resolve => {
+                    img.addEventListener("load", resolve, {
+                        once: true
+                    });
+                    img.addEventListener("error", resolve, {
+                        once: true
+                    });
+                });
+            })
+        ).then(() => {
+
+            const largeur = premierGroupe.offsetWidth;
+
+            if (!largeur) return;
+
+            gsap.to(carousel, {
+                x: -largeur,
+                duration: 30,
+                ease: "none",
+                repeat: -1
+            });
+
+        });
+    }
+    // fin Carrousel
+
+    initLogosCarousel();
+
+    const carousel = document.querySelector("#logos-carousel");
+
+    if (carousel) {
+
+        const largeur = carousel.scrollWidth;
+
+        gsap.to(carousel, {
+            x: -largeur,
+            duration: 25,
+            ease: "none",
+            repeat: -1
+        });
+
+    }
+
     async function chargerMaree() {
 
         const affichage = document.getElementById("maree-hauteur");

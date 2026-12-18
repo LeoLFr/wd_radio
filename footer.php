@@ -59,17 +59,15 @@ $url_politique_rotation = $page_politique_rotation
 
 </main>
 
-<div class="bg-beige container justify-center z-20 pt-10 md:pt-15">
-  <div class="bg-dark/3 md:flex">
-    <div class="w-full rounded-md p-6 md:p-10 lg:p-15">
-      <p class="text-2xl md:text-3xl font-semibold mt-5 bg-orange-flash">Quelques sous pour un don?</p>
-      <p>Contactez-nous via notre adresse email ou par téléphone!</p>
-    </div>
-    <div class="w-full rounded-md px-6 pb-6 md:p-10 lg:p-15">
-      <p class="text-2xl md:text-3xl font-semibold mt-5">radiolamatanie@gmail.com</p>
-      <p>
-        581-232-7434</p>
-    </div>
+
+<div class="md:flex container pt-12 bg-beige text-lg">
+  <div class="bg-orange-flash p-15 w-full">
+    <p class="font-semibold text-3xl">Quelques sous pour un don?</p>
+    <p>Contactez-nous via notre adresse email ou par téléphone!</p>
+  </div>
+  <div class="bg-dark/5 p-15 w-full">
+    <p>radiolamatanie@gmail.com</p>
+    <p>581-232-7434</p>
   </div>
 </div>
 
@@ -159,11 +157,12 @@ $url_politique_rotation = $page_politique_rotation
       <?php endif; ?>
 
       <div class="flex flex-col gap-3 text-beige md:gap-2">
-        <p class="mb-1 text-sm uppercase text-beige opacity-60 md:mb-4">Truc ici</p>
+        <p class="mb-1 text-sm uppercase text-beige opacity-60 md:mb-4">Plus d'infos</p>
 
         <a href="<?php echo esc_url($url_confidentialite); ?>" class="text-lg uppercase transition-opacity hover:opacity-70 md:text-xl">Confidentialité</a>
         <a href="<?php echo esc_url($url_accessibilite); ?>" class="text-lg uppercase transition-opacity hover:opacity-70 md:text-xl">Accessibilité</a>
         <a href="<?php echo esc_url($url_politique_rotation); ?>" class="text-lg uppercase transition-opacity hover:opacity-70 md:text-xl">Politique de rotation musicale</a>
+        <a href="https://arcq.qc.ca/" class="text-lg uppercase transition-opacity hover:opacity-70 md:text-xl">ARCQ</a>
       </div>
 
     </div>
