@@ -341,7 +341,7 @@ $programmationpub1 = get_field("programmation-pub1-728x90");
 </article>
 
 <!-- Toutes les émissions -->
-<section class="bg-beige py-12 md:py-20">
+<section class="bg-beige pt-12 md:pt-20">
 
     <div class="container">
 
@@ -413,7 +413,7 @@ $programmationpub1 = get_field("programmation-pub1-728x90");
         <div class="container mx-auto mt-16">
             <div class="bg-dark/5 p-8 md:p-12 rounded-md flex flex-col items-start md:items-center text-center">
 
-                <div class="text-2xl md:text-3xl font-semibold">
+                <div class="text-2xl md:text-3xl font-semibold mb-5">
                     <?php echo esc_html($texte_projet_emission); ?>
                 </div>
 

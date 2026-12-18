@@ -61,11 +61,11 @@ $url_politique_rotation = $page_politique_rotation
 
 
 <div class="md:flex container pt-12 bg-beige text-lg">
-  <div class="bg-orange-flash p-15 w-full">
+  <div class="bg-orange-flash p-15 w-full rounded-l-md text-beige">
     <p class="font-semibold text-3xl">Quelques sous pour un don?</p>
     <p>Contactez-nous via notre adresse email ou par téléphone!</p>
   </div>
-  <div class="bg-dark/5 p-15 w-full">
+  <div class="bg-dark/5 p-15 w-full rounded-r-md">
     <p>radiolamatanie@gmail.com</p>
     <p>581-232-7434</p>
   </div>

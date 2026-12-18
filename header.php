@@ -142,7 +142,7 @@ foreach ($categories_menu as $categorie) {
 
         <div class="menu-overlay invisible fixed top-0 right-0 w-full bg-purple text-white overflow-y-auto shadow-sm">
 
-            <div class="container pt-32 pb-15">
+            <div class="container pt-32 md:pb-15 pb-30">
 
                 <?php if (!empty($colonnes)) : ?>
 

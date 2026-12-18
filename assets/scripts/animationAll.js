@@ -97,3 +97,78 @@ if (document.readyState === 'loading') {
 } else {
     initCardReveal();
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const carousel = document.querySelector("#logos-carousel");
+
+    if (!carousel) return;
+
+    const premierGroupe = carousel.querySelector(".logos-group");
+
+    if (!premierGroupe) return;
+
+    const images = carousel.querySelectorAll("img");
+
+    Promise.all(
+        Array.from(images).map(img => {
+            if (img.complete) return Promise.resolve();
+
+            return new Promise(resolve => {
+                img.addEventListener("load", resolve, { once: true });
+                img.addEventListener("error", resolve, { once: true });
+            });
+        })
+    ).then(() => {
+
+        const largeur = premierGroupe.offsetWidth;
+
+        if (!largeur) return;
+
+        const animation = gsap.to(carousel, {
+            x: -largeur,
+            duration: 30,
+            ease: "none",
+            repeat: -1
+        });
+
+ScrollTrigger.create({
+
+    onUpdate: (self) => {
+
+        const vitesse = Math.abs(self.getVelocity());
+
+        // Accélération plus sensible
+        const acceleration = gsap.utils.clamp(
+            1,
+            20,
+            1 + vitesse / 100
+        );
+
+        gsap.to(animation, {
+            timeScale: acceleration,
+            duration: 0.35,
+            ease: "power3.out",
+            overwrite: "auto"
+        });
+
+    },
+
+    onStop: () => {
+
+        gsap.to(animation, {
+            timeScale: 1,
+            duration: 1.2,
+            ease: "power3.out",
+            overwrite: "auto"
+        });
+
+    }
+
+});
+
+    });
+
+});

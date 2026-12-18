@@ -490,66 +490,6 @@ $query = new WP_Query($args);
 
 
 <script>
-    // Carrousel
-    function initLogosCarousel() {
-
-        const carousel = document.querySelector("#logos-carousel");
-
-        if (!carousel) return;
-
-        const premierGroupe = carousel.querySelector(".logos-group");
-
-        if (!premierGroupe) return;
-
-        // pour attendre le chargement des image
-        const images = carousel.querySelectorAll("img");
-
-        Promise.all(
-            Array.from(images).map(img => {
-                if (img.complete) return Promise.resolve();
-
-                return new Promise(resolve => {
-                    img.addEventListener("load", resolve, {
-                        once: true
-                    });
-                    img.addEventListener("error", resolve, {
-                        once: true
-                    });
-                });
-            })
-        ).then(() => {
-
-            const largeur = premierGroupe.offsetWidth;
-
-            if (!largeur) return;
-
-            gsap.to(carousel, {
-                x: -largeur,
-                duration: 30,
-                ease: "none",
-                repeat: -1
-            });
-
-        });
-    }
-    // fin Carrousel
-
-    initLogosCarousel();
-
-    const carousel = document.querySelector("#logos-carousel");
-
-    if (carousel) {
-
-        const largeur = carousel.scrollWidth;
-
-        gsap.to(carousel, {
-            x: -largeur,
-            duration: 25,
-            ease: "none",
-            repeat: -1
-        });
-
-    }
 
     async function chargerMaree() {
 
@@ -610,5 +550,6 @@ $query = new WP_Query($args);
 
     chargerMaree();
 </script>
+
 
 <?php get_footer(); ?>
