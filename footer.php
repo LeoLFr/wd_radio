@@ -62,7 +62,7 @@ $url_politique_rotation = $page_politique_rotation
 <div class="bg-beige container justify-center z-20 pt-10 md:pt-15">
   <div class="bg-dark/3 md:flex">
     <div class="w-full rounded-md p-6 md:p-10 lg:p-15">
-      <p class="text-2xl md:text-3xl font-semibold mt-5">Quelques sous pour un don?</p>
+      <p class="text-2xl md:text-3xl font-semibold mt-5 bg-orange-flash">Quelques sous pour un don?</p>
       <p>Contactez-nous via notre adresse email ou par téléphone!</p>
     </div>
     <div class="w-full rounded-md px-6 pb-6 md:p-10 lg:p-15">
