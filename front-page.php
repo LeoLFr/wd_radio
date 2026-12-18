@@ -139,7 +139,7 @@ $query = new WP_Query($args);
 
     <div class="container card-reveal">
 
-        <h3 class="text-3xl font-semibold mb-10 uppercase">
+        <h3 class="text-3xl font-semibold mb-10">
             Conditions météorologiques
         </h3>
 
